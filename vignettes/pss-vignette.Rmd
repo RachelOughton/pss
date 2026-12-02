@@ -39,7 +39,7 @@ The suggested workflow is as follows:
   1. **Prepare data**. Any continuous variable to be used in matching should be binned into an ordinal variable. This can be done using `quantile_bin()` and `breaks_bin()`
   2. **Estimate propensity scores** using `propscores()`
   3. **Generate and investigate a set of candidate matched samples** using `candidates()` and `plot_smd()` and select the best `seed`.
-  4. **Generate the final matched dataset** using `matched_sample()`, by fixing `seed` to the value chosen above. The dataset can be further investigated using `dropped_cases()`, and formatted for analysis by `expand_matched_df()`.
+  4. **Generate the final matched dataset** using `matched_sample()`, by fixing `seed` to the value chosen above. The dataset can be further investigated using `dropped_cases()` (if `sampling = "downsample"`) or `repeat_cases()` (if `sampling = "repeat"`), and formatted for analysis by `expand_matched_df()`.
 
 
 # Estimating propensity scores (`propscores()`)
