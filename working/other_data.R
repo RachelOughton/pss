@@ -11,33 +11,58 @@ library(tidyverse)
 # Can't tell if this is randomised or not
 
 sp = smartpill
-sp$height_cat = "below 167"
-sp$height_cat[sp$Height >= 167] = "167 to 178"
-sp$height_cat[sp$Height >= 178] = "178 plus"
-sp$height_cat = as.factor(sp$height_cat)
+# sp$height_cat = "below 167"
+# sp$height_cat[sp$Height >= 167] = "167 to 178"
+# sp$height_cat[sp$Height >= 178] = "178 plus"
+# sp$height_cat = as.factor(sp$height_cat)
+#
+# sp$Race2 = "One"
+# sp$Race2[sp$Race >1] = "Two"
+# sp$Race2[sp$Race > 2] = "Other"
+# sp$Race2 = as.factor(sp$Race2)
 
-sp$Race2 = "One"
-sp$Race2[sp$Race >1] = "Two"
-sp$Race2[sp$Race > 2] = "Other"
-sp$Race2 = as.factor(sp$Race2)
+### Use binning functions to do this
 
-sp$Gender = as.factor(sp$Gender)
+sp = quantile_bin(sp, c("Height", "Age"), 3)
+sp = breaks_bin(sp, "Race", c(2, 3), c("One", "Two", "Other")) # Race is NA for alll Group == 0 so don't use!
 
+sp |> group_by(Height_binned) |> summarise(min = min(Height), max = max(Height))
+sp |> group_by(Race_binned) |> summarise(min = min(Race, na.rm=T), max = max(Race, na.rm=T))
+sp |> group_by(Age_binned) |> summarise(min = min(Age, na.rm=T), max = max(Age, na.rm=T))
 
 ps_sp = propscores(
   df = sp,
-  cov_cols = c("Gender", "Race2", "height_cat"),
+  cov_cols = c("Gender", "Height_binned", "Age_binned"),
   arm_col = "Group",
   intervention_level = 0,
   cov_dist = "joint",
   pz1_fn = pz1_expectedN(15)
 )
 
-ps_sp |> select("Gender", "Race2", "height_cat", "count_int", "count_comp", "ratio", "PropScore")
+ps_sp8 = propscores(
+  df = sp,
+  cov_cols = c("Gender", "Height_binned", "Age_binned"),
+  arm_col = "Group",
+  intervention_level = 0,
+  cov_dist = "joint",
+  pz1_fn = pz1_expectedN(8)
+)
+
+ps_sp80 = propscores(
+  df = sp,
+  cov_cols = c("Gender", "Height_binned", "Age_binned"),
+  arm_col = "Group",
+  intervention_level = 0,
+  cov_dist = "joint",
+  pz1_fn = pz1_expectedN(80)
+)
+
+
+ps_sp |> select("Gender", "Height_binned", "Age_binned", "count_int", "count_comp", "ratio", "PropScore")
 
 ps_spm = propscores(
   df = sp,
-  cov_cols = c("Gender", "Race2", "height_cat"),
+  cov_cols = c("Gender", "Height_binned", "Age_binned"),
   arm_col = "Group",
   intervention_level = 0,
   cov_dist = "marginal",
@@ -46,6 +71,17 @@ ps_spm = propscores(
 
 ps_spm
 
+## Candidates
+
+cand_sp_j = candidates(
+  df = sp,
+  propscores = ps_sp80,
+  seeds = 1:100,
+  smd_order = 2,
+  smd_cols = c("Gender", "Height_binned", "Age_binned"),
+  sampling = "downsample"
+)
+plot_smd(cand_sp_j, smd_thresh = 0.1)
 
 # scidesignR smoking data
 
@@ -54,6 +90,8 @@ library(scidesignR)
 glimpse(nhefs9282)
 
 nhef = nhefs9282 |> drop_na(smoke1982)
+nhef = quantile_bin(nhef, "wt1982", 3)
+
 nhef$wt82_bin = "Under 145"
 nhef$wt82_bin[nhef$wt1982 > 145] = "145 to 175"
 nhef$wt82_bin[nhef$wt1992 > 175] = "Over 175"
@@ -63,11 +101,11 @@ nhef$wt82_bin = as.factor(nhef$wt82_bin)
 
 ps_nhef_j = propscores(
   df = nhef,
-  cov_cols = c("wt82_bin", "sex", "genhealth1982", "cancer1982", "cough1982", "incomeclass"),
+  cov_cols = c("wt1982_binned", "sex", "genhealth1982", "cancer1982", "cough1982", "incomeclass"),
   arm_col = "smoke1982",
   intervention_level = 1,
   cov_dist = "joint",
-  pz1_fn = pz1_estimate(0.3)
+  pz1_fn = pz1_expectedN(2000)
 )
 
 
@@ -76,7 +114,7 @@ cand100_nhef_j = candidates(
   propscores = ps_nhef_j,
   seeds = 1:100,
   sampling = "repeat",
-  smd_cols = c("wt82_bin", "sex", "genhealth1982", "cancer1982", "cough1982", "incomeclass"),
+  smd_cols = c("wt1982_binned", "sex", "genhealth1982", "cancer1982", "cough1982", "incomeclass"),
   smd_order = 2
 )
 
@@ -119,3 +157,9 @@ ps_uis_j = propscores(
   df = uis,
   cov_cols = c("age_bin", )
 )
+
+## JIAS data
+
+library(readxl)
+
+jias = read_xlsx("working/JIAS_data.xlsx")
