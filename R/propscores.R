@@ -15,7 +15,6 @@
 #' @param cov_cols A character vector containing the column names of the covariates to be matched on. These should all be factor / categorical data.
 #' @param arm_col The name of the column indicating which rows are treated cases and which are comparison cases. These should be factor or character, with only two levels / options.
 #' @param intervention_level The value in the `arm_col` for the treatment cases
-#' @param cov_dist Either "joint" for fully joint distribution, "marginal" for fully marginal distribution, or a list of of character vectors indicating groups of covariates that should be considered jointly.
 #' @param pz1_fn One of the functions used to specify p(Z=1): [pz1_rescale()], [pz1_estimate()] or [pz1_expectedN()]. Each of these has one numerical argument, `n_pz1`, whose meaning depends on the function being used.
 #' @param n_pz1 An argument to `pz1_fn`. Its meaning depends on the function used for `pz1_fn`.
 #'
@@ -35,33 +34,28 @@
 #'
 #' @examples
 #' # Creates a propensity score data frame from `fm_data`
-#' # using the joint approach, and rescaling so that the
-#' # highest propensity score is 1.
+#' # rescaling so that the highest propensity score is 1.
 #' propscores(
 #'   df = fm_data,
 #'   cov_cols = c("risk_ass", "category", "sus_age_bin"),
 #'   arm_col = "FM_equip",
 #'   intervention_level = TRUE,
-#'   cov_dist = "joint",
 #'   pz1_fn = pz1_rescale(1)
 #' )
 #'
 #' # Creates a propensity score data frame from `fm_data`
-#' # using the fully marginal approach, and setting p(Z=1)
-#' # so that the expected size of the matched comparison
-#' # group will be 300
+#' # setting p(Z=1) so that the expected size of the
+#' # matched comparison group will be 300
 #' propscores(
 #'   df = fm_data,
 #'   cov_cols = c("risk_ass", "category", "sus_age_bin"),
 #'   arm_col = "FM_equip",
 #'   intervention_level = TRUE,
-#'   cov_dist = "marginal",
 #'   pz1_fn = pz1_expectedN(300)
 #' )
 #'
 #' # Creates a propensity score data frame from `fm_data`
-#' # for which "risk_ass" and "category" are considered
-#' # jointly and "sus_age_bin" marginally, and setting p(Z=1)
+#' # setting p(Z=1) = 0.3
 #' # so that the expected size of the matched comparison
 #' # group will be 300
 #' propscores(
@@ -69,8 +63,7 @@
 #'   cov_cols = c("risk_ass", "category", "sus_age_bin"),
 #'   arm_col = "FM_equip",
 #'   intervention_level = TRUE,
-#'   cov_dist = "marginal",
-#'   pz1_fn = pz1_expectedN(300)
+#'   pz1_fn = pz1_estimate(0.3)
 #' )
 #' @importFrom rlang .data
 
@@ -80,7 +73,6 @@ propscores <- function(
   cov_cols,
   arm_col,
   intervention_level,
-  cov_dist,
   pz1_fn
 ) {
   df <- pss_check_data(
@@ -94,22 +86,22 @@ propscores <- function(
 
   ## Will need to sort this out in order to combine the three functions into the mixed one.
   ## create cov_dist_list for marginal and joint cases
-  if(is.list(cov_dist)){
-    cov_dist_vec = unlist(cov_dist)
-    if(any(!(cov_dist_vec) %in% cov_cols)){
-      stop(sprintf("You have included %s in cov_dist but not in cov_cols",
-                   cov_dist_vec[!(cov_dist_vec %in% cov_cols)]))
-    }
-    cov_dist_list <- cov_dist
-  } else if (tolower(cov_dist) == "marginal") {
-    cov_dist_list <- as.list(cov_cols)
-  } else if (tolower(cov_dist) == "joint") {
-    cov_dist_list <- list()
-    cov_dist_list[[1]] <- cov_cols
-  } else {
-    stop("`cov_list` needs to be either 'joint', 'marginal' or a list of character vectors of covariates to be treated jointly.")
-  }
-  df_out <- .props_fun(df, cov_cols, cov_dist_list)
+  # if(is.list(cov_dist)){
+  #   cov_dist_vec = unlist(cov_dist)
+  #   if(any(!(cov_dist_vec) %in% cov_cols)){
+  #     stop(sprintf("You have included %s in cov_dist but not in cov_cols",
+  #                  cov_dist_vec[!(cov_dist_vec %in% cov_cols)]))
+  #   }
+  #   cov_dist_list <- cov_dist
+  # } else if (tolower(cov_dist) == "marginal") {
+  #   cov_dist_list <- as.list(cov_cols)
+  # } else if (tolower(cov_dist) == "joint") {
+  #   cov_dist_list <- list()
+  #   cov_dist_list[[1]] <- cov_cols
+  # } else {
+  #   stop("`cov_list` needs to be either 'joint', 'marginal' or a list of character vectors of covariates to be treated jointly.")
+  # }
+  df_out <- .props_fun(df, cov_cols)
 
   ## Estimating propensity score given chosen method
 

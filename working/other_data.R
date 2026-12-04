@@ -35,7 +35,6 @@ ps_sp = propscores(
   cov_cols = c("Gender", "Height_binned", "Age_binned"),
   arm_col = "Group",
   intervention_level = 0,
-  cov_dist = "joint",
   pz1_fn = pz1_expectedN(15)
 )
 
@@ -198,4 +197,48 @@ cand_jias_m100 = candidates(
 )
 
 plot_smd(cand_jias_m100, smd_thresh = 0.1)
+
+## CHecking paper supplement
+
+### Propensity scores
+
+ps_df = propscores(
+  df = fm_data,
+  cov_cols = c("nprev_sus_bin", "risk_ass", "category"),
+  arm_col = "FM_equip",
+  intervention_level = TRUE,
+  pz1_fn = pz1_expectedN(314)
+)
+
+
+### Candidates for seeds 1:100
+
+cand_100 = candidates(
+  df = fm_data,
+  propscores = ps_df,
+  seeds = 1:100,
+  smd_cols = c("category", "risk_ass", "nprev_sus_bin"),
+  smd_order = 2,
+  sampling = "downsample",
+  drop_int = T
+)
+
+plot_smd(cand_100, smd_thresh = 0.1)
+
+### Working with seed = 7
+
+match_7 = matched_sample(
+  df = fm_data,
+  propscores = ps_df,
+  seed = 7,
+  sampling = "downsample",
+  drop_int = T
+)
+
+## Usable data frame
+emd_7 = expand_matched_df(match_7)
+
+## Summary of dropped treated cases
+dropped_cases(match_7)
+
 

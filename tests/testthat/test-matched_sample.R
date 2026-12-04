@@ -9,7 +9,6 @@ eg_j_est1 = propscores(
   cov_cols = c("risk_ass", "category", "sus_age_bin"),
   arm_col = "FM_equip",
   intervention_level = TRUE,
-  cov_dist = "joint",
   pz1_fn = pz1_estimate(0.1)
 )
 
@@ -18,7 +17,6 @@ eg_m_resc15 = propscores(
   cov_cols = c("risk_ass", "category", "sus_age_bin"),
   arm_col = "FM_equip",
   intervention_level = TRUE,
-  cov_dist = "marginal",
   pz1_fn = pz1_rescale(1.5)
 )
 
@@ -27,7 +25,6 @@ eg_mix_exp100 = propscores(
   cov_cols = c("risk_ass", "category", "sus_age_bin"),
   arm_col = "FM_equip",
   intervention_level = TRUE,
-  cov_dist = list(c("risk_ass", "category")),
   pz1_fn = pz1_expectedN(100)
 )
 
@@ -62,7 +59,7 @@ test_that("error3 - not sure what!",{
 
 ## Not using attributes
 
-test_that("With replacement, not dropping", {
+test_that("With replacement, not dropping. CHANGED", {
   expect_snapshot(
     matched_sample(
       df = fm_data,
@@ -77,8 +74,23 @@ test_that("With replacement, not dropping", {
     )
   )})
 
-
 test_that("With replacement, not dropping", {
+  expect_snapshot(
+    matched_sample(
+      df = fm_data,
+      propscores = eg_j_est1,
+      cov_cols = c("category", "risk_ass", "sus_age_bin"),
+      arm_col = "FM_equip",
+      use_attr = F,
+      intervention_level = TRUE,
+      seed = 20,
+      sampling = "repeat",
+      drop_int = F
+    )
+  )})
+
+
+test_that("With replacement, not dropping . CHANGED", {
   expect_snapshot(
     matched_sample(
       df = fm_data,
@@ -94,11 +106,11 @@ test_that("With replacement, not dropping", {
   )})
 
 
-test_that("downsampling, dropping", {
+test_that("downsampling, dropping CHANGED" , {
   expect_snapshot(
     matched_sample(
       df = fm_data,
-      propscores = eg_m_resc15,
+      propscores = eg_mix_exp100,
       cov_cols = c("category", "risk_ass", "sus_age_bin"),
       arm_col = "FM_equip",
       intervention_level = TRUE,
@@ -187,7 +199,6 @@ test_that("matching works with non-standard treatment variable names", {
     cov_cols = "x",
     arm_col = "treatment",
     intervention_level = "Yes",
-    cov_dist = "joint",
     pz1_fn = pz1_rescale(1)
   )
 

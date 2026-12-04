@@ -50,37 +50,9 @@ In propensity score sampling, the propensity scores are estimated from the datas
 The propensity score is the probability of some eligible participant (or study unit, eg. neighbourhood) being given the intervention, if it is generally available ($Z=1$), given their characteristics ($\mathbf{x}$). We factorise the propensity score using Bayes Theorem
 
 $$ p\left(Z=1 \mid \mathbf{x}\right) = \frac{p\left(\mathbf{x}\mid Z=1\right)p(Z=1)}{p(\mathbf{x})}$$
-and use $\tilde{p}\left(\cdot\right)$ to denote a specified value.
-
-The function `propscores()` uses the data provided via the argument `df` to create a data frame containing the propensity score for each combination of covariate values
-
-There are two main choices to make when using `propscores()`:
-
-  1. Do you want to use the covariates' joint distribution, marginal distributions, or some combination of sub-joint distributions (chosen via the argument `cov_dist`)?
-  2. How do you want to specify $\tilde{p}(Z=1)$ (chosen via the argument `pz1_fn`)?
-  
-### Covariate distributions
-
-If `cov_dist = "joint"` then the joint density is used to estimate $p(\mathbf{x}|Z=1)$ and $p(\mathbf{x})$. That is, the number of cases is found for every combination of values of the covariates given in `cov_cols` for both trial arms. This is the most accurate approach, but may perform poorly if the number of cases is small relative to the number of covariates.
-
-If `cov_dist = "marginal"` then $p(\mathbf{x}|Z=1)$ and $p(\mathbf{x})$ are estimated using the marginal approximation
-
-\begin{align*}
-p\left(\mathbf{x}\mid Z=1\right) & = \prod\limits_{j=1}^k  p\left(x^{(j)}\mid Z=1\right) \\
-p\left(\mathbf{x}\right) & = \prod\limits_{j=1}^k  p\left(x^{(j)}\right).
-\end{align*}
-
-This is a strong assumption, since there will likely be some dependence between covariates, but it is more robust to empty combinations.
-
-Finally, one can specify sub-groups of covariates to be treated jointly by entering a list to `cov_dist`. For example, if we set 
-
-`cov_cols = c("category", "risk_ass", "suspect_age_binned", "nprev_sus_binned")` 
-
-and 
-
-`cov_dist = list(c("category", "risk_ass"))`
-
-then proportions will be found for all combinations of `category` and `risk_ass` (treating these two covariates jointly) for each arm. Proportions will also be found for each value of `suspect_age_binned` and `nprev_sus_binned`. These proportions will be multiplied together to estimate $p(\mathbf{x}|Z=1)$ and $p(\mathbf{x})$. This approach gives a middle ground between the fully marginal and fully joint approaches.
+and use $\tilde{p}\left(\cdot\right)$ to denote a specified value. Here $\mathbf{x}$ is the vector of covariates and $Z$ is the study group (0 for comparison, 1 for intervention).
+ 
+The function `propscores()` uses the data provided via the argument `df` to create a data frame containing the propensity score for each combination of covariate values. $p\left(\mathbf{x}\mid Z=1\right)$ and $p\left(x\right)$ are estimated using the proportions of each covariates combination in each study group.
 
 
 ### Specifying $p(Z=1)$
@@ -146,48 +118,24 @@ dplyr::glimpse(fm_data)
 
 ## Propensity score estimation (`propscores()`)
 
-We will first estimate propensity scores using the fully joint approach. In this example we balance on only two covariates (`risk_ass` and `nprev_sus_binned`), to keep things simple. A more complex example is given below, with different options chosen. Here we specify $p(Z=1)=0.3$ by setting `pz1_fn = pz1_estimate(0.3)`.
+In this example we balance on only two covariates (`risk_ass` and `nprev_sus_binned`), to keep things simple. A second example is given below, with more covariates considered. Here we specify $p(Z=1)=0.3$ by setting `pz1_fn = pz1_estimate(0.3)`.
 
 ```{r}
-ps_joint_est03 = propscores(
+ps_est03 = propscores(
   df = fm_data,
   cov_cols = c("risk_ass", "nprev_sus_binned"),
   arm_col = "FM_equip",
   intervention_level = TRUE,
-  cov_dist = "joint",
   pz1_fn = pz1_estimate(0.3)
 )
 ```
 
 ```{r, echo=F}
-ps_joint_est03 |> 
+ps_est03 |> 
   dplyr::select(c("risk_ass", "nprev_sus_binned", "count_comp", "count_int", "ratio", 
  "PropScore")) |>
   knitr::kable(digits = 3)
 ```
-
-We could alternatively use the marginal estimation method
-
-
-```{r}
-ps_marg_est03 = propscores(
-  df = fm_data,
-  cov_cols = c("risk_ass", "nprev_sus_binned"),
-  arm_col = "FM_equip",
-  intervention_level = TRUE,
-  cov_dist = "marginal",
-  pz1_fn = pz1_estimate(0.3)
-)
-```
-
-```{r, echo=F}
-ps_marg_est03 |> 
-  dplyr::select(c("risk_ass", "nprev_sus_binned", "count_comp", "count_int", "ratio", 
- "PropScore")) |>
-  knitr::kable(digits = 3)
-```
-
-Each of these has columns for every element of `cov_cols`, and columns `count_int`, `count_comp` and `PropScore`. They will also have other columns, depending on which methods were used. 
 
 Two of the propensity scores are greater than one, indicating that there are not sufficient comparison cases to sample for all treated cases with certain covariate combinations. We need to choose therefore whether to downsample treated cases (`sampling = "downsample"`) or to repeat-sample the comparison cases (`sampling = "repeat"`). 
 
@@ -205,12 +153,12 @@ The main arguments to `candidates()` are
   - `smd_order`: the order of interactions for SMD
   - `sampling`, `drop_int`: arguments that are passed on to `matched_sample()`. The defaults for these are `sampling = "repeat"` and `drop_int = FALSE`.
   
-We can generate candidates using `ps_joint_est03`, repeat-sampling comparison cases where necessary (the two propensity scores greater than one). There are no infinite propensity scores so we will leave `drop_int` as its default.
+We can generate candidates using `ps_est03`, repeat-sampling comparison cases where necessary (the two propensity scores greater than one). There are no infinite propensity scores so we will leave `drop_int` as its default.
 
 ```{r, cache=T}
 cand_simp1 = candidates(
   df = fm_data,
-  propscores = ps_joint_est03,
+  propscores = ps_est03,
   seeds = 1:100,
   smd_cols = c("risk_ass", "nprev_sus_binned"),
   smd_order = 2,
@@ -250,7 +198,7 @@ For this example we will choose `seed = 97`. We can now create that matched samp
 ```{r}
 matched_df_97 = matched_sample(
   df = fm_data,
-  propscores = ps_joint_est03,
+  propscores = ps_est03,
   seed = 97
 )
 ```
@@ -280,20 +228,19 @@ exp_matched_df_97 = expand_matched_df(matched_df_97)
 This time we include four covariates, and aim for an expected matched comparison group size of 300.
 
 ```{r}
-ps_joint_exp300 = propscores(
+ps_exp300 = propscores(
   df = fm_data,
   cov_cols = c("suspect_age_binned", "category", "risk_ass", "nprev_sus_binned"),
   arm_col = "FM_equip",
   intervention_level = TRUE,
-  cov_dist = "joint",
   pz1_fn = pz1_expectedN(300)
 )
 ```
 
-Below we display the data frame `ps_joint_exp300`. 
+Below we display the data frame `ps_exp300`. 
 
 ```{r}
-ps_joint_exp300 |>
+ps_exp300 |>
   dplyr::select(c("risk_ass", "category", "suspect_age_binned", "nprev_sus_binned", "count_int", "count_comp", "PropScore")) |>
   knitr::kable(digits = 3) 
 ```
@@ -301,7 +248,7 @@ ps_joint_exp300 |>
 Notice that there are some propensity scores of zero. This indicates that there are no such cases in the treated group, and so none will be sampled from the comparison cohort. There are also some infinite propensity scores. This is more of a problem, as it indicates that there are some such cases in the treated group, but no comparison cases to sample from. We display those below
 
 ```{r}
-ps_joint_exp300 |> 
+ps_exp300 |> 
   dplyr::filter(is.infinite(PropScore)) |>
   dplyr::select(c("risk_ass", "category", "suspect_age_binned", "nprev_sus_binned", "count_int", "PropScore")) |>
   knitr::kable(digits = 3)
@@ -310,7 +257,7 @@ ps_joint_exp300 |>
 Finally there are several covariate combinations for which the propensity score is finite but greater than one, for which we will need to either downsample treated cases or repeat-sample comparison cases
 
 ```{r}
-ps_joint_exp300 |> 
+ps_exp300 |> 
   dplyr::filter(!is.infinite(PropScore)) |>
   dplyr::filter(PropScore > 1) |>
   dplyr::select(c("risk_ass", "category", "suspect_age_binned", "nprev_sus_binned", "count_int", "count_comp", "PropScore")) |>
@@ -333,7 +280,7 @@ Here we make the following choices:
 ```{r, cache=T}
 cand1 = candidates(
   df = fm_data,
-  propscores = ps_joint_exp300,
+  propscores = ps_exp300,
   seeds = 251:500,
   sampling = "downsample",
   drop_int = TRUE,
@@ -351,7 +298,7 @@ plot_smd(cand1, smd_thresh=0.1)
 Because we have used downsampling, we see that the matched comparison groups are considerably smaller, and many cases are being dropped from the treated group
 
 ```{r}
-cand1 |> dplyr::filter(max_SMD < 0.1) |> kable(digits = 2)
+cand1 |> dplyr::filter(max_SMD < 0.1) |> knitr::kable(digits = 2)
 ```
 
 To maximise the number of treated cases being retained we might choose `seed = 395`.
@@ -363,7 +310,7 @@ The matched sample for our chosen seed is created by
 ```{r}
 match_395 = matched_sample(
   df = fm_data,
-  propscores = ps_joint_exp300,
+  propscores = ps_exp300,
   seed = 395,
   sampling = "downsample", 
   drop_int = T
@@ -379,123 +326,10 @@ ems_395 = expand_matched_df(match_395)
 The dropped (and retained) treated cases can be summarised using `dropped_cases()`
 
 ```{r}
-dropped_cases(match_395) |> kable()
+dropped_cases(match_395) |> knitr::kable()
 ```
 
 
-# Example: Mixed estimation approach
-
-We might want to try using the joint density for `nprev_sus_binned`, `category` and `risk_ass` (which might reasonably be considered to be related), and considering `suspect_age_binned` separately. This could have the advantage of reducing the number of infinite propensity scores compared to the fully joint model. We can do this using the `cov_dist` argument to `propscores()`. 
-
-```{r}
-ps_mixed_exp300 = propscores(
-  df = fm_data,
-  cov_cols = c("suspect_age_binned", "category", "risk_ass", "nprev_sus_binned"),
-  arm_col = "FM_equip",
-  intervention_level = TRUE,
-  cov_dist = list(c("nprev_sus_binned", "category", "risk_ass")),
-  pz1_fn = pz1_expectedN(300)
-)
-```
-
-We can display this as before
-
-```{r}
-ps_mixed_exp300 |>
-  dplyr::select(c("risk_ass", "category", "suspect_age_binned", "nprev_sus_binned", "px_int", "px_comp", "count_comp", "PropScore")) |>
-  knitr::kable(digits = 3)
-```
-
-and filter to the subset of infinite propensity scores. This shows a great improvement compared to the fully joint approach.
-
-```{r}
-ps_mixed_exp300 |> 
-  dplyr::filter(is.infinite(PropScore)) |>
-  dplyr::select(c("risk_ass", "category", "suspect_age_binned", "nprev_sus_binned", "count_int", "PropScore")) |>
-  knitr::kable(digits = 3)
-```
-
-Though still has some very high propensity scores
-
-```{r}
-ps_mixed_exp300 |> 
-  dplyr::filter(!is.infinite(PropScore)) |>
-  dplyr::filter(PropScore > 1) |>
-  dplyr::select(c("risk_ass", "category", "suspect_age_binned", "nprev_sus_binned", "count_int", "count_comp", "PropScore")) |>
-  dplyr::arrange(dplyr::desc(PropScore)) |>
-  knitr::kable(digits = 3)
-```
-
-Keeping the sampling choices as for `cand1` (downsampling treated cases and dropping those with no matching comparison cases) we can generate a new set of candidates
-
-```{r, cache=T}
-cand3 = candidates(
-  df = fm_data,
-  propscores = ps_mixed_exp300,
-  seeds = 1:500,
-  sampling = "downsample",
-  drop_int = T,
-  smd_cols = c("nprev_sus_binned", "risk_ass", "category", "suspect_age_binned"),
-  smd_order = 2
-)
-```
-
-and plot as before
-
-```{r, fig.width=6, fig.height=4}
-plot_smd(cand3, smd_thresh = 0.1)
-```
-
-Most SMD values are good, but for the interactions between `suspect_age_binned` and `category`, and `suspect_age_binned` and `nprev_sus_binned` there are no SMD values under around 0.2. 
-
-The sizes of the candidate matched datasets are slightly increased compared to `cand2`:
-
-```{r}
-summary(cand3$n_int)
-summary(cand3$n_comp)
-```
-
-
-## Creating the final matched sample 
-
-Having investigated candidate matched samples using a variety of approaches we will continue with the one candidate that satisfied our SMD threshold: 
-
-   - joint estimation approach
-   - $p(Z=1)$ fixed by setting $N^{\text{exp}}_{\text{comp}} = 300$
-   - downsampling treated cases 
-   - dropping unmatched treated cases
-   
-Our propensity score object is therefore `ps_joint_exp315` and we set `seed = 421`. 
-
-We create this dataset by
-
-```{r}
-matched_sample_final = matched_sample(
-  df= fm_data,
-  propscores= ps_joint_exp300,
-  seed = 421,
-  sampling = "downsample",
-  drop_int = T
-)
-```
-
-`matched_sample_final` contains the same rows as `fm_data` and a column `include`, which indicates how many times each row is to be included. Since we have selected `sampling = "downsample"` the `include` values will all be 0 or 1. If we had set `sampling = "repeat"` then some comparison cases would have `include`>1.
-
-We can summarise the dropped treated cases using `dropped_cases()`
-
-```{r}
-dropped_cases(matched_sample_final)
-```
-
-If we had set `sampling = "treated"` then we would use `repeat_cases()` to view the repeated comparison cases. 
-
-We can expand the dataset to include each row `include` times using `expand_matched_df()`
-
-```{r}
-exp_ms_final = expand_matched_df(matched_sample_final)
-```
-
-This is the data frame we would use in the subsequent study analysis.
 
 # References
 

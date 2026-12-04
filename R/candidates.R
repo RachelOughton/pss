@@ -34,19 +34,18 @@
 #'
 #' @examples
 #' ## First use `propscores` to create a propensity score data frame
-#' ## This example uses the joint approach and specifies p(Z=1) such
-#' ## that the expected size of the comparison group is 300
+#' ## This example specifies p(Z=1) such that the expected size of
+#' ## the comparison group is 300
 #'
-#' eg_j_exp300 <- propscores(
+#' eg_exp300 <- propscores(
 #'   df = fm_data,
 #'   cov_cols = c("risk_ass", "category", "sus_age_bin"),
 #'   arm_col = "FM_equip",
 #'   intervention_level = TRUE,
-#'   cov_dist = "joint",
 #'   pz1_fn = pz1_expectedN(300)
 #' )
 #'
-#' ## Now we can use `eg_j_exp300` to find a matched comparison group
+#' ## Now we can use `eg_exp300` to find a matched comparison group
 #' ## for each seed in the vector `seeds`. [candidates()] calls
 #' ## [matched_sample()] each time it does this, and we specify that
 #' ## it should downsample the intervention cases (`sampling = "downsample"`)
@@ -57,7 +56,7 @@
 #'
 #' candidates(
 #'   df = fm_data,
-#'   propscores = eg_j_exp300,
+#'   propscores = eg_exp300,
 #'   seeds = 1:20,
 #'   smd_cols = c("suspect_age", "category", "risk_ass", "sus_age_bin"),
 #'   smd_order = 3,

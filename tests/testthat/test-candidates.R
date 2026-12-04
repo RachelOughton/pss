@@ -7,7 +7,6 @@ eg_j_est015 = propscores(
   cov_cols = c("risk_ass", "category", "sus_age_bin"),
   arm_col = "FM_equip",
   intervention_level = TRUE,
-  cov_dist = "joint",
   pz1_fn = pz1_estimate(0.15)
 )
 
@@ -17,7 +16,6 @@ eg_m_resc125 = propscores(
   cov_cols = c("risk_ass", "category", "sus_age_bin"),
   arm_col = "FM_equip",
   intervention_level = TRUE,
-  cov_dist = "marginal",
   pz1_fn = pz1_rescale(1.25)
 )
 
@@ -26,7 +24,6 @@ eg_mix_exp300 = propscores(
   cov_cols = c("risk_ass", "category", "sus_age_bin"),
   arm_col = "FM_equip",
   intervention_level = TRUE,
-  cov_dist = list(c("sus_age_bin", "category")),
   pz1_fn = pz1_expectedN(300)
 )
 

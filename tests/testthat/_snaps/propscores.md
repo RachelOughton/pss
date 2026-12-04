@@ -3,56 +3,31 @@
     Code
       ps_test1
     Output
-         risk_ass          category sus_age_bin p_int_risk_ass.category.sus_age_bin
-      1    MEDIUM Course of conduct    Under 29                         0.035031847
-      2      HIGH Course of conduct    Under 29                         0.111464968
-      3    MEDIUM        Theft / CD    Under 29                         0.000000000
-      4      HIGH        Theft / CD    Under 29                         0.009554140
-      5    MEDIUM    Violent/Sexual    Under 29                         0.012738854
-      6      HIGH    Violent/Sexual    Under 29                         0.076433121
-      7    MEDIUM Course of conduct       29-32                         0.054140127
-      8      HIGH Course of conduct       29-32                         0.047770701
-      9    MEDIUM        Theft / CD       29-32                         0.000000000
-      10     HIGH        Theft / CD       29-32                         0.006369427
-      11   MEDIUM    Violent/Sexual       29-32                         0.022292994
-      12     HIGH    Violent/Sexual       29-32                         0.066878981
-      13   MEDIUM Course of conduct       33-39                         0.066878981
-      14     HIGH Course of conduct       33-39                         0.127388535
-      15   MEDIUM        Theft / CD       33-39                         0.000000000
-      16     HIGH        Theft / CD       33-39                         0.003184713
-      17   MEDIUM    Violent/Sexual       33-39                         0.019108280
-      18     HIGH    Violent/Sexual       33-39                         0.076433121
-      19   MEDIUM Course of conduct         40+                         0.076433121
-      20     HIGH Course of conduct         40+                         0.092356688
-      21   MEDIUM        Theft / CD         40+                         0.003184713
-      22     HIGH        Theft / CD         40+                         0.003184713
-      23   MEDIUM    Violent/Sexual         40+                         0.006369427
-      24     HIGH    Violent/Sexual         40+                         0.082802548
-         p_comp_risk_ass.category.sus_age_bin      px_int     px_comp      ratio
-      1                           0.092240117 0.035031847 0.092240117 0.37978971
-      2                           0.042459736 0.111464968 0.042459736 2.62519218
-      3                           0.013177160 0.000000000 0.013177160 0.00000000
-      4                           0.004392387 0.009554140 0.004392387 2.17515924
-      5                           0.064421669 0.012738854 0.064421669 0.19774175
-      6                           0.027818448 0.076433121 0.027818448 2.74756956
-      7                           0.055636896 0.054140127 0.055636896 0.97309755
-      8                           0.027818448 0.047770701 0.027818448 1.71723098
-      9                           0.013177160 0.000000000 0.013177160 0.00000000
-      10                          0.002928258 0.006369427 0.002928258 2.17515924
-      11                          0.029282577 0.022292994 0.029282577 0.76130573
-      12                          0.026354319 0.066878981 0.026354319 2.53768577
-      13                          0.095168375 0.066878981 0.095168375 0.70274375
-      14                          0.052708638 0.127388535 0.052708638 2.41684360
-      15                          0.014641288 0.000000000 0.014641288 0.00000000
-      16                          0.007320644 0.003184713 0.007320644 0.43503185
-      17                          0.058565154 0.019108280 0.058565154 0.32627389
-      18                          0.036603221 0.076433121 0.036603221 2.08815287
-      19                          0.124450952 0.076433121 0.124450952 0.61416261
-      20                          0.035139092 0.092356688 0.035139092 2.62831741
-      21                          0.020497804 0.003184713 0.020497804 0.15536852
-      22                          0.000000000 0.003184713 0.000000000        Inf
-      23                          0.103953148 0.006369427 0.103953148 0.06127209
-      24                          0.051244510 0.082802548 0.051244510 1.61583258
+         risk_ass          category sus_age_bin    prop_int   prop_comp      ratio
+      1    MEDIUM Course of conduct    Under 29 0.035031847 0.092240117 0.37978971
+      2      HIGH Course of conduct    Under 29 0.111464968 0.042459736 2.62519218
+      3    MEDIUM        Theft / CD    Under 29 0.000000000 0.013177160 0.00000000
+      4      HIGH        Theft / CD    Under 29 0.009554140 0.004392387 2.17515924
+      5    MEDIUM    Violent/Sexual    Under 29 0.012738854 0.064421669 0.19774175
+      6      HIGH    Violent/Sexual    Under 29 0.076433121 0.027818448 2.74756956
+      7    MEDIUM Course of conduct       29-32 0.054140127 0.055636896 0.97309755
+      8      HIGH Course of conduct       29-32 0.047770701 0.027818448 1.71723098
+      9    MEDIUM        Theft / CD       29-32 0.000000000 0.013177160 0.00000000
+      10     HIGH        Theft / CD       29-32 0.006369427 0.002928258 2.17515924
+      11   MEDIUM    Violent/Sexual       29-32 0.022292994 0.029282577 0.76130573
+      12     HIGH    Violent/Sexual       29-32 0.066878981 0.026354319 2.53768577
+      13   MEDIUM Course of conduct       33-39 0.066878981 0.095168375 0.70274375
+      14     HIGH Course of conduct       33-39 0.127388535 0.052708638 2.41684360
+      15   MEDIUM        Theft / CD       33-39 0.000000000 0.014641288 0.00000000
+      16     HIGH        Theft / CD       33-39 0.003184713 0.007320644 0.43503185
+      17   MEDIUM    Violent/Sexual       33-39 0.019108280 0.058565154 0.32627389
+      18     HIGH    Violent/Sexual       33-39 0.076433121 0.036603221 2.08815287
+      19   MEDIUM Course of conduct         40+ 0.076433121 0.124450952 0.61416261
+      20     HIGH Course of conduct         40+ 0.092356688 0.035139092 2.62831741
+      21   MEDIUM        Theft / CD         40+ 0.003184713 0.020497804 0.15536852
+      22     HIGH        Theft / CD         40+ 0.003184713 0.000000000        Inf
+      23   MEDIUM    Violent/Sexual         40+ 0.006369427 0.103953148 0.06127209
+      24     HIGH    Violent/Sexual         40+ 0.082802548 0.051244510 1.61583258
          count_comp count_int  PropScore
       1          63        11 0.13822751
       2          29        35 0.95545977
@@ -79,404 +54,90 @@
       23         71         2 0.02230047
       24         35        26 0.58809524
 
-# Marginal, estimate of 0.01
-
-    Code
-      ps_test2
-    Output
-         risk_ass          category sus_age_bin p_int_risk_ass p_comp_risk_ass
-      1    MEDIUM Course of conduct    Under 29      0.2961783       0.6852123
-      2      HIGH Course of conduct    Under 29      0.7038217       0.3147877
-      3    MEDIUM        Theft / CD    Under 29      0.2961783       0.6852123
-      4      HIGH        Theft / CD    Under 29      0.7038217       0.3147877
-      5    MEDIUM    Violent/Sexual    Under 29      0.2961783       0.6852123
-      6      HIGH    Violent/Sexual    Under 29      0.7038217       0.3147877
-      7    MEDIUM Course of conduct       29-32      0.2961783       0.6852123
-      8      HIGH Course of conduct       29-32      0.7038217       0.3147877
-      9    MEDIUM        Theft / CD       29-32      0.2961783       0.6852123
-      10     HIGH        Theft / CD       29-32      0.7038217       0.3147877
-      11   MEDIUM    Violent/Sexual       29-32      0.2961783       0.6852123
-      12     HIGH    Violent/Sexual       29-32      0.7038217       0.3147877
-      13   MEDIUM Course of conduct       33-39      0.2961783       0.6852123
-      14     HIGH Course of conduct       33-39      0.7038217       0.3147877
-      15   MEDIUM        Theft / CD       33-39      0.2961783       0.6852123
-      16     HIGH        Theft / CD       33-39      0.7038217       0.3147877
-      17   MEDIUM    Violent/Sexual       33-39      0.2961783       0.6852123
-      18     HIGH    Violent/Sexual       33-39      0.7038217       0.3147877
-      19   MEDIUM Course of conduct         40+      0.2961783       0.6852123
-      20     HIGH Course of conduct         40+      0.7038217       0.3147877
-      21   MEDIUM        Theft / CD         40+      0.2961783       0.6852123
-      22     HIGH        Theft / CD         40+      0.7038217       0.3147877
-      23   MEDIUM    Violent/Sexual         40+      0.2961783       0.6852123
-      24     HIGH    Violent/Sexual         40+      0.7038217       0.3147877
-         p_int_category p_comp_category p_int_sus_age_bin p_comp_sus_age_bin
-      1      0.61146497       0.5256223         0.2452229          0.2445095
-      2      0.61146497       0.5256223         0.2452229          0.2445095
-      3      0.02547771       0.0761347         0.2452229          0.2445095
-      4      0.02547771       0.0761347         0.2452229          0.2445095
-      5      0.36305732       0.3982430         0.2452229          0.2445095
-      6      0.36305732       0.3982430         0.2452229          0.2445095
-      7      0.61146497       0.5256223         0.1974522          0.1551977
-      8      0.61146497       0.5256223         0.1974522          0.1551977
-      9      0.02547771       0.0761347         0.1974522          0.1551977
-      10     0.02547771       0.0761347         0.1974522          0.1551977
-      11     0.36305732       0.3982430         0.1974522          0.1551977
-      12     0.36305732       0.3982430         0.1974522          0.1551977
-      13     0.61146497       0.5256223         0.2929936          0.2650073
-      14     0.61146497       0.5256223         0.2929936          0.2650073
-      15     0.02547771       0.0761347         0.2929936          0.2650073
-      16     0.02547771       0.0761347         0.2929936          0.2650073
-      17     0.36305732       0.3982430         0.2929936          0.2650073
-      18     0.36305732       0.3982430         0.2929936          0.2650073
-      19     0.61146497       0.5256223         0.2643312          0.3352855
-      20     0.61146497       0.5256223         0.2643312          0.3352855
-      21     0.02547771       0.0761347         0.2643312          0.3352855
-      22     0.02547771       0.0761347         0.2643312          0.3352855
-      23     0.36305732       0.3982430         0.2643312          0.3352855
-      24     0.36305732       0.3982430         0.2643312          0.3352855
-              px_int     px_comp     ratio count_comp count_int   PropScore
-      1  0.044410530 0.088063240 0.5043027         63        11 0.005043027
-      2  0.105534701 0.040456403 2.6086032         29        35 0.026086032
-      3  0.001850439 0.012755678 0.1450678          9         0 0.001450678
-      4  0.004397279 0.005859980 0.7503915          3         3 0.007503915
-      5  0.026368752 0.066722009 0.3952032         44         4 0.003952032
-      6  0.062661229 0.030652205 2.0442649         19        24 0.020442649
-      7  0.035759128 0.055896428 0.6397391         38        17 0.006397391
-      8  0.084975993 0.025678915 3.3091739         19        15 0.033091739
-      9  0.001489964 0.008096419 0.1840275          9         0 0.001840275
-      10 0.003540666 0.003719509 0.9519178          2         2 0.009519178
-      11 0.021231982 0.042350497 0.5013396         20         7 0.005013396
-      12 0.050454496 0.019455891 2.5932761         18        21 0.025932761
-      13 0.053061932 0.095445787 0.5559379         65        21 0.005559379
-      14 0.126093409 0.043847958 2.8756963         36        40 0.028756963
-      15 0.002210914 0.013825017 0.1599212         10         0 0.001599212
-      16 0.005253892 0.006351236 0.8272235          5         1 0.008272235
-      17 0.031505522 0.072315471 0.4356678         40         6 0.004356678
-      18 0.074867961 0.033221851 2.2535759         25        24 0.022535759
-      19 0.047871091 0.120757378 0.3964237         85        24 0.003964237
-      20 0.113758184 0.055476146 2.0505784         24        29 0.020505784
-      21 0.001994629 0.017491319 0.1140354         14         1 0.001140354
-      22 0.004739924 0.008035542 0.5898699          0         1 0.005898699
-      23 0.028423460 0.091493055 0.3106625         71         2 0.003106625
-      24 0.067543922 0.042032066 1.6069617         35        26 0.016069617
-
-# List, expected N of 300
-
-    Code
-      propscores(df = fm_data, cov_cols = c("risk_ass", "category", "sus_age_bin"),
-      arm_col = "FM_equip", intervention_level = TRUE, cov_dist = list(c("risk_ass",
-        "category")), pz1_fn = pz1_expectedN(300))
-    Message
-      There are 1 NA values in the category column. These rows will be lost.
-      There are 1 NA values in the sus_age_bin column. These rows will be lost.
-      p(z=1) has been set to 0.432895
-    Output
-         risk_ass          category sus_age_bin p_int_risk_ass.category
-      1    MEDIUM Course of conduct    Under 29             0.232484076
-      2      HIGH Course of conduct    Under 29             0.378980892
-      3    MEDIUM        Theft / CD    Under 29             0.003184713
-      4      HIGH        Theft / CD    Under 29             0.022292994
-      5    MEDIUM    Violent/Sexual    Under 29             0.060509554
-      6      HIGH    Violent/Sexual    Under 29             0.302547771
-      7    MEDIUM Course of conduct       29-32             0.232484076
-      8      HIGH Course of conduct       29-32             0.378980892
-      9    MEDIUM        Theft / CD       29-32             0.003184713
-      10     HIGH        Theft / CD       29-32             0.022292994
-      11   MEDIUM    Violent/Sexual       29-32             0.060509554
-      12     HIGH    Violent/Sexual       29-32             0.302547771
-      13   MEDIUM Course of conduct       33-39             0.232484076
-      14     HIGH Course of conduct       33-39             0.378980892
-      15   MEDIUM        Theft / CD       33-39             0.003184713
-      16     HIGH        Theft / CD       33-39             0.022292994
-      17   MEDIUM    Violent/Sexual       33-39             0.060509554
-      18     HIGH    Violent/Sexual       33-39             0.302547771
-      19   MEDIUM Course of conduct         40+             0.232484076
-      20     HIGH Course of conduct         40+             0.378980892
-      21   MEDIUM        Theft / CD         40+             0.003184713
-      22     HIGH        Theft / CD         40+             0.022292994
-      23   MEDIUM    Violent/Sexual         40+             0.060509554
-      24     HIGH    Violent/Sexual         40+             0.302547771
-         p_comp_risk_ass.category p_int_sus_age_bin p_comp_sus_age_bin       px_int
-      1                0.36749634         0.2452229          0.2445095 0.0570104264
-      2                0.15812592         0.2452229          0.2445095 0.0929348047
-      3                0.06149341         0.2452229          0.2445095 0.0007809647
-      4                0.01464129         0.2452229          0.2445095 0.0054667532
-      5                0.25622255         0.2452229          0.2445095 0.0148383302
-      6                0.14202050         0.2452229          0.2445095 0.0741916508
-      7                0.36749634         0.1974522          0.1551977 0.0459044992
-      8                0.15812592         0.1974522          0.1551977 0.0748306219
-      9                0.06149341         0.1974522          0.1551977 0.0006288288
-      10               0.01464129         0.1974522          0.1551977 0.0044018013
-      11               0.25622255         0.1974522          0.1551977 0.0119477464
-      12               0.14202050         0.1974522          0.1551977 0.0597387318
-      13               0.36749634         0.2929936          0.2650073 0.0681163536
-      14               0.15812592         0.2929936          0.2650073 0.1110389874
-      15               0.06149341         0.2929936          0.2650073 0.0009331007
-      16               0.01464129         0.2929936          0.2650073 0.0065317051
-      17               0.25622255         0.2929936          0.2650073 0.0177289140
-      18               0.14202050         0.2929936          0.2650073 0.0886445698
-      19               0.36749634         0.2643312          0.3352855 0.0614527973
-      20               0.15812592         0.2643312          0.3352855 0.1001764777
-      21               0.06149341         0.2643312          0.3352855 0.0008418191
-      22               0.01464129         0.2643312          0.3352855 0.0058927340
-      23               0.25622255         0.2643312          0.3352855 0.0159945637
-      24               0.14202050         0.2643312          0.3352855 0.0799728184
-             px_comp      ratio count_comp count_int  PropScore
-      1  0.089856352 0.63446184         63        11 0.27465507
-      2  0.038663291 2.40369617         29        35 1.04054697
-      3  0.015035724 0.05194061          9         0 0.02248481
-      4  0.003579934 1.52705404          3         3 0.66105337
-      5  0.062648851 0.23684920         44         4 0.10253073
-      6  0.034725363 2.13652627         19        24 0.92489058
-      7  0.057034571 0.80485394         38        17 0.34841688
-      8  0.024540772 3.04923672         19        15 1.31999796
-      9  0.009543633 0.06588987          9         0 0.02852337
-      10 0.002272294 1.93716215          2         2 0.83858694
-      11 0.039765139 0.30045780         20         7 0.13006655
-      12 0.022041249 2.71031524         18        21 1.17328069
-      13 0.097389220 0.69942395         65        21 0.30277682
-      14 0.041904525 2.64980899         36        40 1.14708787
-      15 0.016296204 0.05725878         10         0 0.02478701
-      16 0.003880049 1.68340807          5         1 0.72873818
-      17 0.067900851 0.26110003         40         6 0.11302878
-      18 0.037636472 2.35528374         25        24 1.01958950
-      19 0.123216196 0.49873961         85        24 0.21590166
-      20 0.053017327 1.88950449         24        29 0.81795619
-      21 0.020617850 0.04082963         14         1 0.01767492
-      22 0.004909012 1.20039108          0         1 0.51964276
-      23 0.085907706 0.18618311         71         2 0.08059765
-      24 0.047617414 1.67948679         35        26 0.72704068
-
 # More covs (some 00), FM_equip
 
     Code
       propscores(df = fm_data, cov_cols = c("risk_ass", "category", "sus_age_bin",
-        "nprev_sus_bin"), arm_col = "FM_equip", intervention_level = T, cov_dist = "joint",
-      pz1_fn = pz1_expectedN(300))
+        "nprev_sus_bin"), arm_col = "FM_equip", intervention_level = T, pz1_fn = pz1_expectedN(
+        300))
     Message
       There are 1 NA values in the category column. These rows will be lost.
       There are 1 NA values in the sus_age_bin column. These rows will be lost.
       p(z=1) has been set to 0.496118
     Output
-         risk_ass          category sus_age_bin nprev_sus_bin
-      1    MEDIUM Course of conduct    Under 29          zero
-      2      HIGH Course of conduct    Under 29          zero
-      3    MEDIUM        Theft / CD    Under 29          zero
-      4      HIGH        Theft / CD    Under 29          zero
-      5    MEDIUM    Violent/Sexual    Under 29          zero
-      6      HIGH    Violent/Sexual    Under 29          zero
-      7    MEDIUM Course of conduct       29-32          zero
-      8      HIGH Course of conduct       29-32          zero
-      9    MEDIUM        Theft / CD       29-32          zero
-      10     HIGH        Theft / CD       29-32          zero
-      11   MEDIUM    Violent/Sexual       29-32          zero
-      12     HIGH    Violent/Sexual       29-32          zero
-      13   MEDIUM Course of conduct       33-39          zero
-      14     HIGH Course of conduct       33-39          zero
-      15   MEDIUM        Theft / CD       33-39          zero
-      16     HIGH        Theft / CD       33-39          zero
-      17   MEDIUM    Violent/Sexual       33-39          zero
-      18     HIGH    Violent/Sexual       33-39          zero
-      19   MEDIUM Course of conduct         40+          zero
-      20     HIGH Course of conduct         40+          zero
-      21   MEDIUM        Theft / CD         40+          zero
-      22     HIGH        Theft / CD         40+          zero
-      23   MEDIUM    Violent/Sexual         40+          zero
-      24     HIGH    Violent/Sexual         40+          zero
-      25   MEDIUM Course of conduct    Under 29           one
-      26     HIGH Course of conduct    Under 29           one
-      27   MEDIUM        Theft / CD    Under 29           one
-      28     HIGH        Theft / CD    Under 29           one
-      29   MEDIUM    Violent/Sexual    Under 29           one
-      30     HIGH    Violent/Sexual    Under 29           one
-      31   MEDIUM Course of conduct       29-32           one
-      32     HIGH Course of conduct       29-32           one
-      33   MEDIUM        Theft / CD       29-32           one
-      34     HIGH        Theft / CD       29-32           one
-      35   MEDIUM    Violent/Sexual       29-32           one
-      36     HIGH    Violent/Sexual       29-32           one
-      37   MEDIUM Course of conduct       33-39           one
-      38     HIGH Course of conduct       33-39           one
-      39   MEDIUM        Theft / CD       33-39           one
-      40     HIGH        Theft / CD       33-39           one
-      41   MEDIUM    Violent/Sexual       33-39           one
-      42     HIGH    Violent/Sexual       33-39           one
-      43   MEDIUM Course of conduct         40+           one
-      44     HIGH Course of conduct         40+           one
-      45   MEDIUM        Theft / CD         40+           one
-      46     HIGH        Theft / CD         40+           one
-      47   MEDIUM    Violent/Sexual         40+           one
-      48     HIGH    Violent/Sexual         40+           one
-      49   MEDIUM Course of conduct    Under 29        2 plus
-      50     HIGH Course of conduct    Under 29        2 plus
-      51   MEDIUM        Theft / CD    Under 29        2 plus
-      52     HIGH        Theft / CD    Under 29        2 plus
-      53   MEDIUM    Violent/Sexual    Under 29        2 plus
-      54     HIGH    Violent/Sexual    Under 29        2 plus
-      55   MEDIUM Course of conduct       29-32        2 plus
-      56     HIGH Course of conduct       29-32        2 plus
-      57   MEDIUM        Theft / CD       29-32        2 plus
-      58     HIGH        Theft / CD       29-32        2 plus
-      59   MEDIUM    Violent/Sexual       29-32        2 plus
-      60     HIGH    Violent/Sexual       29-32        2 plus
-      61   MEDIUM Course of conduct       33-39        2 plus
-      62     HIGH Course of conduct       33-39        2 plus
-      63   MEDIUM        Theft / CD       33-39        2 plus
-      64     HIGH        Theft / CD       33-39        2 plus
-      65   MEDIUM    Violent/Sexual       33-39        2 plus
-      66     HIGH    Violent/Sexual       33-39        2 plus
-      67   MEDIUM Course of conduct         40+        2 plus
-      68     HIGH Course of conduct         40+        2 plus
-      69   MEDIUM        Theft / CD         40+        2 plus
-      70     HIGH        Theft / CD         40+        2 plus
-      71   MEDIUM    Violent/Sexual         40+        2 plus
-      72     HIGH    Violent/Sexual         40+        2 plus
-         p_int_risk_ass.category.sus_age_bin.nprev_sus_bin
-      1                                        0.028662420
-      2                                        0.028662420
-      3                                        0.000000000
-      4                                        0.006369427
-      5                                        0.006369427
-      6                                        0.047770701
-      7                                        0.025477707
-      8                                        0.025477707
-      9                                        0.000000000
-      10                                       0.000000000
-      11                                       0.012738854
-      12                                       0.031847134
-      13                                       0.022292994
-      14                                       0.035031847
-      15                                       0.000000000
-      16                                       0.000000000
-      17                                       0.012738854
-      18                                       0.006369427
-      19                                       0.028662420
-      20                                       0.035031847
-      21                                       0.000000000
-      22                                       0.003184713
-      23                                       0.003184713
-      24                                       0.038216561
-      25                                       0.003184713
-      26                                       0.038216561
-      27                                       0.000000000
-      28                                       0.000000000
-      29                                       0.003184713
-      30                                       0.015923567
-      31                                       0.006369427
-      32                                       0.006369427
-      33                                       0.000000000
-      34                                       0.000000000
-      35                                       0.006369427
-      36                                       0.006369427
-      37                                       0.022292994
-      38                                       0.035031847
-      39                                       0.000000000
-      40                                       0.000000000
-      41                                       0.000000000
-      42                                       0.022292994
-      43                                       0.022292994
-      44                                       0.025477707
-      45                                       0.000000000
-      46                                       0.000000000
-      47                                       0.003184713
-      48                                       0.006369427
-      49                                       0.003184713
-      50                                       0.044585987
-      51                                       0.000000000
-      52                                       0.003184713
-      53                                       0.003184713
-      54                                       0.012738854
-      55                                       0.022292994
-      56                                       0.015923567
-      57                                       0.000000000
-      58                                       0.006369427
-      59                                       0.003184713
-      60                                       0.028662420
-      61                                       0.022292994
-      62                                       0.057324841
-      63                                       0.000000000
-      64                                       0.003184713
-      65                                       0.006369427
-      66                                       0.047770701
-      67                                       0.025477707
-      68                                       0.031847134
-      69                                       0.003184713
-      70                                       0.000000000
-      71                                       0.000000000
-      72                                       0.038216561
-         p_comp_risk_ass.category.sus_age_bin.nprev_sus_bin      px_int     px_comp
-      1                                         0.004392387 0.028662420 0.004392387
-      2                                         0.001464129 0.028662420 0.001464129
-      3                                         0.000000000 0.000000000 0.000000000
-      4                                         0.000000000 0.006369427 0.000000000
-      5                                         0.000000000 0.006369427 0.000000000
-      6                                         0.000000000 0.047770701 0.000000000
-      7                                         0.002928258 0.025477707 0.002928258
-      8                                         0.001464129 0.025477707 0.001464129
-      9                                         0.000000000 0.000000000 0.000000000
-      10                                        0.000000000 0.000000000 0.000000000
-      11                                        0.001464129 0.012738854 0.001464129
-      12                                        0.000000000 0.031847134 0.000000000
-      13                                        0.002928258 0.022292994 0.002928258
-      14                                        0.002928258 0.035031847 0.002928258
-      15                                        0.000000000 0.000000000 0.000000000
-      16                                        0.000000000 0.000000000 0.000000000
-      17                                        0.000000000 0.012738854 0.000000000
-      18                                        0.000000000 0.006369427 0.000000000
-      19                                        0.014641288 0.028662420 0.014641288
-      20                                        0.005856515 0.035031847 0.005856515
-      21                                        0.001464129 0.000000000 0.001464129
-      22                                        0.000000000 0.003184713 0.000000000
-      23                                        0.007320644 0.003184713 0.007320644
-      24                                        0.001464129 0.038216561 0.001464129
-      25                                        0.029282577 0.003184713 0.029282577
-      26                                        0.014641288 0.038216561 0.014641288
-      27                                        0.007320644 0.000000000 0.007320644
-      28                                        0.001464129 0.000000000 0.001464129
-      29                                        0.032210835 0.003184713 0.032210835
-      30                                        0.008784773 0.015923567 0.008784773
-      31                                        0.024890190 0.006369427 0.024890190
-      32                                        0.001464129 0.006369427 0.001464129
-      33                                        0.004392387 0.000000000 0.004392387
-      34                                        0.000000000 0.000000000 0.000000000
-      35                                        0.010248902 0.006369427 0.010248902
-      36                                        0.005856515 0.006369427 0.005856515
-      37                                        0.016105417 0.022292994 0.016105417
-      38                                        0.005856515 0.035031847 0.005856515
-      39                                        0.001464129 0.000000000 0.001464129
-      40                                        0.000000000 0.000000000 0.000000000
-      41                                        0.029282577 0.000000000 0.029282577
-      42                                        0.007320644 0.022292994 0.007320644
-      43                                        0.026354319 0.022292994 0.026354319
-      44                                        0.004392387 0.025477707 0.004392387
-      45                                        0.004392387 0.000000000 0.004392387
-      46                                        0.000000000 0.000000000 0.000000000
-      47                                        0.039531479 0.003184713 0.039531479
-      48                                        0.011713031 0.006369427 0.011713031
-      49                                        0.058565154 0.003184713 0.058565154
-      50                                        0.026354319 0.044585987 0.026354319
-      51                                        0.005856515 0.000000000 0.005856515
-      52                                        0.002928258 0.003184713 0.002928258
-      53                                        0.032210835 0.003184713 0.032210835
-      54                                        0.019033675 0.012738854 0.019033675
-      55                                        0.027818448 0.022292994 0.027818448
-      56                                        0.024890190 0.015923567 0.024890190
-      57                                        0.008784773 0.000000000 0.008784773
-      58                                        0.002928258 0.006369427 0.002928258
-      59                                        0.017569546 0.003184713 0.017569546
-      60                                        0.020497804 0.028662420 0.020497804
-      61                                        0.076134700 0.022292994 0.076134700
-      62                                        0.043923865 0.057324841 0.043923865
-      63                                        0.013177160 0.000000000 0.013177160
-      64                                        0.007320644 0.003184713 0.007320644
-      65                                        0.029282577 0.006369427 0.029282577
-      66                                        0.029282577 0.047770701 0.029282577
-      67                                        0.083455344 0.025477707 0.083455344
-      68                                        0.024890190 0.031847134 0.024890190
-      69                                        0.014641288 0.003184713 0.014641288
-      70                                        0.000000000 0.000000000 0.000000000
-      71                                        0.057101025 0.000000000 0.057101025
-      72                                        0.038067350 0.038216561 0.038067350
+         risk_ass          category sus_age_bin nprev_sus_bin    prop_int   prop_comp
+      1    MEDIUM Course of conduct    Under 29          zero 0.028662420 0.004392387
+      2      HIGH Course of conduct    Under 29          zero 0.028662420 0.001464129
+      3    MEDIUM        Theft / CD    Under 29          zero          NA          NA
+      4      HIGH        Theft / CD    Under 29          zero 0.006369427 0.000000000
+      5    MEDIUM    Violent/Sexual    Under 29          zero 0.006369427 0.000000000
+      6      HIGH    Violent/Sexual    Under 29          zero 0.047770701 0.000000000
+      7    MEDIUM Course of conduct       29-32          zero 0.025477707 0.002928258
+      8      HIGH Course of conduct       29-32          zero 0.025477707 0.001464129
+      9    MEDIUM        Theft / CD       29-32          zero          NA          NA
+      10     HIGH        Theft / CD       29-32          zero          NA          NA
+      11   MEDIUM    Violent/Sexual       29-32          zero 0.012738854 0.001464129
+      12     HIGH    Violent/Sexual       29-32          zero 0.031847134 0.000000000
+      13   MEDIUM Course of conduct       33-39          zero 0.022292994 0.002928258
+      14     HIGH Course of conduct       33-39          zero 0.035031847 0.002928258
+      15   MEDIUM        Theft / CD       33-39          zero          NA          NA
+      16     HIGH        Theft / CD       33-39          zero          NA          NA
+      17   MEDIUM    Violent/Sexual       33-39          zero 0.012738854 0.000000000
+      18     HIGH    Violent/Sexual       33-39          zero 0.006369427 0.000000000
+      19   MEDIUM Course of conduct         40+          zero 0.028662420 0.014641288
+      20     HIGH Course of conduct         40+          zero 0.035031847 0.005856515
+      21   MEDIUM        Theft / CD         40+          zero 0.000000000 0.001464129
+      22     HIGH        Theft / CD         40+          zero 0.003184713 0.000000000
+      23   MEDIUM    Violent/Sexual         40+          zero 0.003184713 0.007320644
+      24     HIGH    Violent/Sexual         40+          zero 0.038216561 0.001464129
+      25   MEDIUM Course of conduct    Under 29           one 0.003184713 0.029282577
+      26     HIGH Course of conduct    Under 29           one 0.038216561 0.014641288
+      27   MEDIUM        Theft / CD    Under 29           one 0.000000000 0.007320644
+      28     HIGH        Theft / CD    Under 29           one 0.000000000 0.001464129
+      29   MEDIUM    Violent/Sexual    Under 29           one 0.003184713 0.032210835
+      30     HIGH    Violent/Sexual    Under 29           one 0.015923567 0.008784773
+      31   MEDIUM Course of conduct       29-32           one 0.006369427 0.024890190
+      32     HIGH Course of conduct       29-32           one 0.006369427 0.001464129
+      33   MEDIUM        Theft / CD       29-32           one 0.000000000 0.004392387
+      34     HIGH        Theft / CD       29-32           one          NA          NA
+      35   MEDIUM    Violent/Sexual       29-32           one 0.006369427 0.010248902
+      36     HIGH    Violent/Sexual       29-32           one 0.006369427 0.005856515
+      37   MEDIUM Course of conduct       33-39           one 0.022292994 0.016105417
+      38     HIGH Course of conduct       33-39           one 0.035031847 0.005856515
+      39   MEDIUM        Theft / CD       33-39           one 0.000000000 0.001464129
+      40     HIGH        Theft / CD       33-39           one          NA          NA
+      41   MEDIUM    Violent/Sexual       33-39           one 0.000000000 0.029282577
+      42     HIGH    Violent/Sexual       33-39           one 0.022292994 0.007320644
+      43   MEDIUM Course of conduct         40+           one 0.022292994 0.026354319
+      44     HIGH Course of conduct         40+           one 0.025477707 0.004392387
+      45   MEDIUM        Theft / CD         40+           one 0.000000000 0.004392387
+      46     HIGH        Theft / CD         40+           one          NA          NA
+      47   MEDIUM    Violent/Sexual         40+           one 0.003184713 0.039531479
+      48     HIGH    Violent/Sexual         40+           one 0.006369427 0.011713031
+      49   MEDIUM Course of conduct    Under 29        2 plus 0.003184713 0.058565154
+      50     HIGH Course of conduct    Under 29        2 plus 0.044585987 0.026354319
+      51   MEDIUM        Theft / CD    Under 29        2 plus 0.000000000 0.005856515
+      52     HIGH        Theft / CD    Under 29        2 plus 0.003184713 0.002928258
+      53   MEDIUM    Violent/Sexual    Under 29        2 plus 0.003184713 0.032210835
+      54     HIGH    Violent/Sexual    Under 29        2 plus 0.012738854 0.019033675
+      55   MEDIUM Course of conduct       29-32        2 plus 0.022292994 0.027818448
+      56     HIGH Course of conduct       29-32        2 plus 0.015923567 0.024890190
+      57   MEDIUM        Theft / CD       29-32        2 plus 0.000000000 0.008784773
+      58     HIGH        Theft / CD       29-32        2 plus 0.006369427 0.002928258
+      59   MEDIUM    Violent/Sexual       29-32        2 plus 0.003184713 0.017569546
+      60     HIGH    Violent/Sexual       29-32        2 plus 0.028662420 0.020497804
+      61   MEDIUM Course of conduct       33-39        2 plus 0.022292994 0.076134700
+      62     HIGH Course of conduct       33-39        2 plus 0.057324841 0.043923865
+      63   MEDIUM        Theft / CD       33-39        2 plus 0.000000000 0.013177160
+      64     HIGH        Theft / CD       33-39        2 plus 0.003184713 0.007320644
+      65   MEDIUM    Violent/Sexual       33-39        2 plus 0.006369427 0.029282577
+      66     HIGH    Violent/Sexual       33-39        2 plus 0.047770701 0.029282577
+      67   MEDIUM Course of conduct         40+        2 plus 0.025477707 0.083455344
+      68     HIGH Course of conduct         40+        2 plus 0.031847134 0.024890190
+      69   MEDIUM        Theft / CD         40+        2 plus 0.003184713 0.014641288
+      70     HIGH        Theft / CD         40+        2 plus          NA          NA
+      71   MEDIUM    Violent/Sexual         40+        2 plus 0.000000000 0.057101025
+      72     HIGH    Violent/Sexual         40+        2 plus 0.038216561 0.038067350
                ratio count_comp count_int   PropScore
       1   6.52547771          3         9  3.23741007
       2  19.57643312          1         9  9.71223022
@@ -555,8 +216,8 @@
 
     Code
       propscores(df = fm_data_char, cov_cols = c("risk_ass", "category",
-        "sus_age_bin"), arm_col = "FM_equip", intervention_level = TRUE, cov_dist = "joint",
-      pz1_fn = pz1_rescale(1))
+        "sus_age_bin"), arm_col = "FM_equip", intervention_level = TRUE, pz1_fn = pz1_rescale(
+        1))
     Message
       Column risk_ass has been coerced to a factor with 2 levels
       There are 1 NA values in the category column. These rows will be lost.
@@ -564,56 +225,31 @@
       There are 1 NA values in the sus_age_bin column. These rows will be lost.
       p(z=1) has been set to 0.363958
     Output
-         risk_ass          category sus_age_bin p_int_risk_ass.category.sus_age_bin
-      1      HIGH Course of conduct    Under 29                         0.111464968
-      2    MEDIUM Course of conduct    Under 29                         0.035031847
-      3      HIGH        Theft / CD    Under 29                         0.009554140
-      4    MEDIUM        Theft / CD    Under 29                         0.000000000
-      5      HIGH    Violent/Sexual    Under 29                         0.076433121
-      6    MEDIUM    Violent/Sexual    Under 29                         0.012738854
-      7      HIGH Course of conduct       29-32                         0.047770701
-      8    MEDIUM Course of conduct       29-32                         0.054140127
-      9      HIGH        Theft / CD       29-32                         0.006369427
-      10   MEDIUM        Theft / CD       29-32                         0.000000000
-      11     HIGH    Violent/Sexual       29-32                         0.066878981
-      12   MEDIUM    Violent/Sexual       29-32                         0.022292994
-      13     HIGH Course of conduct       33-39                         0.127388535
-      14   MEDIUM Course of conduct       33-39                         0.066878981
-      15     HIGH        Theft / CD       33-39                         0.003184713
-      16   MEDIUM        Theft / CD       33-39                         0.000000000
-      17     HIGH    Violent/Sexual       33-39                         0.076433121
-      18   MEDIUM    Violent/Sexual       33-39                         0.019108280
-      19     HIGH Course of conduct         40+                         0.092356688
-      20   MEDIUM Course of conduct         40+                         0.076433121
-      21     HIGH        Theft / CD         40+                         0.003184713
-      22   MEDIUM        Theft / CD         40+                         0.003184713
-      23     HIGH    Violent/Sexual         40+                         0.082802548
-      24   MEDIUM    Violent/Sexual         40+                         0.006369427
-         p_comp_risk_ass.category.sus_age_bin      px_int     px_comp      ratio
-      1                           0.042459736 0.111464968 0.042459736 2.62519218
-      2                           0.092240117 0.035031847 0.092240117 0.37978971
-      3                           0.004392387 0.009554140 0.004392387 2.17515924
-      4                           0.013177160 0.000000000 0.013177160 0.00000000
-      5                           0.027818448 0.076433121 0.027818448 2.74756956
-      6                           0.064421669 0.012738854 0.064421669 0.19774175
-      7                           0.027818448 0.047770701 0.027818448 1.71723098
-      8                           0.055636896 0.054140127 0.055636896 0.97309755
-      9                           0.002928258 0.006369427 0.002928258 2.17515924
-      10                          0.013177160 0.000000000 0.013177160 0.00000000
-      11                          0.026354319 0.066878981 0.026354319 2.53768577
-      12                          0.029282577 0.022292994 0.029282577 0.76130573
-      13                          0.052708638 0.127388535 0.052708638 2.41684360
-      14                          0.095168375 0.066878981 0.095168375 0.70274375
-      15                          0.007320644 0.003184713 0.007320644 0.43503185
-      16                          0.014641288 0.000000000 0.014641288 0.00000000
-      17                          0.036603221 0.076433121 0.036603221 2.08815287
-      18                          0.058565154 0.019108280 0.058565154 0.32627389
-      19                          0.035139092 0.092356688 0.035139092 2.62831741
-      20                          0.124450952 0.076433121 0.124450952 0.61416261
-      21                          0.000000000 0.003184713 0.000000000        Inf
-      22                          0.020497804 0.003184713 0.020497804 0.15536852
-      23                          0.051244510 0.082802548 0.051244510 1.61583258
-      24                          0.103953148 0.006369427 0.103953148 0.06127209
+         risk_ass          category sus_age_bin    prop_int   prop_comp      ratio
+      1      HIGH Course of conduct    Under 29 0.111464968 0.042459736 2.62519218
+      2    MEDIUM Course of conduct    Under 29 0.035031847 0.092240117 0.37978971
+      3      HIGH        Theft / CD    Under 29 0.009554140 0.004392387 2.17515924
+      4    MEDIUM        Theft / CD    Under 29 0.000000000 0.013177160 0.00000000
+      5      HIGH    Violent/Sexual    Under 29 0.076433121 0.027818448 2.74756956
+      6    MEDIUM    Violent/Sexual    Under 29 0.012738854 0.064421669 0.19774175
+      7      HIGH Course of conduct       29-32 0.047770701 0.027818448 1.71723098
+      8    MEDIUM Course of conduct       29-32 0.054140127 0.055636896 0.97309755
+      9      HIGH        Theft / CD       29-32 0.006369427 0.002928258 2.17515924
+      10   MEDIUM        Theft / CD       29-32 0.000000000 0.013177160 0.00000000
+      11     HIGH    Violent/Sexual       29-32 0.066878981 0.026354319 2.53768577
+      12   MEDIUM    Violent/Sexual       29-32 0.022292994 0.029282577 0.76130573
+      13     HIGH Course of conduct       33-39 0.127388535 0.052708638 2.41684360
+      14   MEDIUM Course of conduct       33-39 0.066878981 0.095168375 0.70274375
+      15     HIGH        Theft / CD       33-39 0.003184713 0.007320644 0.43503185
+      16   MEDIUM        Theft / CD       33-39 0.000000000 0.014641288 0.00000000
+      17     HIGH    Violent/Sexual       33-39 0.076433121 0.036603221 2.08815287
+      18   MEDIUM    Violent/Sexual       33-39 0.019108280 0.058565154 0.32627389
+      19     HIGH Course of conduct         40+ 0.092356688 0.035139092 2.62831741
+      20   MEDIUM Course of conduct         40+ 0.076433121 0.124450952 0.61416261
+      21     HIGH        Theft / CD         40+ 0.003184713 0.000000000        Inf
+      22   MEDIUM        Theft / CD         40+ 0.003184713 0.020497804 0.15536852
+      23     HIGH    Violent/Sexual         40+ 0.082802548 0.051244510 1.61583258
+      24   MEDIUM    Violent/Sexual         40+ 0.006369427 0.103953148 0.06127209
          count_comp count_int  PropScore
       1          29        35 0.95545977
       2          63        11 0.13822751
@@ -640,181 +276,67 @@
       23         35        26 0.58809524
       24         71         2 0.02230047
 
-# Char, Marginal, estimate of 0.01
+# Char, List, expected N of 300 WILL HAVE CHANGED
 
     Code
       propscores(df = fm_data_char, cov_cols = c("risk_ass", "category",
-        "sus_age_bin"), arm_col = "FM_equip", intervention_level = TRUE, cov_dist = "marginal",
-      pz1_fn = pz1_estimate(0.01))
+        "sus_age_bin"), arm_col = "FM_equip", intervention_level = TRUE, pz1_fn = pz1_expectedN(
+        300))
     Message
       Column risk_ass has been coerced to a factor with 2 levels
       There are 1 NA values in the category column. These rows will be lost.
       Column category has been coerced to a factor with 3 levels
       There are 1 NA values in the sus_age_bin column. These rows will be lost.
-      p(z=1) has been set to 0.01
+      p(z=1) has been set to 0.440642
     Output
-         risk_ass          category sus_age_bin p_int_risk_ass p_comp_risk_ass
-      1      HIGH Course of conduct    Under 29      0.7038217       0.3147877
-      2    MEDIUM Course of conduct    Under 29      0.2961783       0.6852123
-      3      HIGH        Theft / CD    Under 29      0.7038217       0.3147877
-      4    MEDIUM        Theft / CD    Under 29      0.2961783       0.6852123
-      5      HIGH    Violent/Sexual    Under 29      0.7038217       0.3147877
-      6    MEDIUM    Violent/Sexual    Under 29      0.2961783       0.6852123
-      7      HIGH Course of conduct       29-32      0.7038217       0.3147877
-      8    MEDIUM Course of conduct       29-32      0.2961783       0.6852123
-      9      HIGH        Theft / CD       29-32      0.7038217       0.3147877
-      10   MEDIUM        Theft / CD       29-32      0.2961783       0.6852123
-      11     HIGH    Violent/Sexual       29-32      0.7038217       0.3147877
-      12   MEDIUM    Violent/Sexual       29-32      0.2961783       0.6852123
-      13     HIGH Course of conduct       33-39      0.7038217       0.3147877
-      14   MEDIUM Course of conduct       33-39      0.2961783       0.6852123
-      15     HIGH        Theft / CD       33-39      0.7038217       0.3147877
-      16   MEDIUM        Theft / CD       33-39      0.2961783       0.6852123
-      17     HIGH    Violent/Sexual       33-39      0.7038217       0.3147877
-      18   MEDIUM    Violent/Sexual       33-39      0.2961783       0.6852123
-      19     HIGH Course of conduct         40+      0.7038217       0.3147877
-      20   MEDIUM Course of conduct         40+      0.2961783       0.6852123
-      21     HIGH        Theft / CD         40+      0.7038217       0.3147877
-      22   MEDIUM        Theft / CD         40+      0.2961783       0.6852123
-      23     HIGH    Violent/Sexual         40+      0.7038217       0.3147877
-      24   MEDIUM    Violent/Sexual         40+      0.2961783       0.6852123
-         p_int_category p_comp_category p_int_sus_age_bin p_comp_sus_age_bin
-      1      0.61146497       0.5256223         0.2452229          0.2445095
-      2      0.61146497       0.5256223         0.2452229          0.2445095
-      3      0.02547771       0.0761347         0.2452229          0.2445095
-      4      0.02547771       0.0761347         0.2452229          0.2445095
-      5      0.36305732       0.3982430         0.2452229          0.2445095
-      6      0.36305732       0.3982430         0.2452229          0.2445095
-      7      0.61146497       0.5256223         0.1974522          0.1551977
-      8      0.61146497       0.5256223         0.1974522          0.1551977
-      9      0.02547771       0.0761347         0.1974522          0.1551977
-      10     0.02547771       0.0761347         0.1974522          0.1551977
-      11     0.36305732       0.3982430         0.1974522          0.1551977
-      12     0.36305732       0.3982430         0.1974522          0.1551977
-      13     0.61146497       0.5256223         0.2929936          0.2650073
-      14     0.61146497       0.5256223         0.2929936          0.2650073
-      15     0.02547771       0.0761347         0.2929936          0.2650073
-      16     0.02547771       0.0761347         0.2929936          0.2650073
-      17     0.36305732       0.3982430         0.2929936          0.2650073
-      18     0.36305732       0.3982430         0.2929936          0.2650073
-      19     0.61146497       0.5256223         0.2643312          0.3352855
-      20     0.61146497       0.5256223         0.2643312          0.3352855
-      21     0.02547771       0.0761347         0.2643312          0.3352855
-      22     0.02547771       0.0761347         0.2643312          0.3352855
-      23     0.36305732       0.3982430         0.2643312          0.3352855
-      24     0.36305732       0.3982430         0.2643312          0.3352855
-              px_int     px_comp     ratio count_comp count_int   PropScore
-      1  0.105534701 0.040456403 2.6086032         29        35 0.026086032
-      2  0.044410530 0.088063240 0.5043027         63        11 0.005043027
-      3  0.004397279 0.005859980 0.7503915          3         3 0.007503915
-      4  0.001850439 0.012755678 0.1450678          9         0 0.001450678
-      5  0.062661229 0.030652205 2.0442649         19        24 0.020442649
-      6  0.026368752 0.066722009 0.3952032         44         4 0.003952032
-      7  0.084975993 0.025678915 3.3091739         19        15 0.033091739
-      8  0.035759128 0.055896428 0.6397391         38        17 0.006397391
-      9  0.003540666 0.003719509 0.9519178          2         2 0.009519178
-      10 0.001489964 0.008096419 0.1840275          9         0 0.001840275
-      11 0.050454496 0.019455891 2.5932761         18        21 0.025932761
-      12 0.021231982 0.042350497 0.5013396         20         7 0.005013396
-      13 0.126093409 0.043847958 2.8756963         36        40 0.028756963
-      14 0.053061932 0.095445787 0.5559379         65        21 0.005559379
-      15 0.005253892 0.006351236 0.8272235          5         1 0.008272235
-      16 0.002210914 0.013825017 0.1599212         10         0 0.001599212
-      17 0.074867961 0.033221851 2.2535759         25        24 0.022535759
-      18 0.031505522 0.072315471 0.4356678         40         6 0.004356678
-      19 0.113758184 0.055476146 2.0505784         24        29 0.020505784
-      20 0.047871091 0.120757378 0.3964237         85        24 0.003964237
-      21 0.004739924 0.008035542 0.5898699          0         1 0.005898699
-      22 0.001994629 0.017491319 0.1140354         14         1 0.001140354
-      23 0.067543922 0.042032066 1.6069617         35        26 0.016069617
-      24 0.028423460 0.091493055 0.3106625         71         2 0.003106625
-
-# Char, List, expected N of 300
-
-    Code
-      propscores(df = fm_data_char, cov_cols = c("risk_ass", "category",
-        "sus_age_bin"), arm_col = "FM_equip", intervention_level = TRUE, cov_dist = list(
-        c("risk_ass", "category")), pz1_fn = pz1_expectedN(300))
-    Message
-      Column risk_ass has been coerced to a factor with 2 levels
-      There are 1 NA values in the category column. These rows will be lost.
-      Column category has been coerced to a factor with 3 levels
-      There are 1 NA values in the sus_age_bin column. These rows will be lost.
-      p(z=1) has been set to 0.432895
-    Output
-         risk_ass          category sus_age_bin p_int_risk_ass.category
-      1      HIGH Course of conduct    Under 29             0.378980892
-      2    MEDIUM Course of conduct    Under 29             0.232484076
-      3      HIGH        Theft / CD    Under 29             0.022292994
-      4    MEDIUM        Theft / CD    Under 29             0.003184713
-      5      HIGH    Violent/Sexual    Under 29             0.302547771
-      6    MEDIUM    Violent/Sexual    Under 29             0.060509554
-      7      HIGH Course of conduct       29-32             0.378980892
-      8    MEDIUM Course of conduct       29-32             0.232484076
-      9      HIGH        Theft / CD       29-32             0.022292994
-      10   MEDIUM        Theft / CD       29-32             0.003184713
-      11     HIGH    Violent/Sexual       29-32             0.302547771
-      12   MEDIUM    Violent/Sexual       29-32             0.060509554
-      13     HIGH Course of conduct       33-39             0.378980892
-      14   MEDIUM Course of conduct       33-39             0.232484076
-      15     HIGH        Theft / CD       33-39             0.022292994
-      16   MEDIUM        Theft / CD       33-39             0.003184713
-      17     HIGH    Violent/Sexual       33-39             0.302547771
-      18   MEDIUM    Violent/Sexual       33-39             0.060509554
-      19     HIGH Course of conduct         40+             0.378980892
-      20   MEDIUM Course of conduct         40+             0.232484076
-      21     HIGH        Theft / CD         40+             0.022292994
-      22   MEDIUM        Theft / CD         40+             0.003184713
-      23     HIGH    Violent/Sexual         40+             0.302547771
-      24   MEDIUM    Violent/Sexual         40+             0.060509554
-         p_comp_risk_ass.category p_int_sus_age_bin p_comp_sus_age_bin       px_int
-      1                0.15812592         0.2452229          0.2445095 0.0929348047
-      2                0.36749634         0.2452229          0.2445095 0.0570104264
-      3                0.01464129         0.2452229          0.2445095 0.0054667532
-      4                0.06149341         0.2452229          0.2445095 0.0007809647
-      5                0.14202050         0.2452229          0.2445095 0.0741916508
-      6                0.25622255         0.2452229          0.2445095 0.0148383302
-      7                0.15812592         0.1974522          0.1551977 0.0748306219
-      8                0.36749634         0.1974522          0.1551977 0.0459044992
-      9                0.01464129         0.1974522          0.1551977 0.0044018013
-      10               0.06149341         0.1974522          0.1551977 0.0006288288
-      11               0.14202050         0.1974522          0.1551977 0.0597387318
-      12               0.25622255         0.1974522          0.1551977 0.0119477464
-      13               0.15812592         0.2929936          0.2650073 0.1110389874
-      14               0.36749634         0.2929936          0.2650073 0.0681163536
-      15               0.01464129         0.2929936          0.2650073 0.0065317051
-      16               0.06149341         0.2929936          0.2650073 0.0009331007
-      17               0.14202050         0.2929936          0.2650073 0.0886445698
-      18               0.25622255         0.2929936          0.2650073 0.0177289140
-      19               0.15812592         0.2643312          0.3352855 0.1001764777
-      20               0.36749634         0.2643312          0.3352855 0.0614527973
-      21               0.01464129         0.2643312          0.3352855 0.0058927340
-      22               0.06149341         0.2643312          0.3352855 0.0008418191
-      23               0.14202050         0.2643312          0.3352855 0.0799728184
-      24               0.25622255         0.2643312          0.3352855 0.0159945637
-             px_comp      ratio count_comp count_int  PropScore
-      1  0.038663291 2.40369617         29        35 1.04054697
-      2  0.089856352 0.63446184         63        11 0.27465507
-      3  0.003579934 1.52705404          3         3 0.66105337
-      4  0.015035724 0.05194061          9         0 0.02248481
-      5  0.034725363 2.13652627         19        24 0.92489058
-      6  0.062648851 0.23684920         44         4 0.10253073
-      7  0.024540772 3.04923672         19        15 1.31999796
-      8  0.057034571 0.80485394         38        17 0.34841688
-      9  0.002272294 1.93716215          2         2 0.83858694
-      10 0.009543633 0.06588987          9         0 0.02852337
-      11 0.022041249 2.71031524         18        21 1.17328069
-      12 0.039765139 0.30045780         20         7 0.13006655
-      13 0.041904525 2.64980899         36        40 1.14708787
-      14 0.097389220 0.69942395         65        21 0.30277682
-      15 0.003880049 1.68340807          5         1 0.72873818
-      16 0.016296204 0.05725878         10         0 0.02478701
-      17 0.037636472 2.35528374         25        24 1.01958950
-      18 0.067900851 0.26110003         40         6 0.11302878
-      19 0.053017327 1.88950449         24        29 0.81795619
-      20 0.123216196 0.49873961         85        24 0.21590166
-      21 0.004909012 1.20039108          0         1 0.51964276
-      22 0.020617850 0.04082963         14         1 0.01767492
-      23 0.047617414 1.67948679         35        26 0.72704068
-      24 0.085907706 0.18618311         71         2 0.08059765
+         risk_ass          category sus_age_bin    prop_int   prop_comp      ratio
+      1      HIGH Course of conduct    Under 29 0.111464968 0.042459736 2.62519218
+      2    MEDIUM Course of conduct    Under 29 0.035031847 0.092240117 0.37978971
+      3      HIGH        Theft / CD    Under 29 0.009554140 0.004392387 2.17515924
+      4    MEDIUM        Theft / CD    Under 29 0.000000000 0.013177160 0.00000000
+      5      HIGH    Violent/Sexual    Under 29 0.076433121 0.027818448 2.74756956
+      6    MEDIUM    Violent/Sexual    Under 29 0.012738854 0.064421669 0.19774175
+      7      HIGH Course of conduct       29-32 0.047770701 0.027818448 1.71723098
+      8    MEDIUM Course of conduct       29-32 0.054140127 0.055636896 0.97309755
+      9      HIGH        Theft / CD       29-32 0.006369427 0.002928258 2.17515924
+      10   MEDIUM        Theft / CD       29-32 0.000000000 0.013177160 0.00000000
+      11     HIGH    Violent/Sexual       29-32 0.066878981 0.026354319 2.53768577
+      12   MEDIUM    Violent/Sexual       29-32 0.022292994 0.029282577 0.76130573
+      13     HIGH Course of conduct       33-39 0.127388535 0.052708638 2.41684360
+      14   MEDIUM Course of conduct       33-39 0.066878981 0.095168375 0.70274375
+      15     HIGH        Theft / CD       33-39 0.003184713 0.007320644 0.43503185
+      16   MEDIUM        Theft / CD       33-39 0.000000000 0.014641288 0.00000000
+      17     HIGH    Violent/Sexual       33-39 0.076433121 0.036603221 2.08815287
+      18   MEDIUM    Violent/Sexual       33-39 0.019108280 0.058565154 0.32627389
+      19     HIGH Course of conduct         40+ 0.092356688 0.035139092 2.62831741
+      20   MEDIUM Course of conduct         40+ 0.076433121 0.124450952 0.61416261
+      21     HIGH        Theft / CD         40+ 0.003184713 0.000000000        Inf
+      22   MEDIUM        Theft / CD         40+ 0.003184713 0.020497804 0.15536852
+      23     HIGH    Violent/Sexual         40+ 0.082802548 0.051244510 1.61583258
+      24   MEDIUM    Violent/Sexual         40+ 0.006369427 0.103953148 0.06127209
+         count_comp count_int  PropScore
+      1          29        35 1.15676986
+      2          63        11 0.16735129
+      3           3         3 0.95846645
+      4           9         0 0.00000000
+      5          19        24 1.21069447
+      6          44         4 0.08713331
+      7          19        15 0.75668404
+      8          38        17 0.42878762
+      9           2         2 0.95846645
+      10          9         0 0.00000000
+      11         18        21 1.11821086
+      12         20         7 0.33546326
+      13         36        40 1.06496273
+      14         65        21 0.30965839
+      15          5         1 0.19169329
+      16         10         0 0.00000000
+      17         25        24 0.92012780
+      18         40         6 0.14376997
+      19         24        29 1.15814696
+      20         85        24 0.27062582
+      21          0         1        Inf
+      22         14         1 0.06846189
+      23         35        26 0.71200365
+      24         71         2 0.02699906
 

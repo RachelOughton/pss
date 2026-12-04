@@ -7,7 +7,7 @@
 \alias{pz1_expectedN}
 \title{Propensity score data frame}
 \usage{
-propscores(df, cov_cols, arm_col, intervention_level, cov_dist, pz1_fn)
+propscores(df, cov_cols, arm_col, intervention_level, pz1_fn)
 
 pz1_estimate(n_pz1)
 
@@ -23,8 +23,6 @@ pz1_expectedN(n_pz1)
 \item{arm_col}{The name of the column indicating which rows are treated cases and which are comparison cases. These should be factor or character, with only two levels / options.}
 
 \item{intervention_level}{The value in the \code{arm_col} for the treatment cases}
-
-\item{cov_dist}{Either "joint" for fully joint distribution, "marginal" for fully marginal distribution, or a list of of character vectors indicating groups of covariates that should be considered jointly.}
 
 \item{pz1_fn}{One of the functions used to specify p(Z=1): \code{\link[=pz1_rescale]{pz1_rescale()}}, \code{\link[=pz1_estimate]{pz1_estimate()}} or \code{\link[=pz1_expectedN]{pz1_expectedN()}}. Each of these has one numerical argument, \code{n_pz1}, whose meaning depends on the function being used.}
 
@@ -69,33 +67,28 @@ One of \code{\link[=pz1_estimate]{pz1_estimate()}}, \code{\link[=pz1_rescale]{pz
 }}
 \examples{
 # Creates a propensity score data frame from `fm_data`
-# using the joint approach, and rescaling so that the
-# highest propensity score is 1.
+# rescaling so that the highest propensity score is 1.
 propscores(
   df = fm_data,
   cov_cols = c("risk_ass", "category", "sus_age_bin"),
   arm_col = "FM_equip",
   intervention_level = TRUE,
-  cov_dist = "joint",
   pz1_fn = pz1_rescale(1)
 )
 
 # Creates a propensity score data frame from `fm_data`
-# using the fully marginal approach, and setting p(Z=1)
-# so that the expected size of the matched comparison
-# group will be 300
+# setting p(Z=1) so that the expected size of the
+# matched comparison group will be 300
 propscores(
   df = fm_data,
   cov_cols = c("risk_ass", "category", "sus_age_bin"),
   arm_col = "FM_equip",
   intervention_level = TRUE,
-  cov_dist = "marginal",
   pz1_fn = pz1_expectedN(300)
 )
 
 # Creates a propensity score data frame from `fm_data`
-# for which "risk_ass" and "category" are considered
-# jointly and "sus_age_bin" marginally, and setting p(Z=1)
+# setting p(Z=1) = 0.3
 # so that the expected size of the matched comparison
 # group will be 300
 propscores(
@@ -103,8 +96,7 @@ propscores(
   cov_cols = c("risk_ass", "category", "sus_age_bin"),
   arm_col = "FM_equip",
   intervention_level = TRUE,
-  cov_dist = "marginal",
-  pz1_fn = pz1_expectedN(300)
+  pz1_fn = pz1_estimate(0.3)
 )
 }
 \seealso{

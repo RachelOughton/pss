@@ -7,18 +7,16 @@ load("data/fm_data.rda")
 eg_j_est1 = propscores(
   df = fm_data,
   cov_cols = c("risk_ass", "category", "sus_age_bin"),
-  arm_col = "Arm",
-  intervention_level = "Intervention",
-  cov_dist = "joint",
+  arm_col = "FM_equip",
+  intervention_level = TRUE,
   pz1_fn = pz1_estimate(1)
 )
 
 eg_m_resc15 = propscores(
   df = fm_data,
-  cov_cols = c("risk_ass", "category", "sus_age_bin"),
-  arm_col = "Arm",
-  intervention_level = "Intervention",
-  cov_dist = "marginal",
+  cov_cols = c("risk_ass", "category", "nprev_sus_bin"),
+  arm_col = "FM_equip",
+  intervention_level = TRUE,
   pz1_fn = pz1_rescale(1.5)
 )
 

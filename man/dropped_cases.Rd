@@ -26,27 +26,26 @@ The rows will be ordered in descending order of \code{n_dropped}
 \code{\link[=dropped_cases]{dropped_cases()}} summarises the treated cases that are dropped for a particular matched sample, showing counts for each combination of covariates. Treated cases will only be dropped if \code{sampling = "downsample"} and/or \code{drop_int = TRUE}.
 }
 \examples{
-## First use [propscores()] to create a propensity score data frame
-## This example uses the joint approach and specifies p(Z=1) such
-## that the expected size of the comparison group is 300
+## First use `propscores` to create a propensity score data frame
+## This example specifies p(Z=1) such that the expected size of
+## the comparison group is 300
 
-eg_j_exp300 <- propscores(
+eg_exp300 <- propscores(
   df = fm_data,
   cov_cols = c("risk_ass", "category", "sus_age_bin"),
   arm_col = "FM_equip",
   intervention_level = TRUE,
-  cov_dist = "joint",
   pz1_fn = pz1_expectedN(300)
 )
 
-## Now we can use `eg_j_exp300` to find a matched comparison group
+## Now we can use `eg_exp300` to find a matched comparison group
 ## In this version we sample from the comparison group with replacement
 ## and do not drop any intervention cases for which there are no
 ## comparison cases to sample
 
 match_j_exp300 <- matched_sample(
   df = fm_data,
-  propscores = eg_j_exp300,
+  propscores = eg_exp300,
   seed = 20,
   sampling = "downsample",
   drop_int = TRUE

@@ -7,7 +7,7 @@
       There are 1 NA values in the category column. These rows will be lost.
       There are 1 NA values in the sus_age_bin column. These rows will be lost.
     Output
-      # A tibble: 997 x 10
+      # A tibble: 997 x 13
          FM_equip risk_ass category       victim_age suspect_age sus_age_bin nprev_sus
          <lgl>    <fct>    <fct>               <dbl>       <dbl> <fct>           <dbl>
        1 TRUE     MEDIUM   Violent/Sexual         28          35 33-39               0
@@ -21,5 +21,7 @@
        9 TRUE     HIGH     Violent/Sexual         31          28 Under 29            1
       10 TRUE     HIGH     Violent/Sexual         34          36 33-39               1
       # i 987 more rows
-      # i 3 more variables: nprev_sus_bin <fct>, arm_given <tibble[,1]>, Arm <chr>
+      # i 6 more variables: nprev_sus_bin <fct>, nprev_sus_binned <fct>,
+      #   suspect_age_binned <fct>, victim_age_binned <fct>, arm_given <tibble[,1]>,
+      #   Arm <chr>
 
