@@ -163,3 +163,39 @@ ps_uis_j = propscores(
 library(readxl)
 
 jias = read_xlsx("working/JIAS_data.xlsx")
+
+ps_jias_j = propscores(df = jias, cov_cols = c("gender", "agecat"), arm_col = "intervention", intervention_level = "Intervention", cov_dist = "joint", pz1_fn = pz1_estimate(0.5))
+
+ps_jias_j |> select(c("gender", "agecat", "count_int", "count_comp", "PropScore"))
+
+
+cand_jias_j100 = candidates(
+  jias,
+  ps_jias_j,
+  seeds = 1:100,
+  smd_cols = c("gender", "agecat"),
+  smd_order = 2,
+  sampling = "downsample",
+  drop_int = T
+)
+
+plot_smd(cand_jias_j100, smd_thresh = 0.1)
+
+# marginal
+ps_jias_m = propscores(df = jias, cov_cols = c("gender", "agecat"), arm_col = "intervention", intervention_level = "Intervention", cov_dist = "marginal", pz1_fn = pz1_estimate(0.5))
+
+ps_jias_m |> select(c("gender", "agecat", "count_int", "count_comp", "PropScore"))
+
+
+cand_jias_m100 = candidates(
+  jias,
+  ps_jias_m,
+  seeds = 1:100,
+  smd_cols = c("gender", "agecat"),
+  smd_order = 2,
+  sampling = "downsample",
+  drop_int = T
+)
+
+plot_smd(cand_jias_m100, smd_thresh = 0.1)
+
