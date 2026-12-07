@@ -24,7 +24,7 @@ knitr::opts_chunk$set(
 ```
 
 
-This vignette provides a comprehensive overview of the propensity score sampling workflow using the `pss` package. The methodology behind the approach is only described where it is relevant to the use of the code; for full details see @oughton26pss.
+This vignette provides a comprehensive overview of the propensity score sampling workflow using the `pss` package. The methodology behind the approach is only described where it is relevant to the use of the code; for full details see @oughton2026pss.
 
 
 
