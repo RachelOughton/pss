@@ -123,7 +123,18 @@ matched_sample <- function(
   ## Label by 0, 1 etc. so I can include multiples this way
   df$include <- 0
 
+
+  if (anyDuplicated(propscores[cov_cols])) {
+    stop("There must be exactly one propensity score for each covariate combination.")
+  }
   df <- dplyr::left_join(df, propscores, by = cov_cols)
+  if (anyNA(df$PropScore)) {
+    stop("Some rows have no corresponding propensity score.")
+  }
+
+  if (any(df$PropScore < 0)) {
+    stop("Propensity scores must be non-negative.")
+  }
   if (tolower(sampling) == "repeat") {
     for (i in 1:nrow(df)) {
       arm_i <- df$Arm[i]

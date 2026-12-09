@@ -165,7 +165,8 @@ candidates <- function(
     prog_perc <- (1:10) * 10
   }
 
-  for (j in 1:length(seeds)) {
+#  for (j in 1:length(seeds)) {
+  for (j in seq_along(seeds)){
     if (length(seeds) >= 20) {
       if (j %in% prog_ints) {
         message(sprintf("%g percent complete", prog_perc[prog_ints == j]))
@@ -215,7 +216,8 @@ candidates <- function(
       eg_smd_sorted <- eg_smd_sorted[n_unique == ncol(eg_smd_sorted), ]
       smd_int_prev <- eg_smd_sorted # to pass onto next order, if there is one
 
-      for (k in 1:nrow(eg_smd_sorted)) { # go through each interaction
+#      for (k in 1:nrow(eg_smd_sorted)) { # go through each interaction
+      for (k in seq_len(nrow(eg_smd_sorted))) { # go through each interaction
         SMD_name_k <- sprintf("SMD_%s", paste(eg_smd_sorted[k, ], collapse = ".")) # name of new column
         ## Next line is the one throwing the warning about grouping variables
         df_int_k <- df_j |> dplyr::select(tidyselect::all_of(as.character(eg_smd_sorted[k, ]))) # data for new column
@@ -240,7 +242,7 @@ candidates <- function(
   }
   df_out = df_out |>
     dplyr::rowwise() |>
-    dplyr::mutate(max_SMD = max(dplyr::c_across(tidyselect::starts_with("SMD")), na.rm = TRUE)) |>
+    dplyr::mutate(max_SMD = max(abs(dplyr::c_across(tidyselect::starts_with("SMD"))), na.rm = TRUE)) |>
     dplyr::ungroup()
   return(df_out)
 }

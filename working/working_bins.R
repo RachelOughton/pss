@@ -1,7 +1,7 @@
 ## Working for binning functions
 
 df_bin = quantile_bin(
-  df = eg_data,
+  df = fm_data,
   cols = c("suspect_age", "victim_age"),
   nbins = 4
 )

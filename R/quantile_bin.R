@@ -87,6 +87,13 @@ quantile_bin <- function(
       )
   }
 
+  ## Check nbins and digits
+
+  if(!is.numeric(nbins))
+    stop("nbins must be either a single integer or a vector the length of cols")
+  if(!is.numeric(digits))
+    stop("digits must be either a single integer or a vector the length of cols")
+
   if(length(nbins) == 1){
     nbins = rep(nbins, length(cols))
   } else if (length(nbins) != length(cols)){
@@ -105,10 +112,22 @@ quantile_bin <- function(
     nbins_i = nbins[i]
     digits_i = digits[i]
     quant_seq = (1:(nbins_i-1))/nbins_i
-    breaks_i = stats::quantile(df[[col_i]], quant_seq, na.rm=TRUE) |> round(digits=digits_i)
+    breaks_i = stats::quantile(df[[col_i]], quant_seq, na.rm=TRUE) |>
+      round(digits=digits_i) |>
+      unique()
+    nbins_i_orig = nbins_i
+    nbins_i = length(breaks_i)+1
+    if(nbins_i!=nbins_i_orig){
+      message(
+        sprintf(
+          "%s has been binned into %g bins rather than %g",
+          col_i, nbins_i, nbins_i_orig
+          )
+        )
+    }
     labels_i = rep(NA, nbins_i)
     labels_i[1] = sprintf("Under %g", breaks_i[1])
-    labels_i[nbins] = sprintf("Over %g", breaks_i[nbins_i-1])
+    labels_i[nbins_i] = sprintf("Over %g", breaks_i[nbins_i-1])
     for (j in 2:(nbins_i - 1)){
       labels_i[j] = sprintf("%g to %g", breaks_i[j-1], breaks_i[j])
     }

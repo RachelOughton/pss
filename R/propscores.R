@@ -20,8 +20,8 @@
 #'
 #' @return [propscores()] returns a data frame with a row for each combination of values of `cov_cols` and the following columns
 #' - a column for each element of `cov_cols`
-#' - `px_int`, the estimate of \eqn{p(x | Z=1)}
-#' - `px_comp`, the estimate of \eqn{p(x)}
+#' - `prop_int`, the estimate of \eqn{p(x | Z=1)}
+#' - `prop_comp`, the estimate of \eqn{p(x)}
 #' - `count_comp`, the number of cases in the comparison cohort
 #' - `count_int`, the number of cases in the intervention cohort
 #' - `PropScore`, which contains the estimated propensity score
@@ -134,10 +134,11 @@ pz1_estimate <- function(
   pz1_fn <- function(
     df
   ) {
+    if((n_pz1<=0)|(n_pz1 >=1))
+      stop("When supplying an estimate for p(z=1) n_pz1 should be between 0 and 1")
     pz1 <- n_pz1
     if(pz1 < 0)
-        stop(sprintf("n_pz1 should be positive but you have entered %g", pz1))
-    df$PropScore <- n_pz1 * df$ratio
+        stop(sprintf("n_pz1 should be positive but you have entered %g", n_pz1))
     return(pz1)
   }
   return(pz1_fn)
@@ -155,7 +156,7 @@ pz1_rescale <- function(
     df
   ) {
     if(n_pz1 < 0)
-      stop(sprintf("n_pz1 should be positive but you have entered %g", pz1))
+      stop(sprintf("n_pz1 should be positive but you have entered %g", n_pz1))
 
     df_finite <- df |> dplyr::filter(!is.infinite(.data$ratio))
     max_ratio <- max(df_finite$ratio, na.rm=T)
@@ -176,7 +177,7 @@ pz1_expectedN <- function(
     df
   ) {
     if(n_pz1 < 0)
-      stop(sprintf("n_pz1 should be positive but you have entered %g", pz1))
+      stop(sprintf("n_pz1 should be positive but you have entered %g", n_pz1))
 
     ## should already have count_comp for every combination
     df_noninf <- df |> dplyr::filter(!is.infinite(.data$ratio))
