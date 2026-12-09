@@ -11,7 +11,7 @@ candidates(
   smd_cols,
   smd_order,
   sampling = "repeat",
-  drop_int = FALSE,
+  drop_unmatched = FALSE,
   use_attr = TRUE,
   cov_cols = NULL,
   arm_col = NULL,
@@ -31,7 +31,7 @@ candidates(
 
 \item{sampling}{character. What should happen when there aren't enough comparison cases to cover the treated cases. Should be one of \code{repeat} (to repeat-sample the comparison cases) and \code{downsample} (to drop treated cases)}
 
-\item{drop_int}{logical. Passed to \code{\link[=matched_sample]{matched_sample()}}. Should cases in the intervention/treated group be dropped if there are no equivalent cases in the comparison cohort to sample from?}
+\item{drop_unmatched}{logical. Passed to \code{\link[=matched_sample]{matched_sample()}}. Should cases in the intervention/treated group be dropped if there are no equivalent cases in the comparison cohort to sample from?}
 
 \item{use_attr}{logical. Should the attributes of \code{propscores} (set by \code{\link[=propscores]{propscores()}}) be used to specify \code{cov_cols}, \code{arm_col} and \code{intervention_level}? Default \code{TRUE}}
 
@@ -56,7 +56,7 @@ candidates(
 
 The sizes of the comparison and treated groups for each candidate dataset are given in columns \code{n_comp} and \code{n_int}, and the balance is assessed using the standardised mean difference (SMD). Balance can be assessed for marginally for numerical and categorical covariates, and for interactions of categorical covariates.
 
-The arguments \code{sampling} and \code{drop_int} are passed on to \code{\link[=matched_sample]{matched_sample()}} to determine how the propensity score sampling approach is performed.
+The arguments \code{sampling} and \code{drop_unmatched} are passed on to \code{\link[=matched_sample]{matched_sample()}} to determine how the propensity score sampling approach is performed.
 }
 \examples{
 ## First use `propscores` to create a propensity score data frame

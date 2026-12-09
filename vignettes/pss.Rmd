@@ -72,7 +72,7 @@ The user must set `sampling` to either `"downsample"` or `"repeat"`. This tells 
   - If `sampling = "downsample"` then the treated cases will be downsampled to maintain balance.
   - If `sampling = "repeat"` then the comparison cases will be repeat-sampled to maintain balance.
   
-If there are some covariate combinations for which there are treated cases but no comparison cases then the propensity score may be infinite. In this case the argument `drop_int` determines whether those treated cases are retained (`drop_int = FALSE`) or dropped (`drop_int = TRUE`). 
+If there are some covariate combinations for which there are treated cases but no comparison cases then the propensity score may be infinite. In this case the argument `drop_unmatched` determines whether those treated cases are retained (`drop_unmatched = FALSE`) or dropped (`drop_unmatched = TRUE`). 
 
 
 
@@ -151,9 +151,9 @@ The main arguments to `candidates()` are
   - `seeds`: a vector of random seeds
   - `smd_cols`: a vector of covariates for which SMD should be calculated. This can include covariates not in `cov_cols`
   - `smd_order`: the order of interactions for SMD
-  - `sampling`, `drop_int`: arguments that are passed on to `matched_sample()`. The defaults for these are `sampling = "repeat"` and `drop_int = FALSE`.
+  - `sampling`, `drop_unmatched`: arguments that are passed on to `matched_sample()`. The defaults for these are `sampling = "repeat"` and `drop_unmatched = FALSE`.
   
-We can generate candidates using `ps_est03`, repeat-sampling comparison cases where necessary (the two propensity scores greater than one). There are no infinite propensity scores so we will leave `drop_int` as its default.
+We can generate candidates using `ps_est03`, repeat-sampling comparison cases where necessary (the two propensity scores greater than one). There are no infinite propensity scores so we will leave `drop_unmatched` as its default.
 
 ```{r, cache=T}
 cand_simp1 = candidates(
@@ -193,7 +193,7 @@ cand_simp1 |>
 
 ## Final matched sample (`matched_sample()`)
 
-For this example we will choose `seed = 97`. We can now create that matched sample using `matched_sample()`. Because we are otherwise using the default options we don't need to specify `sampling`, `drop_int`, `use_attr` etc.
+For this example we will choose `seed = 97`. We can now create that matched sample using `matched_sample()`. Because we are otherwise using the default options we don't need to specify `sampling`, `drop_unmatched`, `use_attr` etc.
 
 ```{r}
 matched_df_97 = matched_sample(
@@ -273,7 +273,7 @@ Here we make the following choices:
 
   - the joint approach with $\tilde{p}(Z=1)$ for an expected comparison group size of 300
   - Downsampling treated cases where there are not enough comparison cases to match to treated cases (`sampling = "repeat"`)
-  - dropping treated cases for which there are no comparison cases to sample (`drop_int = TRUE`)
+  - dropping treated cases for which there are no comparison cases to sample (`drop_unmatched = TRUE`)
   - seeds `251:500`
   - Calculating the SMD for the covariates in `smd_cols` and their second order interactions (set by `smd_order = 2`)
 
@@ -283,7 +283,7 @@ cand1 = candidates(
   propscores = ps_exp300,
   seeds = 251:500,
   sampling = "downsample",
-  drop_int = TRUE,
+  drop_unmatched = TRUE,
   smd_cols = c("nprev_sus_binned", "risk_ass", "category", "suspect_age_binned"),
   smd_order = 2
 )
@@ -313,7 +313,7 @@ match_395 = matched_sample(
   propscores = ps_exp300,
   seed = 395,
   sampling = "downsample", 
-  drop_int = T
+  drop_unmatched = T
 )
 ```
 

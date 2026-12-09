@@ -23,7 +23,7 @@ The rows will be ordered in descending order of \code{n_dropped}
 }
 }
 \description{
-\code{\link[=dropped_cases]{dropped_cases()}} summarises the treated cases that are dropped for a particular matched sample, showing counts for each combination of covariates. Treated cases will only be dropped if \code{sampling = "downsample"} and/or \code{drop_int = TRUE}.
+\code{\link[=dropped_cases]{dropped_cases()}} summarises the treated cases that are dropped for a particular matched sample, showing counts for each combination of covariates. Treated cases will only be dropped if \code{sampling = "downsample"} and/or \code{drop_unmatched = TRUE}.
 }
 \examples{
 ## First use `propscores` to create a propensity score data frame
@@ -48,7 +48,7 @@ match_j_exp300 <- matched_sample(
   propscores = eg_exp300,
   seed = 20,
   sampling = "downsample",
-  drop_int = TRUE
+  drop_unmatched = TRUE
 )
 
 ## Finally we use [dropped_cases()] to summarise the treated / intervention

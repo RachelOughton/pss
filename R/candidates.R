@@ -5,7 +5,7 @@
 #'
 #' The sizes of the comparison and treated groups for each candidate dataset are given in columns `n_comp` and `n_int`, and the balance is assessed using the standardised mean difference (SMD). Balance can be assessed for marginally for numerical and categorical covariates, and for interactions of categorical covariates.
 #'
-#' The arguments `sampling` and `drop_int` are passed on to [matched_sample()] to determine how the propensity score sampling approach is performed.
+#' The arguments `sampling` and `drop_unmatched` are passed on to [matched_sample()] to determine how the propensity score sampling approach is performed.
 #'
 #'
 #' @name candidates
@@ -15,7 +15,7 @@
 #' @param smd_cols A character vector of columns for which to assess balance. This can be the same as `cov_cols` but it doesn't have to be
 #' @param smd_order An integer denoting the highest order of interaction for which to calculate the standardised mean difference (SMD) for categorical covariates
 #' @param sampling character. What should happen when there aren't enough comparison cases to cover the treated cases. Should be one of `repeat` (to repeat-sample the comparison cases) and `downsample` (to drop treated cases)
-#' @param drop_int logical. Passed to [matched_sample()]. Should cases in the intervention/treated group be dropped if there are no equivalent cases in the comparison cohort to sample from?
+#' @param drop_unmatched logical. Passed to [matched_sample()]. Should cases in the intervention/treated group be dropped if there are no equivalent cases in the comparison cohort to sample from?
 
 #' @param use_attr logical. Should the attributes of `propscores` (set by [propscores()]) be used to specify `cov_cols`, `arm_col` and `intervention_level`? Default `TRUE`
 #' @param cov_cols (only specify if `use_attr == FALSE`) A character vector containing the column names of the covariates to be matched on. These should all be factor / categorical data.
@@ -75,7 +75,7 @@ candidates <- function(
   smd_cols,
   smd_order,
   sampling = "repeat",
-  drop_int = FALSE,
+  drop_unmatched = FALSE,
   use_attr = TRUE,
   cov_cols = NULL,
   arm_col = NULL,
@@ -181,7 +181,7 @@ candidates <- function(
       intervention_level = intervention_level,
       seed = seeds[j],
       sampling = sampling,
-      drop_int = drop_int
+      drop_unmatched = drop_unmatched
     ) |> suppressMessages()
     df_j <- df_j |> expand_matched_df() |> dplyr::ungroup()
 

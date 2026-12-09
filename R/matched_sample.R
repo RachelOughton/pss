@@ -7,8 +7,8 @@
 #' @param df A data frame containing treated / intervention group and comparison cohort data.
 #' @param propscores A data frame with a column for each variable in `cov_cols` and a `PropScore` column giving the estimated propensity score for each combination of their levels. This should (usually) have been created by [propscores()] using `df` as input.
 #' @param seed The random seed to be used, for reproducibility
-#' @param sampling character. What should happen when there aren't enough comparison cases to cover the treated cases. Should be one of `repeat` (to repeat-sample the comparison cases) and `downsample` (to drop treated cases)
-#' @param drop_int logical. Should cases in the intervention/treated group be dropped if there are no equivalent cases in the comparison cohort to sample from?
+#' @param sampling character. What should happen when there aren't enough comparison cases to cover the treated cases (indicated by a propensity score greater than one). Should be one of `repeat` and `downsample`. If `sampling == "repeat"` then all treated cases will be kept and comparison cases will be sampled with replacement. If `sampling == "downsample` then comparison cases are included at most once and some treated cases will be dropped to achieve balance.
+#' @param drop_unmatched logical. Should cases in the intervention/treated group be dropped if there are no equivalent cases in the comparison cohort to sample from?
 #' @param use_attr logical. Should the attributes of `propscores` (set by [propscores()]) be used to specify `cov_cols`, `arm_col` and `intervention_level`?
 #' @param cov_cols (only specify if `use_attr == FALSE`) A character vector containing the column names of the covariates to be matched on. These should all be factor / categorical data.
 #' @param arm_col (only specify if `use_attr == FALSE`) The name of the column indicating which rows are treated cases and which are comparison cases. These should be factor or character, with only two levels / options.
@@ -24,8 +24,8 @@
 #' [matched_sample()] will also issue messages indicating:
 #'  - How many comparison cases have been repeated (and how many times) if `sampling == "repeat"`
 #'   - How many intervention cases have been downsampled, if `sampling == "downsample"`
-#'   - How many (if any) intervention cases have been dropped because there are no similar comparison cases to sample from, if `drop_int == TRUE`
-#'   - How many (if any) intervention cases have been kept even though there are no similar comparison cases to sample from, if `drop_int == TRUE`
+#'   - How many (if any) intervention cases have been dropped because there are no similar comparison cases to sample from, if `drop_unmatched == TRUE`
+#'   - How many (if any) intervention cases have been kept even though there are no similar comparison cases to sample from, if `drop_unmatched == FALSE`
 #'
 #' @seealso [expand_matched_df()], [dropped_cases()], [repeat_cases()]
 #' @export
@@ -55,7 +55,7 @@
 #'   propscores = eg_exp300,
 #'   seed = 20,
 #'   sampling = "repeat",
-#'   drop_int = FALSE
+#'   drop_unmatched = FALSE
 #' )
 #'
 #' @importFrom rlang .data
@@ -66,7 +66,7 @@ matched_sample <- function(
   propscores,
   seed,
   sampling = "repeat",
-  drop_int = FALSE,
+  drop_unmatched = FALSE,
   use_attr = TRUE,
   cov_cols = NULL,
   arm_col = NULL,
@@ -200,7 +200,7 @@ matched_sample <- function(
     )
   }
 
-  if (drop_int) {
+  if (drop_unmatched) {
     ## Drop the intervention cases where there are no comparison cases to sample from
     df$include[is.infinite(df$PropScore)] <- 0
     if (sum(is.infinite(df$PropScore)) > 0) {

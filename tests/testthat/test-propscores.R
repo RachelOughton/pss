@@ -202,12 +202,13 @@ test_that("invalid covariate groups name the missing covariate", {
   )
 
   expect_error(
-    .props_fun(
+    propscores(
       df = dat,
-      cov_cols = "x",
-      cov_list = list("missing_variable")
+      cov_cols = "missing_var",
+      arm_col = "Arm",
+      intervention_level = "A"
     ),
-    "missing_variable"
+    "The following cov_col elements are missing from df: missing_var"
   )
 })
 

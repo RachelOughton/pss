@@ -48,7 +48,7 @@ match_j_exp300_rep <- matched_sample(
   propscores = eg_exp300,
   seed = 20,
   sampling = "repeat",
-  drop_int = FALSE
+  drop_unmatched = FALSE
 )
 
 ## Finally we use [repeat_cases()] to summarise the treated / intervention

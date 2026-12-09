@@ -31,7 +31,7 @@
 #'   propscores = eg_exp300,
 #'   seed = 20,
 #'   sampling = "repeat",
-#'   drop_int = FALSE
+#'   drop_unmatched = FALSE
 #' )
 #'
 #' ## Finally we use `expand_matched_df` to expand this so that each row is

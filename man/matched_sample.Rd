@@ -9,7 +9,7 @@ matched_sample(
   propscores,
   seed,
   sampling = "repeat",
-  drop_int = FALSE,
+  drop_unmatched = FALSE,
   use_attr = TRUE,
   cov_cols = NULL,
   arm_col = NULL,
@@ -23,9 +23,9 @@ matched_sample(
 
 \item{seed}{The random seed to be used, for reproducibility}
 
-\item{sampling}{character. What should happen when there aren't enough comparison cases to cover the treated cases. Should be one of \code{repeat} (to repeat-sample the comparison cases) and \code{downsample} (to drop treated cases)}
+\item{sampling}{character. What should happen when there aren't enough comparison cases to cover the treated cases (indicated by a propensity score greater than one). Should be one of \code{repeat} and \code{downsample}. If \code{sampling == "repeat"} then all treated cases will be kept and comparison cases will be sampled with replacement. If \verb{sampling == "downsample} then comparison cases are included at most once and some treated cases will be dropped to achieve balance.}
 
-\item{drop_int}{logical. Should cases in the intervention/treated group be dropped if there are no equivalent cases in the comparison cohort to sample from?}
+\item{drop_unmatched}{logical. Should cases in the intervention/treated group be dropped if there are no equivalent cases in the comparison cohort to sample from?}
 
 \item{use_attr}{logical. Should the attributes of \code{propscores} (set by \code{\link[=propscores]{propscores()}}) be used to specify \code{cov_cols}, \code{arm_col} and \code{intervention_level}?}
 
@@ -49,8 +49,8 @@ The data frame can be expanded into a usable data frame (that is, with row \code
 \itemize{
 \item How many comparison cases have been repeated (and how many times) if \code{sampling == "repeat"}
 \item How many intervention cases have been downsampled, if \code{sampling == "downsample"}
-\item How many (if any) intervention cases have been dropped because there are no similar comparison cases to sample from, if \code{drop_int == TRUE}
-\item How many (if any) intervention cases have been kept even though there are no similar comparison cases to sample from, if \code{drop_int == TRUE}
+\item How many (if any) intervention cases have been dropped because there are no similar comparison cases to sample from, if \code{drop_unmatched == TRUE}
+\item How many (if any) intervention cases have been kept even though there are no similar comparison cases to sample from, if \code{drop_unmatched == FALSE}
 }
 }
 \description{
@@ -80,7 +80,7 @@ match_j_exp300_repeat <- matched_sample(
   propscores = eg_exp300,
   seed = 20,
   sampling = "repeat",
-  drop_int = FALSE
+  drop_unmatched = FALSE
 )
 
 }

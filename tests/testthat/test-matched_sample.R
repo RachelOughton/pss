@@ -40,7 +40,7 @@ test_that("error1",{
       intervention_level = TRUE,
       seed = 20,
       sampling = "something",
-      drop_int = F
+      drop_unmatched = F
     )
   )
 })
@@ -52,7 +52,7 @@ test_that("error3 - not sure what!",{
       propscores = eg_j_est1,
       seed = 20,
       sampling = "something",
-      drop_int = F
+      drop_unmatched = F
     )
   )
 })
@@ -70,7 +70,7 @@ test_that("With replacement, not dropping. CHANGED", {
       intervention_level = TRUE,
       seed = 20,
       sampling = "repeat",
-      drop_int = F
+      drop_unmatched = F
     )
   )})
 
@@ -85,7 +85,7 @@ test_that("With replacement, not dropping", {
       intervention_level = TRUE,
       seed = 20,
       sampling = "repeat",
-      drop_int = F
+      drop_unmatched = F
     )
   )})
 
@@ -101,7 +101,7 @@ test_that("With replacement, not dropping . CHANGED", {
       intervention_level = TRUE,
       seed = 20,
       sampling = "repeat",
-      drop_int = F
+      drop_unmatched = F
     )
   )})
 
@@ -117,7 +117,7 @@ test_that("downsampling, dropping CHANGED" , {
       use_attr = F,
       seed = 20,
       sampling = "downsample",
-      drop_int = T
+      drop_unmatched = T
     )
   )})
 
@@ -131,7 +131,7 @@ test_that("With replacement, not dropping. Upper case repeat", {
       propscores = eg_mix_exp100,
       seed = 20,
       sampling = "RepEat",
-      drop_int = F
+      drop_unmatched = F
     )
   )})
 
@@ -143,7 +143,7 @@ test_that("With replacement, not dropping", {
       propscores = eg_m_resc15,
       seed = 20,
       sampling = "repeat",
-      drop_int = F
+      drop_unmatched = F
     )
   )})
 
@@ -155,7 +155,7 @@ test_that("downsampling, dropping", {
       propscores = eg_m_resc15,
       seed = 20,
       sampling = "downsample",
-      drop_int = T
+      drop_unmatched = T
     )
   )})
 
@@ -168,7 +168,7 @@ test_that("equal1",{
       propscores = eg_m_resc15,
       seed = 20,
       sampling = "Downsample",
-      drop_int = T
+      drop_unmatched = T
     ),
     matched_sample(
       df = fm_data,
@@ -179,7 +179,7 @@ test_that("equal1",{
       arm_col = "FM_equip",
       intervention_level = TRUE,
       sampling = "downsample",
-      drop_int = T
+      drop_unmatched = T
     )
   )
 })

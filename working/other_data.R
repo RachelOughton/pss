@@ -122,7 +122,7 @@ cand100_nhef_j_ddi = candidates(
   propscores = ps_nhef_j,
   seeds = 1:100,
   sampling = "downsample",
-  drop_int = T,
+  drop_unmatched = T,
   smd_cols = c("wt82_bin", "sex", "genhealth1982", "cancer1982", "cough1982", "incomeclass"),
   smd_order = 2
 )
@@ -175,7 +175,7 @@ cand_jias_j100 = candidates(
   smd_cols = c("gender", "agecat"),
   smd_order = 2,
   sampling = "downsample",
-  drop_int = T
+  drop_unmatched = T
 )
 
 plot_smd(cand_jias_j100, smd_thresh = 0.1)
@@ -193,7 +193,7 @@ cand_jias_m100 = candidates(
   smd_cols = c("gender", "agecat"),
   smd_order = 2,
   sampling = "downsample",
-  drop_int = T
+  drop_unmatched = T
 )
 
 plot_smd(cand_jias_m100, smd_thresh = 0.1)
@@ -220,7 +220,7 @@ cand_100 = candidates(
   smd_cols = c("category", "risk_ass", "nprev_sus_bin"),
   smd_order = 2,
   sampling = "downsample",
-  drop_int = T
+  drop_unmatched = T
 )
 
 plot_smd(cand_100, smd_thresh = 0.1)
@@ -232,7 +232,7 @@ match_7 = matched_sample(
   propscores = ps_df,
   seed = 7,
   sampling = "downsample",
-  drop_int = T
+  drop_unmatched = T
 )
 
 ## Usable data frame
