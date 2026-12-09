@@ -26,14 +26,19 @@ pz1_expectedN(n_pz1)
 
 \item{pz1_fn}{One of the functions used to specify p(Z=1): \code{\link[=pz1_rescale]{pz1_rescale()}}, \code{\link[=pz1_estimate]{pz1_estimate()}} or \code{\link[=pz1_expectedN]{pz1_expectedN()}}. Each of these has one numerical argument, \code{n_pz1}, whose meaning depends on the function being used.}
 
-\item{n_pz1}{An argument to \code{pz1_fn}. Its meaning depends on the function used for \code{pz1_fn}.}
+\item{n_pz1}{An argument to \code{pz1_fn}. Its meaning depends on the function used for \code{pz1_fn}.
+\itemize{
+\item If \code{pz1_estimate()} is used then \code{n_pz1} is the estimate of \eqn{p(z=1)}
+\item If \code{pz1_rescale()} is used then \code{n_pz1} is the desired maximum propensity score value
+\item If \code{pz1_expectedN()} is used then \code{n_pz1} is the expected size of the matched comparison group to aim for (note that if \code{sampling} is \code{downsample} then the actual size may be much smaller)
+}}
 }
 \value{
 \code{\link[=propscores]{propscores()}} returns a data frame with a row for each combination of values of \code{cov_cols} and the following columns
 \itemize{
 \item a column for each element of \code{cov_cols}
-\item \code{px_int}, the estimate of \eqn{p(x | Z=1)}
-\item \code{px_comp}, the estimate of \eqn{p(x)}
+\item \code{prop_int}, the estimate of \eqn{p(x | Z=1)}
+\item \code{prop_comp}, the estimate of \eqn{p(x)}
 \item \code{count_comp}, the number of cases in the comparison cohort
 \item \code{count_int}, the number of cases in the intervention cohort
 \item \code{PropScore}, which contains the estimated propensity score

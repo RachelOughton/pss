@@ -17,6 +17,9 @@
 #' @param intervention_level The value in the `arm_col` for the treatment cases
 #' @param pz1_fn One of the functions used to specify p(Z=1): [pz1_rescale()], [pz1_estimate()] or [pz1_expectedN()]. Each of these has one numerical argument, `n_pz1`, whose meaning depends on the function being used.
 #' @param n_pz1 An argument to `pz1_fn`. Its meaning depends on the function used for `pz1_fn`.
+#'  - If `pz1_estimate()` is used then `n_pz1` is the estimate of \eqn{p(z=1)}
+#'  - If `pz1_rescale()` is used then `n_pz1` is the desired maximum propensity score value
+#'  - If `pz1_expectedN()` is used then `n_pz1` is the expected size of the matched comparison group to aim for (note that if `sampling` is `downsample` then the actual size may be much smaller)
 #'
 #' @return [propscores()] returns a data frame with a row for each combination of values of `cov_cols` and the following columns
 #' - a column for each element of `cov_cols`
