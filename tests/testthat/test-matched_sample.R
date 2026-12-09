@@ -222,3 +222,73 @@ test_that("matching works with non-standard treatment variable names", {
 
 
 
+test_that("matched_sample is reproducible for a given seed", {
+
+  result1 <- matched_sample(
+    df = fm_data,
+    propscores = eg_m_resc15,
+    seed = 123,
+    sampling = "repeat"
+  )
+
+  result2 <- matched_sample(
+    df = fm_data,
+    propscores = eg_m_resc15,
+    seed = 123,
+    sampling = "repeat"
+  )
+
+  expect_equal(result1, result2)
+})
+
+test_that("matched_sample preserves the original observations", {
+
+  result <- matched_sample(
+    df = fm_data,
+    propscores = eg_m_resc15,
+    seed = 123,
+    sampling = "repeat"
+  )
+
+  expect_equal(nrow(result), nrow(
+    pss_check_data(
+      fm_data,
+      cov_cols = c("risk_ass", "category", "sus_age_bin"),
+      arm_col = "FM_equip",
+      intervention_level = TRUE
+    )
+  ))
+
+  expect_true(all(c("PropScore", "include", "seed") %in%
+                    names(result)))
+})
+
+test_that("duplicate propensity score combinations are rejected", {
+
+  ps <- eg_m_resc15
+  ps <- dplyr::bind_rows(ps, ps[1, ])
+
+  expect_error(
+    matched_sample(
+      df = fm_data,
+      propscores = ps,
+      seed = 123
+    ),
+    "exactly one propensity score"
+  )
+})
+
+test_that("negative propensity scores are rejected", {
+
+  ps <- eg_m_resc15
+  ps$PropScore[1] <- -0.5
+
+  expect_error(
+    matched_sample(
+      df = fm_data,
+      propscores = ps,
+      seed = 123
+    ),
+    "non-negative"
+  )
+})

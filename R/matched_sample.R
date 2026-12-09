@@ -5,7 +5,7 @@
 #'
 #' @name matched_sample
 #' @param df A data frame containing treated / intervention group and comparison cohort data.
-#' @param propscores A data frame with a column for each variable in `cov_cols` and a `PropScore` column giving the estimated propensity score for each combination of their levels. This should (usually) have been created by [propscores()] using `df` as input.
+#' @param propscores A data frame with a column for each variable in `cov_cols` and a `PropScore` column giving the estimated propensity score for each combination of their levels. This should (usually) have been created by [propscores()] using `df` as input. `PropScore` must be numeric, but can be infinite. This indicates that there are treated cases with this combination of covariate values, but no comparison cases. `drop_unmatched` determines how such cases are sampled.
 #' @param seed The random seed to be used, for reproducibility
 #' @param sampling character. What should happen when there aren't enough comparison cases to cover the treated cases (indicated by a propensity score greater than one). Should be one of `repeat` and `downsample`. If `sampling == "repeat"` then all treated cases will be kept and comparison cases will be sampled with replacement. If `sampling == "downsample` then comparison cases are included at most once and some treated cases will be dropped to achieve balance.
 #' @param drop_unmatched logical. Should cases in the intervention/treated group be dropped if there are no equivalent cases in the comparison cohort to sample from?
@@ -113,6 +113,9 @@ matched_sample <- function(
         paste(ps_df_names[!(ps_df_names %in% names(propscores))], collapse = ", ")
       )
     )
+  }
+  if (!is.numeric(propscores$PropScore)) {
+    stop("PropScore must be numeric.")
   }
   # Not sure I need these indices
   match_col_indices <- (1:ncol(df))[names(df) %in% cov_cols]

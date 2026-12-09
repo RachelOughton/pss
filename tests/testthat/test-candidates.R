@@ -227,7 +227,51 @@ test_that("expand_matched_df correctly expands valid data", {
 })
 
 
+test_that("max_SMD is the maximum absolute SMD", {
+
+  result <- candidates(
+    df = fm_data,
+    propscores = eg_j_est015,
+    seeds = 1:3,
+    smd_cols = c("risk_ass", "category", "sus_age_bin"),
+    smd_order = 1
+  )
+
+  smd_cols <- grep("^SMD_", names(result), value = TRUE)
+
+  expected <- apply(
+    abs(as.matrix(result[, smd_cols, drop = FALSE])),
+    1,
+    max,
+    na.rm = TRUE
+  )
+
+  expect_equal(result$max_SMD, expected)
+})
 
 
 
 
+
+test_that("invalid smd_order values are rejected", {
+
+  expect_error(
+    candidates(
+      df = fm_data,
+      propscores = eg_j_est015,
+      seeds = 1:3,
+      smd_cols = c("risk_ass", "category"),
+      smd_order = 0
+    )
+  )
+
+  expect_error(
+    candidates(
+      df = fm_data,
+      propscores = eg_j_est015,
+      seeds = 1:3,
+      smd_cols = c("risk_ass", "category"),
+      smd_order = 1.5
+    )
+  )
+})

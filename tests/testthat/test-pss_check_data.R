@@ -74,5 +74,29 @@ test_that("NA rows for arm_col are removed", {
   expect_true(all(c("Intervention", "Comparison") %in% out$Arm))
 })
 
+test_that("duplicated covariate names are rejected", {
+
+  expect_error(
+    pss_check_data(
+      df = fm_data,
+      cov_cols = c("risk_ass", "risk_ass"),
+      arm_col = "FM_equip",
+      intervention_level = TRUE
+    )
+  )
+})
+
+test_that("empty covariate lists are rejected", {
+
+  expect_error(
+    pss_check_data(
+      df = fm_data,
+      cov_cols = character(0),
+      arm_col = "FM_equip",
+      intervention_level = TRUE
+    )
+  )
+})
+
 
 

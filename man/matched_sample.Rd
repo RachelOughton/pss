@@ -19,7 +19,7 @@ matched_sample(
 \arguments{
 \item{df}{A data frame containing treated / intervention group and comparison cohort data.}
 
-\item{propscores}{A data frame with a column for each variable in \code{cov_cols} and a \code{PropScore} column giving the estimated propensity score for each combination of their levels. This should (usually) have been created by \code{\link[=propscores]{propscores()}} using \code{df} as input.}
+\item{propscores}{A data frame with a column for each variable in \code{cov_cols} and a \code{PropScore} column giving the estimated propensity score for each combination of their levels. This should (usually) have been created by \code{\link[=propscores]{propscores()}} using \code{df} as input. \code{PropScore} must be numeric, but can be infinite. This indicates that there are treated cases with this combination of covariate values, but no comparison cases. \code{drop_unmatched} determines how such cases are sampled.}
 
 \item{seed}{The random seed to be used, for reproducibility}
 

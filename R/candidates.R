@@ -131,6 +131,9 @@ candidates <- function(
   }
   if(smd_order > length(smd_cols))
     stop("`smd_order` should not be greater than the number of covariates in `smd_cols`")
+  if(!((smd_order > 0)&(smd_order %% 1 == 0))){
+    stop("`smd_order` must be a positive integer")
+  }
 
   ## Check some things specific to candidates (lots will be checked by matched_sample)
   df_out <- data.frame(

@@ -78,7 +78,7 @@ plot_smd = function(
     sdf,
     sdf_thresh |> dplyr::select(tidyselect::all_of(c("seed", "maxSMD"))),
     by = "seed")
-  sdf$alpha[sdf$maxSMD >= smd_thresh] = 0.3
+  sdf$alpha[sdf$maxSMD > smd_thresh] = 0.3
   }
 
   plot_out = ggplot2::ggplot(

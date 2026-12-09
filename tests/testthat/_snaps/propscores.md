@@ -68,20 +68,20 @@
          risk_ass          category sus_age_bin nprev_sus_bin    prop_int   prop_comp
       1    MEDIUM Course of conduct    Under 29          zero 0.028662420 0.004392387
       2      HIGH Course of conduct    Under 29          zero 0.028662420 0.001464129
-      3    MEDIUM        Theft / CD    Under 29          zero          NA          NA
+      3    MEDIUM        Theft / CD    Under 29          zero 0.000000000 0.000000000
       4      HIGH        Theft / CD    Under 29          zero 0.006369427 0.000000000
       5    MEDIUM    Violent/Sexual    Under 29          zero 0.006369427 0.000000000
       6      HIGH    Violent/Sexual    Under 29          zero 0.047770701 0.000000000
       7    MEDIUM Course of conduct       29-32          zero 0.025477707 0.002928258
       8      HIGH Course of conduct       29-32          zero 0.025477707 0.001464129
-      9    MEDIUM        Theft / CD       29-32          zero          NA          NA
-      10     HIGH        Theft / CD       29-32          zero          NA          NA
+      9    MEDIUM        Theft / CD       29-32          zero 0.000000000 0.000000000
+      10     HIGH        Theft / CD       29-32          zero 0.000000000 0.000000000
       11   MEDIUM    Violent/Sexual       29-32          zero 0.012738854 0.001464129
       12     HIGH    Violent/Sexual       29-32          zero 0.031847134 0.000000000
       13   MEDIUM Course of conduct       33-39          zero 0.022292994 0.002928258
       14     HIGH Course of conduct       33-39          zero 0.035031847 0.002928258
-      15   MEDIUM        Theft / CD       33-39          zero          NA          NA
-      16     HIGH        Theft / CD       33-39          zero          NA          NA
+      15   MEDIUM        Theft / CD       33-39          zero 0.000000000 0.000000000
+      16     HIGH        Theft / CD       33-39          zero 0.000000000 0.000000000
       17   MEDIUM    Violent/Sexual       33-39          zero 0.012738854 0.000000000
       18     HIGH    Violent/Sexual       33-39          zero 0.006369427 0.000000000
       19   MEDIUM Course of conduct         40+          zero 0.028662420 0.014641288
@@ -99,19 +99,19 @@
       31   MEDIUM Course of conduct       29-32           one 0.006369427 0.024890190
       32     HIGH Course of conduct       29-32           one 0.006369427 0.001464129
       33   MEDIUM        Theft / CD       29-32           one 0.000000000 0.004392387
-      34     HIGH        Theft / CD       29-32           one          NA          NA
+      34     HIGH        Theft / CD       29-32           one 0.000000000 0.000000000
       35   MEDIUM    Violent/Sexual       29-32           one 0.006369427 0.010248902
       36     HIGH    Violent/Sexual       29-32           one 0.006369427 0.005856515
       37   MEDIUM Course of conduct       33-39           one 0.022292994 0.016105417
       38     HIGH Course of conduct       33-39           one 0.035031847 0.005856515
       39   MEDIUM        Theft / CD       33-39           one 0.000000000 0.001464129
-      40     HIGH        Theft / CD       33-39           one          NA          NA
+      40     HIGH        Theft / CD       33-39           one 0.000000000 0.000000000
       41   MEDIUM    Violent/Sexual       33-39           one 0.000000000 0.029282577
       42     HIGH    Violent/Sexual       33-39           one 0.022292994 0.007320644
       43   MEDIUM Course of conduct         40+           one 0.022292994 0.026354319
       44     HIGH Course of conduct         40+           one 0.025477707 0.004392387
       45   MEDIUM        Theft / CD         40+           one 0.000000000 0.004392387
-      46     HIGH        Theft / CD         40+           one          NA          NA
+      46     HIGH        Theft / CD         40+           one 0.000000000 0.000000000
       47   MEDIUM    Violent/Sexual         40+           one 0.003184713 0.039531479
       48     HIGH    Violent/Sexual         40+           one 0.006369427 0.011713031
       49   MEDIUM Course of conduct    Under 29        2 plus 0.003184713 0.058565154
@@ -135,7 +135,7 @@
       67   MEDIUM Course of conduct         40+        2 plus 0.025477707 0.083455344
       68     HIGH Course of conduct         40+        2 plus 0.031847134 0.024890190
       69   MEDIUM        Theft / CD         40+        2 plus 0.003184713 0.014641288
-      70     HIGH        Theft / CD         40+        2 plus          NA          NA
+      70     HIGH        Theft / CD         40+        2 plus 0.000000000 0.000000000
       71   MEDIUM    Violent/Sexual         40+        2 plus 0.000000000 0.057101025
       72     HIGH    Violent/Sexual         40+        2 plus 0.038216561 0.038067350
                ratio count_comp count_int   PropScore

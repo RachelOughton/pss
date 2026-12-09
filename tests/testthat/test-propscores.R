@@ -78,12 +78,12 @@ test_that("Joint, rescale to 1.5", {
   # This doesn't work because there is no comparison row for this combo
   expect_equal(
     ps_test1$prop_comp[
-      (ps_test1$category == "Theft / CD")&
-        (ps_test1$risk_ass == "HIGH")&
-        (ps_test1$sus_age_bin == "Under 29")],
+      (ps_test1$category == "Theft / CD") &
+        (ps_test1$risk_ass == "HIGH") &
+        (ps_test1$sus_age_bin == "Under 29")
+    ],
     df_tcd_h_u29$n[df_tcd_h_u29$Arm == "Comparison"] / n_comp
   )
-
   expect_equal(
     ps_test1$ratio[
       (ps_test1$category == "Theft / CD")&
@@ -310,4 +310,88 @@ test_that("pz1_expectedN gives the requested expected comparison sample size", {
   expected_N <- sum(ps$count_comp * ps$PropScore)
 
   expect_equal(expected_N, target_N)
+})
+
+
+test_that("unobserved covariate combinations have zero probabilities", {
+
+  dat <- data.frame(
+    group = c("treated", "control", "treated", "control"),
+    x = factor(c("A", "A", "B", "B"),
+               levels = c("A", "B")),
+    y = factor(c("A", "A", "B", "B"),
+               levels = c("A", "B"))
+  )
+
+  ps <- propscores(
+    df = dat,
+    cov_cols = c("x", "y"),
+    arm_col = "group",
+    intervention_level = "treated",
+    pz1_fn = pz1_rescale(1)
+  )
+
+  # A/B and B/A occur in neither group
+  absent <- (ps$x == "A" & ps$y == "B") |
+    (ps$x == "B" & ps$y == "A")
+
+  expect_equal(ps$prop_int[absent], c(0, 0))
+  expect_equal(ps$prop_comp[absent], c(0, 0))
+  expect_equal(ps$ratio[absent], c(0, 0))
+  expect_equal(ps$PropScore[absent], c(0, 0))
+})
+
+
+test_that("propensity scores are calculated correctly", {
+
+  dat <- data.frame(
+    group = c(
+      rep("treated", 4),
+      rep("control", 8)
+    ),
+    x = factor(c(
+      "A", "A", "A", "B",
+      "A", "A", "B", "B",
+      "B", "B", "B", "B"
+    ))
+  )
+
+  ps <- propscores(
+    df = dat,
+    cov_cols = "x",
+    arm_col = "group",
+    intervention_level = "treated",
+    pz1_fn = pz1_estimate(0.25)
+  )
+
+  # p(x | Z = 1)
+  expect_equal(ps$prop_int, c(0.75, 0.25))
+
+  # p(x | Z = 0)
+  expect_equal(ps$prop_comp, c(0.25, 0.75))
+
+  # Ratio
+  expect_equal(ps$ratio, c(3, 1/3))
+
+  # Propensity score
+  expect_equal(ps$PropScore, c(0.75, 1/12))
+})
+
+test_that("errors if missing data remove an entire group", {
+
+  dat <- data.frame(
+    group = c("treated", "treated", "control", "control"),
+    x = c("A", "B", NA, NA)
+  )
+
+  expect_error(
+    propscores(
+      df = dat,
+      cov_cols = "x",
+      arm_col = "group",
+      intervention_level = "treated",
+      pz1_fn = pz1_rescale(1)
+    ),
+    "Both intervention and comparison groups"
+  )
 })

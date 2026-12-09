@@ -15,7 +15,7 @@
 ) {
   df <- df |> dplyr::ungroup()
   # Try to solve no visible binding
-  Arm <- count <- comb_int <- comb_comp <- NULL
+  Arm <- count <- comb_int <- comb_comp <- prop_int <- prop_comp <- NULL
 
   ## Split dataset by arm
 
@@ -60,18 +60,22 @@
 
   df_out = dplyr::left_join(df_out, cov_df, by = cov_cols)
 
+  # df_out <- df_out |>
+  #   dplyr::mutate(
+  #     dplyr::across(
+  #       dplyr::starts_with("p_int"),
+  #       ~ tidyr::replace_na(.x, 0)
+  #     ),
+  #     dplyr::across(
+  #       dplyr::starts_with("p_comp"),
+  #       ~ tidyr::replace_na(.x, 0)
+  #     )
+  #   )
   df_out <- df_out |>
     dplyr::mutate(
-      dplyr::across(
-        dplyr::starts_with("p_int"),
-        ~ tidyr::replace_na(.x, 0)
-      ),
-      dplyr::across(
-        dplyr::starts_with("p_comp"),
-        ~ tidyr::replace_na(.x, 0)
-      )
+      prop_int = tidyr::replace_na(prop_int, 0),
+      prop_comp = tidyr::replace_na(prop_comp, 0)
     )
-
 
   ## Find ratio
   df_out$ratio <- df_out$prop_int / df_out$prop_comp

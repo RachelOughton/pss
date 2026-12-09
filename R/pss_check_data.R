@@ -49,6 +49,12 @@ pss_check_data <- function(
     )
   }
 
+  if((length(cov_cols) == 0)){
+    stop("No `cov_cols` have been supplied")
+  }
+  if(length(cov_cols) > length(unique(cov_cols)))
+    stop("Some elements of `cov_cols` are duplicated")
+
   # Check the variables are factor variables
 
   if(any(is.na(df[[arm_col]]))){
@@ -141,6 +147,7 @@ pss_check_data <- function(
     #    }
   }
 
+
   ## Need to actually lose the NAs (but only from cov_cols or arm_col)
   ## Ungroup is because my dataset was previously grouped by one of the ID variables.
   ## Hopefully testing with another dataset will show if this causes a problem
@@ -150,6 +157,12 @@ pss_check_data <- function(
   any_NA <- apply(df_cols, 1, anyNA)
 
   df <- df[!any_NA, ]
+
+  if (length(unique(as.character(df[[arm_col]]))) != 2) {
+    stop(
+      "Both intervention and comparison groups must have observations after removing missing data."
+    )
+  }
 
   return(df)
 }

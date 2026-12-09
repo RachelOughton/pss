@@ -78,7 +78,7 @@ quantile_bin <- function(
     dplyr::select(tidyselect::all_of(cols)) |>
     lapply(class) |>
     unlist()
-  if(any(col_classes != "numeric")){
+  if(any(!(col_classes %in% c("numeric", "integer")))){
     stop(
       sprintf(
         "The following columns are not numeric: %s",
@@ -89,8 +89,8 @@ quantile_bin <- function(
 
   ## Check nbins and digits
 
-  if(!is.numeric(nbins))
-    stop("nbins must be either a single integer or a vector the length of cols")
+  if((!is.numeric(nbins))|(any(nbins == 1))|!(all(nbins %% 1 == 0)))
+    stop("nbins must be either a single positive integer or a vector of positive integers the length of cols")
   if(!is.numeric(digits))
     stop("digits must be either a single integer or a vector the length of cols")
 
@@ -107,7 +107,7 @@ quantile_bin <- function(
 
   # more checks?
 
-  for (i in 1:length(cols)){
+  for (i in seq_along(cols)){
     col_i = cols[i]
     nbins_i = nbins[i]
     digits_i = digits[i]
@@ -128,20 +128,18 @@ quantile_bin <- function(
     labels_i = rep(NA, nbins_i)
     labels_i[1] = sprintf("Under %g", breaks_i[1])
     labels_i[nbins_i] = sprintf("Over %g", breaks_i[nbins_i-1])
-    for (j in 2:(nbins_i - 1)){
-      labels_i[j] = sprintf("%g to %g", breaks_i[j-1], breaks_i[j])
+    if(nbins_i >= 3){
+      for (j in 2:(nbins_i - 1)){
+        labels_i[j] = sprintf("%g to %g", breaks_i[j-1], breaks_i[j])
+      }
     }
     df = breaks_bin(df=df, col=col_i, breaks = breaks_i, labels = labels_i)
-    #
-    # col_i_bin = sprintf("%s_bin", col_i)
-    # df[[col_i_bin]][!is.na(df[[col_i]])] = labels[1]
-    # for (j in 2:(nbins_i - 1)){
-    #   labels[j] = sprintf("%g to %g", breaks_i[j-1], breaks_i[j])
-    #   df[[col_i_bin]][df[[col_i]] >= breaks_i[j-1]] = labels[j]
-    # }
-    # df[[col_i_bin]][df[[col_i]]>=breaks_i[nbins_i - 1]]= labels[nbins_i]
-    # df[[col_i_bin]] = as.factor(df[[col_i_bin]])
+    unused_labels = labels_i[!(labels_i %in% unique(df$x_binned))]
+    if(length(unused_labels) > 0){
+      message(sprintf("The following bins are empty: %s", paste(unused_labels, collapse = ", ")))
+    }
   }
+
   return(df)
 
 }
@@ -163,7 +161,9 @@ breaks_bin <- function(
   n_bins = n_breaks+1
   if((min(breaks) < min(df[[col]], na.rm=T))|(max(breaks) > max(df[[col]], na.rm=T)))
     stop("Some breaks are outside the range of the data")
-
+  if(n_bins < 2){
+    "The breaks supplied must lead to at least two distinct bins"
+  }
   # Check labels has the correct length
 
   if(!is.null(labels)){
@@ -177,15 +177,21 @@ breaks_bin <- function(
     labels = rep(NA, n_bins)
     labels[1] = sprintf("Under %g", breaks[1])
     labels[n_bins] = sprintf("%g and over", breaks[n_breaks])
-    for (j in 2:(n_breaks)){
-      labels[j] = sprintf("%g to %g", breaks[j-1], breaks[j])
+    if(n_bins > 2){
+      for (j in 2:(n_breaks)){
+        labels[j] = sprintf("%g to %g", breaks[j-1], breaks[j])
+      }
+
     }
   }
   col_bin = sprintf("%s_binned", col)
   # Form bins
   df[[col_bin]][!is.na(df[[col]])] = labels[1]
-  for (j in 2:n_breaks){
-    df[[col_bin]][df[[col]] >= breaks[j-1]] = labels[j]
+  if(n_breaks >=2){
+    for (j in 2:n_breaks){
+      df[[col_bin]][df[[col]] >= breaks[j-1]] = labels[j]
+    }
+
   }
   df[[col_bin]][df[[col]]>=breaks[n_breaks]]= labels[n_bins]
   df[[col_bin]] = factor(df[[col_bin]], levels = labels)
