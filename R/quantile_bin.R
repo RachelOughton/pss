@@ -134,7 +134,8 @@ quantile_bin <- function(
       }
     }
     df = breaks_bin(df=df, col=col_i, breaks = breaks_i, labels = labels_i)
-    unused_labels = labels_i[!(labels_i %in% unique(df$x_binned))]
+    col_binned_i = sprintf("%s_binned", col_i)
+    unused_labels = labels_i[!(labels_i %in% unique(df[[col_binned_i]]))]
     if(length(unused_labels) > 0){
       message(sprintf("The following bins are empty: %s", paste(unused_labels, collapse = ", ")))
     }
@@ -159,7 +160,7 @@ breaks_bin <- function(
   breaks = sort(unique(breaks))
   n_breaks = length(breaks)
   n_bins = n_breaks+1
-  if((min(breaks) < min(df[[col]], na.rm=T))|(max(breaks) > max(df[[col]], na.rm=T)))
+  if((min(breaks) < min(df[[col]], na.rm=TRUE))|(max(breaks) > max(df[[col]], na.rm=TRUE)))
     stop("Some breaks are outside the range of the data")
   if(n_bins < 2){
     "The breaks supplied must lead to at least two distinct bins"

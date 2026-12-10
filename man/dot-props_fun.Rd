@@ -12,7 +12,7 @@
 \item{cov_cols}{A character vector containing the column names of the covariates to be matched on. These should all be factor / categorical data.}
 }
 \value{
-\code{\link[=.props_fun]{.props_fun()}} returns a function that creates a data frame containing \code{px_int} (\eqn{p(x|Z=1)} ), \code{px_comp} \eqn{p(x)}{p(x)} and \code{ratio} (\code{px_int / px_comp}) for every combination of the levels of the covariates in \code{cov_cols}
+\code{\link[=.props_fun]{.props_fun()}} returns a data frame containing \code{prop_int} (\eqn{p(x|Z=1)} ), \code{prop_comp} \eqn{p(x)}{p(x)} and \code{ratio} (\code{prop_int / prop_comp}) for every combination of the levels of the covariates in \code{cov_cols}
 }
 \description{
 Find table of estimates of \eqn{p(x)}{p(x)}, \eqn{p(x|Z=1)} and their ratio. Arguments will be passed on during \code{\link[=propscores]{propscores()}}

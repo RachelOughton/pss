@@ -3,11 +3,9 @@
 #' Find table of estimates of \eqn{p(x)}{p(x)}, \eqn{p(x|Z=1)} and their ratio. Arguments will be passed on during [propscores()]
 #' @param df A data frame containing treatment group and comparison cohort data
 #' @param cov_cols A character vector containing the column names of the covariates to be matched on. These should all be factor / categorical data.
-#' @return [.props_fun()] returns a function that creates a data frame containing `px_int` (\eqn{p(x|Z=1)} ), `px_comp` \eqn{p(x)}{p(x)} and `ratio` (`px_int / px_comp`) for every combination of the levels of the covariates in `cov_cols`
+#' @return [.props_fun()] returns a data frame containing `prop_int` (\eqn{p(x|Z=1)} ), `prop_comp` \eqn{p(x)}{p(x)} and `ratio` (`prop_int / prop_comp`) for every combination of the levels of the covariates in `cov_cols`
 #' @keywords internal
 #' @export
-
-
 
 .props_fun <- function(
     df,

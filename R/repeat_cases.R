@@ -70,10 +70,10 @@ repeat_cases <- function(
     dplyr::group_by(dplyr::pick(tidyselect::all_of(cov_cols))) |>
     dplyr::summarise(
       n = dplyr::n(),
-      n_repeated = sum(include > 1, na.rm=T),
-      min_reps = ifelse(n_repeated > 0, min(include[include > 1], na.rm=T), NA),
-      median_reps = ifelse(n_repeated > 0, stats::median(include[include > 1], na.rm=T), NA),
-      max_reps = ifelse(n_repeated > 0, max(include[include > 1], na.rm=T), NA)
+      n_repeated = sum(include > 1, na.rm=TRUE),
+      min_reps = ifelse(n_repeated > 0, min(include[include > 1], na.rm=TRUE), NA),
+      median_reps = ifelse(n_repeated > 0, stats::median(include[include > 1], na.rm=TRUE), NA),
+      max_reps = ifelse(n_repeated > 0, max(include[include > 1], na.rm=TRUE), NA)
       ) |> dplyr::filter(n_repeated > 0)
 
   return(df_reps)

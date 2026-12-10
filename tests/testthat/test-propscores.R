@@ -155,7 +155,7 @@ test_that("More covs (some 00), FM_equip", {
       df = fm_data,
       cov_cols = c("risk_ass", "category", "sus_age_bin", "nprev_sus_bin"),
       arm_col = "FM_equip",
-      intervention_level = T,
+      intervention_level = TRUE,
       pz1_fn = pz1_expectedN(300)
     )
   )})

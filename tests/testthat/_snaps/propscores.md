@@ -58,7 +58,7 @@
 
     Code
       propscores(df = fm_data, cov_cols = c("risk_ass", "category", "sus_age_bin",
-        "nprev_sus_bin"), arm_col = "FM_equip", intervention_level = T, pz1_fn = pz1_expectedN(
+        "nprev_sus_bin"), arm_col = "FM_equip", intervention_level = TRUE, pz1_fn = pz1_expectedN(
         300))
     Message
       There are 1 NA values in the category column. These rows will be lost.

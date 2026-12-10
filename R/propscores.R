@@ -128,7 +128,7 @@ propscores <- function(
 ### PZ1 functions
 
 #' @describeIn propscores Specify \eqn{p(Z=1)} using the estimate method. The argument given is the estimate used
-#' @return `pz1_estimate` returns the estimate of \eqn{p(Z=1)} using the 'estimate' method (eg. a value provided by an expert). The argument is used as the estimate.
+#' @return `pz1_estimate` returns a function that specifies estimate of \eqn{p(Z=1)} using the 'estimate' method (eg. a value provided by an expert). The argument is used as the estimate.
 #' @export
 
 pz1_estimate <- function(
@@ -149,7 +149,7 @@ pz1_estimate <- function(
 
 
 #' @describeIn propscores Specify \eqn{p(Z=1)} using the rescale method. The argument given is the value the largest estimated propensity score should take
-#' @return `pz1_rescale` finds the value of \eqn{p(Z=1)} such that the largest propensity score will be `n_pz1` (the argument given to `pz1_fn`)
+#' @return `pz1_rescale` finds the value of \eqn{p(Z=1)} such that the largest propensity score will be `n_pz1` (the argument given to `pz1_fn`) and returns a function that returns this estimated value of \eqn{p(Z=1)}
 #' @export
 
 pz1_rescale <- function(
@@ -162,7 +162,7 @@ pz1_rescale <- function(
       stop(sprintf("n_pz1 should be positive but you have entered %g", n_pz1))
 
     df_finite <- df |> dplyr::filter(!is.infinite(.data$ratio))
-    max_ratio <- max(df_finite$ratio, na.rm=T)
+    max_ratio <- max(df_finite$ratio, na.rm=TRUE)
     pz1 <- n_pz1 / max_ratio
     return(pz1)
   }
@@ -170,7 +170,7 @@ pz1_rescale <- function(
 }
 
 #' @describeIn propscores Specify \eqn{p(Z=1)} using the expectedN method. The argument given should be the expected size of the matched comparison group
-#' @return `pz1_expectedN` finds the value of \eqn{p(Z=1)} such that the expected size of the matched comparison group will be `n_pz1` (the argument to `pz1_fn`).
+#' @return `pz1_expectedN` finds the value of \eqn{p(Z=1)} such that the expected size of the matched comparison group will be `n_pz1` (the argument to `pz1_fn`) and returns a function that returns this estimated value of \eqn{p(Z=1)}.
 #' @export
 
 pz1_expectedN <- function(
@@ -185,7 +185,7 @@ pz1_expectedN <- function(
     ## should already have count_comp for every combination
     df_noninf <- df |> dplyr::filter(!is.infinite(.data$ratio))
     nj_rat <- df_noninf$count_comp * df_noninf$ratio
-    sum_comp <- sum(nj_rat, na.rm=T)
+    sum_comp <- sum(nj_rat, na.rm=TRUE)
 
     pz1 <- n_pz1 / sum_comp
 

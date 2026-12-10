@@ -47,11 +47,11 @@ pz1_expectedN(n_pz1)
 
 The data frame is assigned attributes \code{cov_cols}, \code{arm_col} and \code{intervention_level}, storing the information for use in subsequent functions such as \code{\link[=matched_sample]{matched_sample()}} (if \code{use_attr} is set to \code{TRUE}).
 
-\code{pz1_estimate} returns the estimate of \eqn{p(Z=1)} using the 'estimate' method (eg. a value provided by an expert). The argument is used as the estimate.
+\code{pz1_estimate} returns a function that specifies estimate of \eqn{p(Z=1)} using the 'estimate' method (eg. a value provided by an expert). The argument is used as the estimate.
 
-\code{pz1_rescale} finds the value of \eqn{p(Z=1)} such that the largest propensity score will be \code{n_pz1} (the argument given to \code{pz1_fn})
+\code{pz1_rescale} finds the value of \eqn{p(Z=1)} such that the largest propensity score will be \code{n_pz1} (the argument given to \code{pz1_fn}) and returns a function that returns this estimated value of \eqn{p(Z=1)}
 
-\code{pz1_expectedN} finds the value of \eqn{p(Z=1)} such that the expected size of the matched comparison group will be \code{n_pz1} (the argument to \code{pz1_fn}).
+\code{pz1_expectedN} finds the value of \eqn{p(Z=1)} such that the expected size of the matched comparison group will be \code{n_pz1} (the argument to \code{pz1_fn}) and returns a function that returns this estimated value of \eqn{p(Z=1)}.
 }
 \description{
 \code{\link[=propscores]{propscores()}} generates a data frame of propensity score estimates from study / trial data, to be used in the propensity score sampling method, using the Bayes Theorem factorisation of the propensity score

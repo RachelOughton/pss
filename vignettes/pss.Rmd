@@ -17,10 +17,6 @@ knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>"
 )
-# library(kableExtra)
-
-# Install 'pss' in R:
-# install.packages('pss', repos = c('https://racheloughton.r-universe.dev', 'https://cloud.r-project.org'))
 ```
 
 
@@ -57,7 +53,7 @@ The function `propscores()` uses the data provided via the argument `df` to crea
 
 ### Specifying $p(Z=1)$
 
-Unlike $p(\mathbf{x}|Z=1)$ and $p(\mathbf{x})$, $p(Z=1)$ cannot be estimated from the data in `df`, but it does need to be specified to estimate the propensity scores. The function `propscores()` provides three approaches, specified via `pz1_fn` and its argument `n_pz1`. These are described in more detail in @oughton26pss, but in summary
+Unlike $p(\mathbf{x}|Z=1)$ and $p(\mathbf{x})$, $p(Z=1)$ cannot be estimated from the data in `df`, but it does need to be specified to estimate the propensity scores. The function `propscores()` provides three approaches, specified via `pz1_fn` and its argument `n_pz1`. These are described in more detail in @oughton2026pss, but in summary
 
   - `pz1_fn = pz1_rescale(n_pz1)` will set $p(Z=1)$ such that the largest propensity score (unless any are infinite) is `n_pz1`
   - `pz1_fn = pz1_estimate(n_pz1)` allows the user to specify an estimate of $p(Z=1)$ directly, ie. $p(Z=1) =$`n_pz1`
@@ -81,7 +77,7 @@ If there are some covariate combinations for which there are treated cases but n
 The example data `fm_data` are adapted from an evaluation of an intervention designed to protect victims of domestic abuse @erol2025evaluation. Some covariates are numerical, and these will need to be binned into ordinal variables.
 
 
-```{r, echo=F}
+```{r, echo=FALSE}
 dplyr::glimpse(fm_data)
 ```
 
@@ -313,7 +309,7 @@ match_395 = matched_sample(
   propscores = ps_exp300,
   seed = 395,
   sampling = "downsample", 
-  drop_unmatched = T
+  drop_unmatched = TRUE
 )
 ```
 

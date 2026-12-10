@@ -1,3 +1,5 @@
 ^pss\.Rproj$
 ^\.Rproj\.user$
 ^LICENSE\.md$
+^working$
+^extdata$

@@ -7,7 +7,7 @@
 matched_sample(
   df,
   propscores,
-  seed,
+  seed = NULL,
   sampling = "repeat",
   drop_unmatched = FALSE,
   use_attr = TRUE,

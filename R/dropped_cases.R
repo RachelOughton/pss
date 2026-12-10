@@ -70,8 +70,8 @@ dropped_cases <- function(
     dplyr::filter(Arm == "Intervention") |>
     dplyr::group_by(dplyr::pick(tidyselect::all_of(cov_cols))) |>
     dplyr::summarise(
-      n_dropped = sum(include == 0, na.rm=T),
-      n_kept = sum(include, na.rm=T)
+      n_dropped = sum(include == 0, na.rm=TRUE),
+      n_kept = sum(include, na.rm=TRUE)
     )
   df_int <- df_int |> dplyr::arrange(dplyr::desc(n_dropped))
   return(df_int)

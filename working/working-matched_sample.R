@@ -1,29 +1,26 @@
 ## Prepare some propscore df objects
 
 eg_j_est1 = propscores(
-  df = eg_data,
+  df = fm_data,
   cov_cols = c("risk_ass", "category", "sus_age_bin"),
-  arm_col = "Arm",
-  intervention_level = "Intervention",
-  cov_dist = "joint",
-  pz1_fn = pz1_estimate(1)
+  arm_col = "FM_equip",
+  intervention_level = TRUE,
+  pz1_fn = pz1_estimate(0.5)
 )
 
 eg_m_resc15 = propscores(
-  df = eg_data,
+  df = fm_data,
   cov_cols = c("risk_ass", "category", "sus_age_bin"),
-  arm_col = "Arm",
-  intervention_level = "Intervention",
-  cov_dist = "marginal",
+  arm_col = "FM_equip",
+  intervention_level = TRUE,
   pz1_fn = pz1_rescale(1.5)
 )
 
 eg_mix_exp100 = propscores(
-  df = eg_data,
+  df = fm_data,
   cov_cols = c("risk_ass", "category", "sus_age_bin"),
-  arm_col = "Arm",
-  intervention_level = "Intervention",
-  cov_dist = list(c("risk_ass", "category")),
+  arm_col = "FM_equip",
+  intervention_level = TRUE,
   pz1_fn = pz1_expectedN(100)
 )
 
@@ -31,17 +28,29 @@ eg_mix_exp100 = propscores(
 ## Not using attributes
 
 match_j_est1_replace = matched_sample(
-  df = eg_data,
+  df = fm_data,
   propscores = eg_j_est1,
   cov_cols = c("category", "risk_ass", "sus_age_bin"),
-  arm_col = "Arm",
-  intervention_level = "Intervention",
+  arm_col = "FM_equip",
+  intervention_level = TRUE,
   use_attr = F,
   seed = 20,
-  replace = T,
-  downsample = F,
-  drop_int = F
+  sampling = "repeat",
+  drop_unmatched = F
 )
+
+match_j_est1_replace_noseed = matched_sample(
+  df = fm_data,
+  propscores = eg_j_est1,
+  cov_cols = c("category", "risk_ass", "sus_age_bin"),
+  arm_col = "FM_equip",
+  intervention_level = TRUE,
+  use_attr = F,
+  sampling = "repeat",
+  drop_unmatched = F
+)
+
+
 
 match_j_est1_replace_dr = matched_sample(
   df = eg_data,

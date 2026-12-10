@@ -9,7 +9,7 @@
       There are 1 NA values in the sus_age_bin column. These rows will be lost.
       1 intervention cases have been kept even though there are no comparison cases to sample
     Output
-      # A tibble: 997 x 19
+      # A tibble: 997 x 18
          FM_equip risk_ass category       victim_age suspect_age sus_age_bin nprev_sus
        * <lgl>    <fct>    <fct>               <dbl>       <dbl> <fct>           <dbl>
        1 TRUE     MEDIUM   Violent/Sexual         28          35 33-39               0
@@ -23,10 +23,9 @@
        9 TRUE     HIGH     Violent/Sexual         31          28 Under 29            1
       10 TRUE     HIGH     Violent/Sexual         34          36 33-39               1
       # i 987 more rows
-      # i 12 more variables: nprev_sus_bin <fct>, nprev_sus_binned <fct>,
-      #   arm_given <tibble[,1]>, Arm <chr>, include <dbl>, prop_int <dbl>,
-      #   prop_comp <dbl>, ratio <dbl>, count_comp <int>, count_int <int>,
-      #   PropScore <dbl>, seed <dbl>
+      # i 11 more variables: nprev_sus_bin <fct>, arm_given <tibble[,1]>, Arm <chr>,
+      #   include <dbl>, prop_int <dbl>, prop_comp <dbl>, ratio <dbl>,
+      #   count_comp <int>, count_int <int>, PropScore <dbl>, seed <dbl>
 
 # With replacement, not dropping
 
@@ -39,7 +38,7 @@
       There are 1 NA values in the sus_age_bin column. These rows will be lost.
       1 intervention cases have been kept even though there are no comparison cases to sample
     Output
-      # A tibble: 997 x 19
+      # A tibble: 997 x 18
          FM_equip risk_ass category       victim_age suspect_age sus_age_bin nprev_sus
        * <lgl>    <fct>    <fct>               <dbl>       <dbl> <fct>           <dbl>
        1 TRUE     MEDIUM   Violent/Sexual         28          35 33-39               0
@@ -53,10 +52,9 @@
        9 TRUE     HIGH     Violent/Sexual         31          28 Under 29            1
       10 TRUE     HIGH     Violent/Sexual         34          36 33-39               1
       # i 987 more rows
-      # i 12 more variables: nprev_sus_bin <fct>, nprev_sus_binned <fct>,
-      #   arm_given <tibble[,1]>, Arm <chr>, include <dbl>, prop_int <dbl>,
-      #   prop_comp <dbl>, ratio <dbl>, count_comp <int>, count_int <int>,
-      #   PropScore <dbl>, seed <dbl>
+      # i 11 more variables: nprev_sus_bin <fct>, arm_given <tibble[,1]>, Arm <chr>,
+      #   include <dbl>, prop_int <dbl>, prop_comp <dbl>, ratio <dbl>,
+      #   count_comp <int>, count_int <int>, PropScore <dbl>, seed <dbl>
 
 ---
 
@@ -69,7 +67,7 @@
       69 comparison cases are being repeated 2 times
       1 intervention cases have been kept even though there are no comparison cases to sample
     Output
-      # A tibble: 997 x 19
+      # A tibble: 997 x 18
          FM_equip risk_ass category       victim_age suspect_age sus_age_bin nprev_sus
        * <lgl>    <fct>    <fct>               <dbl>       <dbl> <fct>           <dbl>
        1 TRUE     MEDIUM   Violent/Sexual         28          35 33-39               0
@@ -83,10 +81,9 @@
        9 TRUE     HIGH     Violent/Sexual         31          28 Under 29            1
       10 TRUE     HIGH     Violent/Sexual         34          36 33-39               1
       # i 987 more rows
-      # i 12 more variables: nprev_sus_bin <fct>, nprev_sus_binned <fct>,
-      #   arm_given <tibble[,1]>, Arm <chr>, include <dbl>, prop_int <dbl>,
-      #   prop_comp <dbl>, ratio <dbl>, count_comp <int>, count_int <int>,
-      #   PropScore <dbl>, seed <dbl>
+      # i 11 more variables: nprev_sus_bin <fct>, arm_given <tibble[,1]>, Arm <chr>,
+      #   include <dbl>, prop_int <dbl>, prop_comp <dbl>, ratio <dbl>,
+      #   count_comp <int>, count_int <int>, PropScore <dbl>, seed <dbl>
 
 # With replacement, not dropping . CHANGED
 
@@ -100,7 +97,7 @@
       69 comparison cases are being repeated 2 times
       1 intervention cases have been kept even though there are no comparison cases to sample
     Output
-      # A tibble: 997 x 19
+      # A tibble: 997 x 18
          FM_equip risk_ass category       victim_age suspect_age sus_age_bin nprev_sus
        * <lgl>    <fct>    <fct>               <dbl>       <dbl> <fct>           <dbl>
        1 TRUE     MEDIUM   Violent/Sexual         28          35 33-39               0
@@ -114,10 +111,9 @@
        9 TRUE     HIGH     Violent/Sexual         31          28 Under 29            1
       10 TRUE     HIGH     Violent/Sexual         34          36 33-39               1
       # i 987 more rows
-      # i 12 more variables: nprev_sus_bin <fct>, nprev_sus_binned <fct>,
-      #   arm_given <tibble[,1]>, Arm <chr>, include <dbl>, prop_int <dbl>,
-      #   prop_comp <dbl>, ratio <dbl>, count_comp <int>, count_int <int>,
-      #   PropScore <dbl>, seed <dbl>
+      # i 11 more variables: nprev_sus_bin <fct>, arm_given <tibble[,1]>, Arm <chr>,
+      #   include <dbl>, prop_int <dbl>, prop_comp <dbl>, ratio <dbl>,
+      #   count_comp <int>, count_int <int>, PropScore <dbl>, seed <dbl>
 
 # downsampling, dropping CHANGED
 
@@ -132,7 +128,7 @@
       1 intervention cases have beeen downsampled
       1 intervention cases have been dropped because there are no comparison cases to sample
     Output
-      # A tibble: 997 x 19
+      # A tibble: 997 x 18
          FM_equip risk_ass category       victim_age suspect_age sus_age_bin nprev_sus
        * <lgl>    <fct>    <fct>               <dbl>       <dbl> <fct>           <dbl>
        1 TRUE     MEDIUM   Violent/Sexual         28          35 33-39               0
@@ -146,10 +142,9 @@
        9 TRUE     HIGH     Violent/Sexual         31          28 Under 29            1
       10 TRUE     HIGH     Violent/Sexual         34          36 33-39               1
       # i 987 more rows
-      # i 12 more variables: nprev_sus_bin <fct>, nprev_sus_binned <fct>,
-      #   arm_given <tibble[,1]>, Arm <chr>, include <dbl>, prop_int <dbl>,
-      #   prop_comp <dbl>, ratio <dbl>, count_comp <int>, count_int <int>,
-      #   PropScore <dbl>, seed <dbl>
+      # i 11 more variables: nprev_sus_bin <fct>, arm_given <tibble[,1]>, Arm <chr>,
+      #   include <dbl>, prop_int <dbl>, prop_comp <dbl>, ratio <dbl>,
+      #   count_comp <int>, count_int <int>, PropScore <dbl>, seed <dbl>
 
 # With replacement, not dropping. Upper case repeat
 
@@ -161,7 +156,7 @@
       There are 1 NA values in the sus_age_bin column. These rows will be lost.
       1 intervention cases have been kept even though there are no comparison cases to sample
     Output
-      # A tibble: 997 x 19
+      # A tibble: 997 x 18
          FM_equip risk_ass category       victim_age suspect_age sus_age_bin nprev_sus
        * <lgl>    <fct>    <fct>               <dbl>       <dbl> <fct>           <dbl>
        1 TRUE     MEDIUM   Violent/Sexual         28          35 33-39               0
@@ -175,10 +170,9 @@
        9 TRUE     HIGH     Violent/Sexual         31          28 Under 29            1
       10 TRUE     HIGH     Violent/Sexual         34          36 33-39               1
       # i 987 more rows
-      # i 12 more variables: nprev_sus_bin <fct>, nprev_sus_binned <fct>,
-      #   arm_given <tibble[,1]>, Arm <chr>, include <dbl>, prop_int <dbl>,
-      #   prop_comp <dbl>, ratio <dbl>, count_comp <int>, count_int <int>,
-      #   PropScore <dbl>, seed <dbl>
+      # i 11 more variables: nprev_sus_bin <fct>, arm_given <tibble[,1]>, Arm <chr>,
+      #   include <dbl>, prop_int <dbl>, prop_comp <dbl>, ratio <dbl>,
+      #   count_comp <int>, count_int <int>, PropScore <dbl>, seed <dbl>
 
 # downsampling, dropping
 
@@ -191,7 +185,7 @@
       51 intervention cases have beeen downsampled
       1 intervention cases have been dropped because there are no comparison cases to sample
     Output
-      # A tibble: 997 x 19
+      # A tibble: 997 x 18
          FM_equip risk_ass category       victim_age suspect_age sus_age_bin nprev_sus
        * <lgl>    <fct>    <fct>               <dbl>       <dbl> <fct>           <dbl>
        1 TRUE     MEDIUM   Violent/Sexual         28          35 33-39               0
@@ -205,8 +199,7 @@
        9 TRUE     HIGH     Violent/Sexual         31          28 Under 29            1
       10 TRUE     HIGH     Violent/Sexual         34          36 33-39               1
       # i 987 more rows
-      # i 12 more variables: nprev_sus_bin <fct>, nprev_sus_binned <fct>,
-      #   arm_given <tibble[,1]>, Arm <chr>, include <dbl>, prop_int <dbl>,
-      #   prop_comp <dbl>, ratio <dbl>, count_comp <int>, count_int <int>,
-      #   PropScore <dbl>, seed <dbl>
+      # i 11 more variables: nprev_sus_bin <fct>, arm_given <tibble[,1]>, Arm <chr>,
+      #   include <dbl>, prop_int <dbl>, prop_comp <dbl>, ratio <dbl>,
+      #   count_comp <int>, count_int <int>, PropScore <dbl>, seed <dbl>
 
