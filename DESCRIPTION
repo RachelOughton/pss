@@ -1,9 +1,19 @@
 Package: pss
-Title: Propensity Score Sampling for quasi-experimental studies with external comparison data
+Title: Propensity Score Sampling: Matching With External Comparison Data
 Version: 0.0.0.9000
 Authors@R: 
     person("Rachel", "Oughton", , "r.h.oughton@durham.ac.uk", role = c("aut", "cre"))
-Description: Performs propensity score sampling to generate a matched comparison group in a quasi-experimental study where an 'external' comparison cohort is being used. By 'external', we mean a cohort for which the intervention is not available to anyone (for example, a different time or region from the treatment group) (Oughton et. al. 2026) <https://doi.org/10.21203/rs.3.rs-11987712/v1>.
+Description: Performs propensity score sampling to generate a matched dataset for a quasi-
+    experimental study where an "external"" comparison cohort is being used. By "external", 
+    we mean a cohort for which the intervention is not available to anyone (for example, 
+    a different time or region from the treatment group).
+    Propensity scores are estimated for each combination of covariate values using
+    the proportions within the treated group (those actually receiving the intervention)
+    and the comparison cohort. The estimated propensity scores are then used to sample
+    cases from the full dataset, to achieve a matched dataset that is balanced across
+    covariates and their interactions. Details of the methodology are in (Oughton et al. 
+    2026) <doi:10.21203/rs.3.rs-11987712/v1>.
+    A suggested workflow is decribed in the vignette, with examples.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
