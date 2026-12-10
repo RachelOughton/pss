@@ -17,7 +17,7 @@
 
   ## Split dataset by arm
 
-  df_int <- df |> dplyr::filter(Arm == "Intervention")
+  df_int <- df |> dplyr::filter(Arm == "Treated")
   df_comp <- df |> dplyr::filter(Arm == "Comparison")
   n_int <- nrow(df_int)
   n_comp <- nrow(df_comp)
@@ -29,7 +29,7 @@
   cov_df = df |>
     dplyr::group_by(dplyr::pick(tidyselect::all_of(cov_cols))) |>
     dplyr::summarise(
-      comb_int = sum(Arm == "Intervention"),
+      comb_int = sum(Arm == "Treated"),
       comb_comp = sum(Arm == "Comparison"),
       prop_int = comb_int / n_int,
       prop_comp = comb_comp / n_comp
@@ -82,7 +82,7 @@
 
   ## Find count_comp, which we will need later
   df_comp <- df |> dplyr::filter(Arm == "Comparison")
-  df_int <- df |> dplyr::filter(Arm == "Intervention")
+  df_int <- df |> dplyr::filter(Arm == "Treated")
 
   df_count_comp <- df_comp |>
     dplyr::group_by(dplyr::pick(tidyselect::all_of(cov_cols)), .drop = F) |>

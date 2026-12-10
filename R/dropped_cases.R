@@ -3,7 +3,7 @@
 #' [dropped_cases()] summarises the treated cases that are dropped for a particular matched sample, showing counts for each combination of covariates. Treated cases will only be dropped if `sampling = "downsample"` and/or `drop_unmatched = TRUE`.
 #'
 #' @name dropped_cases
-#' @param matched_df A data frame output by [matched_sample()]. This should contain columns for `arm_col`, all elements of `cov_cols` and `include`. It must have the `Arm` column with levels `"Intervention"` and `"Comparison"`. It may also contain other columns.
+#' @param matched_df A data frame output by [matched_sample()]. This should contain columns for `arm_col`, all elements of `cov_cols` and `include`. It must have the `Arm` column with levels `"Treated"` and `"Comparison"`. It may also contain other columns.
 #' @param use_attr logical. Should the attributes of `matched_df` (set by [matched_sample()]) be used to specify `cov_cols`?
 #' @param cov_cols (only specify if `use_attr == FALSE`) A character vector containing the column names of the covariates to be matched on. These should all be factor / categorical data.
 #' @return [dropped_cases()] returns a data frame with the following columns
@@ -67,7 +67,7 @@ dropped_cases <- function(
   if(any(matched_df$include > 1))
       warning("Some comparison cases are being repeat-sampled in this matched data frame. You can see details of the repeat-sampled cases using `repeat_cases()`")
   df_int <- matched_df |>
-    dplyr::filter(Arm == "Intervention") |>
+    dplyr::filter(Arm == "Treated") |>
     dplyr::group_by(dplyr::pick(tidyselect::all_of(cov_cols))) |>
     dplyr::summarise(
       n_dropped = sum(include == 0, na.rm=TRUE),

@@ -25,11 +25,11 @@ test_that("error1",{
 
 
 test_that("Joint, rescale to 1.5", {
-  fm_data$Arm = "Intervention"
+  fm_data$Arm = "Treated"
   fm_data$Arm[!(fm_data$FM_equip)] = "Comparison"
   eg_counts = fm_data |> dplyr::group_by(category, risk_ass, sus_age_bin, Arm) |> dplyr::summarise(n=dplyr::n())
   eg_counts = na.omit(eg_counts)
-  n_int = sum(eg_counts[["n"]][eg_counts$Arm == "Intervention"])
+  n_int = sum(eg_counts[["n"]][eg_counts$Arm == "Treated"])
   n_comp = sum(eg_counts[["n"]][eg_counts$Arm == "Comparison"])
 
   df_tcd_h_u29 = eg_counts |>
@@ -72,7 +72,7 @@ test_that("Joint, rescale to 1.5", {
       (ps_test1$category == "Theft / CD")&
         (ps_test1$risk_ass == "HIGH")&
         (ps_test1$sus_age_bin == "Under 29")],
-    df_tcd_h_u29$n[df_tcd_h_u29$Arm == "Intervention"] / n_int
+    df_tcd_h_u29$n[df_tcd_h_u29$Arm == "Treated"] / n_int
   )
 
   # This doesn't work because there is no comparison row for this combo
@@ -90,7 +90,7 @@ test_that("Joint, rescale to 1.5", {
         (ps_test1$risk_ass == "HIGH")&
         (ps_test1$sus_age_bin == "Under 29")],
 
-    (df_tcd_h_u29$n[df_tcd_h_u29$Arm == "Intervention"] / n_int) /
+    (df_tcd_h_u29$n[df_tcd_h_u29$Arm == "Treated"] / n_int) /
       (df_tcd_h_u29$n[df_tcd_h_u29$Arm == "Comparison"] / n_comp)
   )
 
@@ -100,7 +100,7 @@ test_that("Joint, rescale to 1.5", {
       (ps_test1$category == "Violent/Sexual")&
         (ps_test1$risk_ass == "HIGH")&
         (ps_test1$sus_age_bin == "29-32")],
-    df_vso_h_29$n[df_vso_h_29$Arm == "Intervention"] / n_int
+    df_vso_h_29$n[df_vso_h_29$Arm == "Treated"] / n_int
   )
 
   expect_equal(
@@ -117,7 +117,7 @@ test_that("Joint, rescale to 1.5", {
         (ps_test1$risk_ass == "HIGH")&
         (ps_test1$sus_age_bin == "29-32")],
 
-    (df_vso_h_29$n[df_vso_h_29$Arm == "Intervention"] / n_int) /
+    (df_vso_h_29$n[df_vso_h_29$Arm == "Treated"] / n_int) /
       (df_vso_h_29$n[df_vso_h_29$Arm == "Comparison"] / n_comp)
   )
 
@@ -130,7 +130,7 @@ test_that("Joint, rescale to 1.5", {
       (ps_test1$category == "Theft / CD")&
         (ps_test1$risk_ass == "HIGH")&
         (ps_test1$sus_age_bin == "Under 29")],
-    pz1_val * (df_tcd_h_u29$n[df_tcd_h_u29$Arm == "Intervention"] / n_int) /
+    pz1_val * (df_tcd_h_u29$n[df_tcd_h_u29$Arm == "Treated"] / n_int) /
       (df_tcd_h_u29$n[df_tcd_h_u29$Arm == "Comparison"] / n_comp)
   )
 
@@ -140,7 +140,7 @@ test_that("Joint, rescale to 1.5", {
       (ps_test1$category == "Violent/Sexual")&
         (ps_test1$risk_ass == "HIGH")&
         (ps_test1$sus_age_bin == "29-32")],
-    pz1_val * (df_vso_h_29$n[df_vso_h_29$Arm == "Intervention"] / n_int) /
+    pz1_val * (df_vso_h_29$n[df_vso_h_29$Arm == "Treated"] / n_int) /
       (df_vso_h_29$n[df_vso_h_29$Arm == "Comparison"] / n_comp)
   )
 
@@ -197,7 +197,7 @@ test_that("Char, List, expected N of 300 WILL HAVE CHANGED", {
 
 test_that("invalid covariate groups name the missing covariate", {
   dat <- data.frame(
-    Arm = factor(c("Intervention", "Comparison")),
+    Arm = factor(c("Treated", "Comparison")),
     x = factor(c("A", "B"))
   )
 

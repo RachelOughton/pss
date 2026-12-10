@@ -7,7 +7,7 @@
 dropped_cases(matched_df, use_attr = TRUE, cov_cols = NULL)
 }
 \arguments{
-\item{matched_df}{A data frame output by \code{\link[=matched_sample]{matched_sample()}}. This should contain columns for \code{arm_col}, all elements of \code{cov_cols} and \code{include}. It must have the \code{Arm} column with levels \code{"Intervention"} and \code{"Comparison"}. It may also contain other columns.}
+\item{matched_df}{A data frame output by \code{\link[=matched_sample]{matched_sample()}}. This should contain columns for \code{arm_col}, all elements of \code{cov_cols} and \code{include}. It must have the \code{Arm} column with levels \code{"Treated"} and \code{"Comparison"}. It may also contain other columns.}
 
 \item{use_attr}{logical. Should the attributes of \code{matched_df} (set by \code{\link[=matched_sample]{matched_sample()}}) be used to specify \code{cov_cols}?}
 

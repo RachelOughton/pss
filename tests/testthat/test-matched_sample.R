@@ -211,12 +211,12 @@ test_that("matching works with non-standard treatment variable names", {
 
   # All intervention cases should be retained
   expect_equal(
-    sum(matched$include[matched$Arm == "Intervention"]),
+    sum(matched$include[matched$Arm == "Treated"]),
     2
   )
 
   # Both groups should be represented in the standardised Arm column
-  expect_true(all(c("Intervention", "Comparison") %in%
+  expect_true(all(c("Treated", "Comparison") %in%
                     unique(matched$Arm)))
 })
 

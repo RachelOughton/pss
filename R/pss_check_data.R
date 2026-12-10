@@ -3,7 +3,7 @@
 #' [pss_check_data()] checks that the data frame provided is suitable. Will return either a very slightly cleaned up version, or an error message. [pss_check_data()] is called by several other functions in `pss` but should not need to be called by the user.
 #' The function does the following:
 #' - checks the `arm_col` column has two unique values, one of which is `intervention_level`
-#' - adds an `Arm` column, with two levels ("Intervention" and "Comparison")
+#' - adds an `Arm` column, with two levels ("Treated" and "Comparison")
 #' - checks the columns named in `cov_cols` are present and in a suitable form (ideally factor, but if character it will coerce to factor and give a message, and if numeric with fewer than 10 distinct values it will coerce to factor and give a message)
 #' - Removes rows for which any of `cov_cols` or `arm_col` is missing.
 #'
@@ -86,7 +86,7 @@ pss_check_data <- function(
   ## Create the correspondence between my default labels and theirs
   df$arm_given <- df[, names(df) == arm_col]
   df$Arm <- NA
-  df$Arm[df$arm_given == intervention_level] <- "Intervention"
+  df$Arm[df$arm_given == intervention_level] <- "Treated"
   df$Arm[df$arm_given != intervention_level] <- "Comparison"
 
 

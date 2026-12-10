@@ -87,23 +87,6 @@ propscores <- function(
   # Getting to data frame with ratios
   ## Using closures
 
-  ## Will need to sort this out in order to combine the three functions into the mixed one.
-  ## create cov_dist_list for marginal and joint cases
-  # if(is.list(cov_dist)){
-  #   cov_dist_vec = unlist(cov_dist)
-  #   if(any(!(cov_dist_vec) %in% cov_cols)){
-  #     stop(sprintf("You have included %s in cov_dist but not in cov_cols",
-  #                  cov_dist_vec[!(cov_dist_vec %in% cov_cols)]))
-  #   }
-  #   cov_dist_list <- cov_dist
-  # } else if (tolower(cov_dist) == "marginal") {
-  #   cov_dist_list <- as.list(cov_cols)
-  # } else if (tolower(cov_dist) == "joint") {
-  #   cov_dist_list <- list()
-  #   cov_dist_list[[1]] <- cov_cols
-  # } else {
-  #   stop("`cov_list` needs to be either 'joint', 'marginal' or a list of character vectors of covariates to be treated jointly.")
-  # }
   df_out <- .props_fun(df, cov_cols)
 
   ## Estimating propensity score given chosen method

@@ -189,7 +189,7 @@ candidates <- function(
     df_j <- df_j |> expand_matched_df() |> dplyr::ungroup()
 
     ## Need to do the match and make an expanded df!!
-    df_out$n_int[j] <- sum(df_j$Arm == "Intervention")
+    df_out$n_int[j] <- sum(df_j$Arm == "Treated")
     df_out$n_comp[j] <- sum(df_j$Arm == "Comparison")
     for (i in 1:length(smd_cols)) {
       df_out[[smd_linear_names[i]]][j] <- smd::smd(

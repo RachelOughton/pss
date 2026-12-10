@@ -3,7 +3,7 @@
 #' [repeat_cases()] tabulates the comparison cases that are repeated for a particular matched dataset, using the `include` column created by [matched_sample()].
 #'
 #' @name repeat_cases
-#' @param matched_df A data frame output by [matched_sample()]. This should contain columns for `arm_col`, all elements of `cov_cols` and `include`. It must have the `Arm` column with levels `"Intervention"` and `"Comparison"`. It may also contain other columns.
+#' @param matched_df A data frame output by [matched_sample()]. This should contain columns for `arm_col`, all elements of `cov_cols` and `include`. It must have the `Arm` column with levels `"Treated"` and `"Comparison"`. It may also contain other columns.
 #' @param use_attr logical. Should the attributes of `matched_df` (set by [matched_sample()]) be used to specify `cov_cols`?
 #' @param cov_cols (only specify if `use_attr == FALSE`) A character vector containing the column names of the covariates to be matched on. These should all be factor / categorical data.
 #' @return [repeat_cases()] returns a data frame with a row for each covariate combination for which some treated cases are repeat-sampled and the following columns
@@ -63,7 +63,7 @@ repeat_cases <- function(
       stop("Since use_attr is FALSE, cov_cols should be specified")
     }
   }
-  if(any(matched_df$include[matched_df$Arm == "Intervention"] == 0))
+  if(any(matched_df$include[matched_df$Arm == "Treated"] == 0))
     warning("Some treated cases are being dropped in this matched data frame. You can see details of the downsampled cases using `dropped_cases()`")
   df_reps <- matched_df |>
     dplyr::filter(Arm == "Comparison") |>

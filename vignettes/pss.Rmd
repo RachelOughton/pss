@@ -46,7 +46,7 @@ In propensity score sampling, the propensity scores are estimated from the datas
 The propensity score is the probability of some eligible participant (or study unit, eg. neighbourhood) being given the intervention, if it is generally available ($Z=1$), given their characteristics ($\mathbf{x}$). We factorise the propensity score using Bayes Theorem
 
 $$ p\left(Z=1 \mid \mathbf{x}\right) = \frac{p\left(\mathbf{x}\mid Z=1\right)p(Z=1)}{p(\mathbf{x})}$$
-and use $\tilde{p}\left(\cdot\right)$ to denote a specified value. Here $\mathbf{x}$ is the vector of covariates and $Z$ is the study group (0 for comparison, 1 for intervention).
+and use $\tilde{p}\left(\cdot\right)$ to denote a specified value. Here $\mathbf{x}$ is the vector of covariates and $Z$ is the study group (0 for comparison, 1 for treated).
  
 The function `propscores()` uses the data provided via the argument `df` to create a data frame containing the propensity score for each combination of covariate values. $p\left(\mathbf{x}\mid Z=1\right)$ and $p\left(x\right)$ are estimated using the proportions of each covariates combination in each study group.
 

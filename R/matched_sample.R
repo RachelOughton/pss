@@ -163,7 +163,7 @@ matched_sample <- function(
               df$include[i] <- 1
             }
           }
-        } else if (arm_i == "Intervention") {
+        } else if (arm_i == "Treated") {
           ## Keep all of intervention cases (for now!)
           df$include[i] <- 1
         }
@@ -194,7 +194,7 @@ matched_sample <- function(
           if (ran_i <= prob_samp_i) { ## ran_i<=1, so this includes any with prob_150_i>1 with certainty
             df$include[i] <- 1
           }
-        } else if (arm_i == "Intervention") {
+        } else if (arm_i == "Treated") {
           ran_i <- runif(1)
           if ((prob_samp_i > 1) & (ran_i <= 1 / prob_samp_i)) { # If we need to downsample the intervention
             df$include[i] <- 1
@@ -204,7 +204,7 @@ matched_sample <- function(
         }
       }
       n_int_lost <- df |>
-        dplyr::filter(Arm == "Intervention") |>
+        dplyr::filter(Arm == "Treated") |>
         dplyr::filter(include == 0) |>
         nrow()
       message(

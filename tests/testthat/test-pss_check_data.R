@@ -50,7 +50,7 @@ test_that("character covariates are converted to factors", {
   )
 
   expect_true(is.factor(out$x))
-  expect_true(all(c("Intervention", "Comparison") %in% out$Arm))
+  expect_true(all(c("Treated", "Comparison") %in% out$Arm))
 })
 
 
@@ -71,7 +71,7 @@ test_that("NA rows for arm_col are removed", {
   )
 
   expect_false(any(is.na(out$Arm)))
-  expect_true(all(c("Intervention", "Comparison") %in% out$Arm))
+  expect_true(all(c("Treated", "Comparison") %in% out$Arm))
 })
 
 test_that("duplicated covariate names are rejected", {

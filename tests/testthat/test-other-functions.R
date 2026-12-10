@@ -5,8 +5,8 @@ test_that("dropped_cases correctly counts kept and dropped intervention cases", 
 
   matched_df <- data.frame(
     Arm = c(
-      "Intervention", "Intervention", "Intervention",
-      "Intervention", "Intervention",
+      "Treated", "Treated", "Treated",
+      "Treated", "Treated",
       "Comparison", "Comparison"
     ),
     x = factor(c("A", "A", "A", "B", "B", "A", "B")),
@@ -29,7 +29,7 @@ test_that("repeat_cases handles data with no repeated cases", {
 
   matched_df <- data.frame(
     Arm = c(
-      "Intervention", "Intervention",
+      "Treated", "Treated",
       "Comparison", "Comparison"
     ),
     x = factor(c("A", "B", "A", "B")),
