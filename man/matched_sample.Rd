@@ -54,7 +54,7 @@ The data frame can be expanded into a usable data frame (that is, with row \code
 }
 }
 \description{
-\code{\link[=matched_sample]{matched_sample()}} uses propensity score sampling to generate a matched sample for a dataset containing covariate data for two groups (treated / intervention and comparison). The data frame returned by \code{\link[=matched_sample]{matched_sample()}} has the same number of rows as \code{df} and an extra column \code{include}, indicating how many times each row is included in the matcehd dataset. To format the matched dataset for use in any subsequent analysis, use \code{\link[=expand_matched_df]{expand_matched_df()}}.
+\code{\link[=matched_sample]{matched_sample()}} uses propensity score sampling to generate a matched sample for a dataset containing covariate data for two groups (treated / intervention and comparison). The data frame returned by \code{\link[=matched_sample]{matched_sample()}} has the same number of rows as \code{df} and an extra column \code{include}, indicating how many times each row is included in the matched dataset. To format the matched dataset for use in any subsequent analysis, use \code{\link[=expand_matched_df]{expand_matched_df()}}.
 }
 \examples{
 
@@ -72,7 +72,7 @@ eg_exp300 <- propscores(
 
 ## Now we can use `eg_exp300` to find a matched comparison group
 ## In this example we use the attribute information in `propscores`,
-## we sample from the comparison group with repeatment
+## we sample from the comparison group with replacement
 ## and do not drop any intervention cases for which there are no
 ## comparison cases to sample
 match_j_exp300_repeat <- matched_sample(

@@ -130,7 +130,7 @@ pss_check_data <- function(
         } else {
           stop(
             sprintf(
-              "Covariate %s is numeric and takes %g distinct so should be binned into a factor variable",
+              "Covariate %s is numeric and takes %g distinct values so should be binned into a factor variable",
               col_i, length(unique(col_i_vec))
             )
           )

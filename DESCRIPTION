@@ -13,9 +13,10 @@ Description: Performs propensity score sampling to generate a matched dataset fo
     cases from the full dataset, to achieve a matched dataset that is balanced across
     covariates and their interactions. Details of the methodology are in (Oughton et al. 
     2026) <doi:10.21203/rs.3.rs-11987712/v1>.
-    A suggested workflow is decribed in the vignette, with examples.
+    A suggested workflow is described in the vignette, with examples.
 License: MIT + file LICENSE
 Encoding: UTF-8
+Language: en
 Roxygen: list(markdown = TRUE)
 Config/testthat/edition: 3
 Depends: 

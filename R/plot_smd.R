@@ -56,7 +56,7 @@ plot_smd = function(
   summary_smd = summary_df |>
     dplyr::select(tidyselect::starts_with("SMD"))
   if(ncol(summary_smd) == 0)
-    stop("This summary_df has no columns with names begining `SMD`")
+    stop("This summary_df has no columns with names beginning `SMD`")
 
   ## Start by pivoting longer so there is one SMD column and a 'cov' column
 

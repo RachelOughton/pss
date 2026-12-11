@@ -130,7 +130,7 @@ candidates <- function(
     }
   }
   if(smd_order > length(smd_cols))
-    stop("`smd_order` should not be greater than the number of covariates in `smd_cols`")
+    stop("smd_order should not be greater than the number of covariates in smd_cols")
   if(!((smd_order > 0)&(smd_order %% 1 == 0))){
     stop("`smd_order` must be a positive integer")
   }
@@ -146,7 +146,7 @@ candidates <- function(
     df_out[[name]] <- NA
   }
   if (smd_order > length(smd_cols)) {
-    stop("You can't have smd_order greater than the length of smd_cols.")
+    stop("smd_order should not be greater than the number of covariates in smd_cols")
   }
 
   smd_col_classes <- df |>
@@ -179,7 +179,7 @@ candidates <- function(
       df = df,
       propscores = propscores,
       cov_cols = cov_cols,
-      use_attr = FALSE, # since the attributes have aleady been used
+      use_attr = FALSE, # since the attributes have already been used
       arm_col = arm_col,
       treated_level = treated_level,
       seed = seeds[j],

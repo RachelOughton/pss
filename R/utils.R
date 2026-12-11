@@ -58,17 +58,6 @@
 
   df_out = dplyr::left_join(df_out, cov_df, by = cov_cols)
 
-  # df_out <- df_out |>
-  #   dplyr::mutate(
-  #     dplyr::across(
-  #       dplyr::starts_with("p_int"),
-  #       ~ tidyr::replace_na(.x, 0)
-  #     ),
-  #     dplyr::across(
-  #       dplyr::starts_with("p_comp"),
-  #       ~ tidyr::replace_na(.x, 0)
-  #     )
-  #   )
   df_out <- df_out |>
     dplyr::mutate(
       prop_int = tidyr::replace_na(prop_int, 0),
