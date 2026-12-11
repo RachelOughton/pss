@@ -3,7 +3,7 @@
     Code
       matched_sample(df = fm_data, propscores = eg_mix_exp100, cov_cols = c(
         "category", "risk_ass", "sus_age_bin"), arm_col = "FM_equip", use_attr = F,
-      intervention_level = TRUE, seed = 20, sampling = "repeat", drop_unmatched = F)
+      treated_level = TRUE, seed = 20, sampling = "repeat", drop_unmatched = F)
     Message
       There are 1 NA values in the category column. These rows will be lost.
       There are 1 NA values in the sus_age_bin column. These rows will be lost.
@@ -32,7 +32,7 @@
     Code
       matched_sample(df = fm_data, propscores = eg_j_est1, cov_cols = c("category",
         "risk_ass", "sus_age_bin"), arm_col = "FM_equip", use_attr = F,
-      intervention_level = TRUE, seed = 20, sampling = "repeat", drop_unmatched = F)
+      treated_level = TRUE, seed = 20, sampling = "repeat", drop_unmatched = F)
     Message
       There are 1 NA values in the category column. These rows will be lost.
       There are 1 NA values in the sus_age_bin column. These rows will be lost.
@@ -90,7 +90,7 @@
     Code
       matched_sample(df = fm_data, propscores = eg_m_resc15, cov_cols = c("category",
         "risk_ass", "sus_age_bin"), arm_col = "FM_equip", use_attr = F,
-      intervention_level = TRUE, seed = 20, sampling = "repeat", drop_unmatched = F)
+      treated_level = TRUE, seed = 20, sampling = "repeat", drop_unmatched = F)
     Message
       There are 1 NA values in the category column. These rows will be lost.
       There are 1 NA values in the sus_age_bin column. These rows will be lost.
@@ -119,9 +119,8 @@
 
     Code
       matched_sample(df = fm_data, propscores = eg_mix_exp100, cov_cols = c(
-        "category", "risk_ass", "sus_age_bin"), arm_col = "FM_equip",
-      intervention_level = TRUE, use_attr = F, seed = 20, sampling = "downsample",
-      drop_unmatched = T)
+        "category", "risk_ass", "sus_age_bin"), arm_col = "FM_equip", treated_level = TRUE,
+      use_attr = F, seed = 20, sampling = "downsample", drop_unmatched = T)
     Message
       There are 1 NA values in the category column. These rows will be lost.
       There are 1 NA values in the sus_age_bin column. These rows will be lost.

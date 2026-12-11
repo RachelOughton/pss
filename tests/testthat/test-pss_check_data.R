@@ -6,7 +6,7 @@ expect_error(
     df = fm_data,
     cov_cols = c("risk_ass", "category", "suspect_age"),
     arm_col = "FM_equip",
-    intervention_level = TRUE
+    treated_level = TRUE
     )
   )
 
@@ -16,7 +16,7 @@ expect_error(
     df = fm_data,
     cov_cols = c("risk_ass", "category1", "sus_age_bin"),
     arm_col = "FM_equip",
-    intervention_level = TRUE,
+    treated_level = TRUE,
     cov_dist = props_joint_fn()
   )
 )
@@ -27,7 +27,7 @@ test_that("my output looks right", {
       df = fm_data,
       cov_cols = c("risk_ass", "category", "sus_age_bin"),
       arm_col = "FM_equip",
-      intervention_level = TRUE
+      treated_level = TRUE
     )
   )})
 
@@ -44,7 +44,7 @@ test_that("character covariates are converted to factors", {
       df = dat,
       cov_cols = "x",
       arm_col = "group",
-      intervention_level = "treated"
+      treated_level = "treated"
     ),
     "Column x has been coerced to a factor with 2 levels"
   )
@@ -65,7 +65,7 @@ test_that("NA rows for arm_col are removed", {
       df = dat,
       cov_cols = "x",
       arm_col = "group",
-      intervention_level = "treated"
+      treated_level = "treated"
     ),
     "There are 1 NA values in the group column. These rows will be lost."
   )
@@ -81,7 +81,7 @@ test_that("duplicated covariate names are rejected", {
       df = fm_data,
       cov_cols = c("risk_ass", "risk_ass"),
       arm_col = "FM_equip",
-      intervention_level = TRUE
+      treated_level = TRUE
     )
   )
 })
@@ -93,7 +93,7 @@ test_that("empty covariate lists are rejected", {
       df = fm_data,
       cov_cols = character(0),
       arm_col = "FM_equip",
-      intervention_level = TRUE
+      treated_level = TRUE
     )
   )
 })

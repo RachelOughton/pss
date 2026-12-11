@@ -14,7 +14,7 @@
 #' @param df A data frame containing treatment group and comparison cohort data
 #' @param cov_cols A character vector containing the column names of the covariates to be matched on. These should all be factor / categorical data.
 #' @param arm_col The name of the column indicating which rows are treated cases and which are comparison cases. These should be factor or character, with only two levels / options.
-#' @param intervention_level The value in the `arm_col` for the treatment cases
+#' @param treated_level The value in the `arm_col` for the treatment cases
 #' @param pz1_fn One of the functions used to specify p(Z=1): [pz1_rescale()], [pz1_estimate()] or [pz1_expectedN()]. Each of these has one numerical argument, `n_pz1`, whose meaning depends on the function being used.
 #' @param n_pz1 An argument to `pz1_fn`. Its meaning depends on the function used for `pz1_fn`.
 #'  - If `pz1_estimate()` is used then `n_pz1` is the estimate of \eqn{p(z=1)}
@@ -30,7 +30,7 @@
 #' - `PropScore`, which contains the estimated propensity score
 #' - Some further columns, depending on which method is used
 #'
-#' The data frame is assigned attributes `cov_cols`, `arm_col` and `intervention_level`, storing the information for use in subsequent functions such as [matched_sample()] (if `use_attr` is set to `TRUE`).
+#' The data frame is assigned attributes `cov_cols`, `arm_col` and `treated_level`, storing the information for use in subsequent functions such as [matched_sample()] (if `use_attr` is set to `TRUE`).
 #' @seealso [quantile_bin()], [breaks_bin()]
 
 #' @export
@@ -42,7 +42,7 @@
 #'   df = fm_data,
 #'   cov_cols = c("risk_ass", "category", "sus_age_bin"),
 #'   arm_col = "FM_equip",
-#'   intervention_level = TRUE,
+#'   treated_level = TRUE,
 #'   pz1_fn = pz1_rescale(1)
 #' )
 #'
@@ -53,7 +53,7 @@
 #'   df = fm_data,
 #'   cov_cols = c("risk_ass", "category", "sus_age_bin"),
 #'   arm_col = "FM_equip",
-#'   intervention_level = TRUE,
+#'   treated_level = TRUE,
 #'   pz1_fn = pz1_expectedN(300)
 #' )
 #'
@@ -65,7 +65,7 @@
 #'   df = fm_data,
 #'   cov_cols = c("risk_ass", "category", "sus_age_bin"),
 #'   arm_col = "FM_equip",
-#'   intervention_level = TRUE,
+#'   treated_level = TRUE,
 #'   pz1_fn = pz1_estimate(0.3)
 #' )
 #' @importFrom rlang .data
@@ -75,14 +75,14 @@ propscores <- function(
   df,
   cov_cols,
   arm_col,
-  intervention_level,
+  treated_level,
   pz1_fn
 ) {
   df <- pss_check_data(
     df = df,
     cov_cols = cov_cols,
     arm_col = arm_col,
-    intervention_level = intervention_level
+    treated_level = treated_level
   )
   # Getting to data frame with ratios
   ## Using closures
@@ -101,7 +101,7 @@ propscores <- function(
     list(
       cov_cols = cov_cols,
       arm_col = arm_col,
-      intervention_level = intervention_level
+      treated_level = treated_level
     )
   )
   df_out

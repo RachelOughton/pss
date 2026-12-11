@@ -15,7 +15,7 @@ candidates(
   use_attr = TRUE,
   cov_cols = NULL,
   arm_col = NULL,
-  intervention_level = NULL
+  treated_level = NULL
 )
 }
 \arguments{
@@ -33,13 +33,13 @@ candidates(
 
 \item{drop_unmatched}{logical. Passed to \code{\link[=matched_sample]{matched_sample()}}. Should cases in the intervention/treated group be dropped if there are no equivalent cases in the comparison cohort to sample from?}
 
-\item{use_attr}{logical. Should the attributes of \code{propscores} (set by \code{\link[=propscores]{propscores()}}) be used to specify \code{cov_cols}, \code{arm_col} and \code{intervention_level}? Default \code{TRUE}}
+\item{use_attr}{logical. Should the attributes of \code{propscores} (set by \code{\link[=propscores]{propscores()}}) be used to specify \code{cov_cols}, \code{arm_col} and \code{treated_level}? Default \code{TRUE}}
 
 \item{cov_cols}{(only specify if \code{use_attr == FALSE}) A character vector containing the column names of the covariates to be matched on. These should all be factor / categorical data.}
 
 \item{arm_col}{(only specify if \code{use_attr == FALSE}) The name of the column indicating which rows are treated cases and which are comparison cases. These should be factor or character, with only two levels / options.}
 
-\item{intervention_level}{(only specify if \code{use_attr == FALSE}) The value in the \code{arm_col} for the treatment cases}
+\item{treated_level}{(only specify if \code{use_attr == FALSE}) The value in the \code{arm_col} for the treatment cases}
 }
 \value{
 \code{\link[=candidates]{candidates()}} returns a data frame with a row for each random seed and columns
@@ -67,7 +67,7 @@ eg_exp300 <- propscores(
   df = fm_data,
   cov_cols = c("risk_ass", "category", "sus_age_bin"),
   arm_col = "FM_equip",
-  intervention_level = TRUE,
+  treated_level = TRUE,
   pz1_fn = pz1_expectedN(300)
 )
 

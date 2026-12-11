@@ -121,7 +121,7 @@ ps_est03 = propscores(
   df = fm_data,
   cov_cols = c("risk_ass", "nprev_sus_binned"),
   arm_col = "FM_equip",
-  intervention_level = TRUE,
+  treated_level = TRUE,
   pz1_fn = pz1_estimate(0.3)
 )
 ```
@@ -228,7 +228,7 @@ ps_exp300 = propscores(
   df = fm_data,
   cov_cols = c("suspect_age_binned", "category", "risk_ass", "nprev_sus_binned"),
   arm_col = "FM_equip",
-  intervention_level = TRUE,
+  treated_level = TRUE,
   pz1_fn = pz1_expectedN(300)
 )
 ```

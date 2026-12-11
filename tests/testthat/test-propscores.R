@@ -10,7 +10,7 @@ test_that("error1",{
       df = fm_data,
       cov_cols = c("risk_ass", "category", "sus_age_bin"),
       arm_col = "FM_equip",
-      intervention_level = "banana",
+      treated_level = "banana",
       pz1_fn = pz1_expectedN(300)
     )
   )
@@ -47,7 +47,7 @@ test_that("Joint, rescale to 1.5", {
     df = fm_data,
     cov_cols = c("risk_ass", "category", "sus_age_bin"),
     arm_col = "FM_equip",
-    intervention_level = TRUE,
+    treated_level = TRUE,
     pz1_fn = pz1_rescale(1)
   )
 
@@ -155,7 +155,7 @@ test_that("More covs (some 00), FM_equip", {
       df = fm_data,
       cov_cols = c("risk_ass", "category", "sus_age_bin", "nprev_sus_bin"),
       arm_col = "FM_equip",
-      intervention_level = TRUE,
+      treated_level = TRUE,
       pz1_fn = pz1_expectedN(300)
     )
   )})
@@ -175,7 +175,7 @@ test_that("Char, Joint, rescale to 1.5", {
       df = fm_data_char,
       cov_cols = c("risk_ass", "category", "sus_age_bin"),
       arm_col = "FM_equip",
-      intervention_level = TRUE,
+      treated_level = TRUE,
       pz1_fn = pz1_rescale(1)
     )
   )})
@@ -187,7 +187,7 @@ test_that("Char, List, expected N of 300 WILL HAVE CHANGED", {
       df = fm_data_char,
       cov_cols = c("risk_ass", "category", "sus_age_bin"),
       arm_col = "FM_equip",
-      intervention_level = TRUE,
+      treated_level = TRUE,
       pz1_fn = pz1_expectedN(300)
     )
   )})
@@ -206,7 +206,7 @@ test_that("invalid covariate groups name the missing covariate", {
       df = dat,
       cov_cols = "missing_var",
       arm_col = "Arm",
-      intervention_level = "A"
+      treated_level = "A"
     ),
     "The following cov_col elements are missing from df: missing_var"
   )
@@ -226,7 +226,7 @@ test_that("missing covariate combinations are handled correctly", {
     df = dat,
     cov_cols = "x",
     arm_col = "group",
-    intervention_level = "treated",
+    treated_level = "treated",
     pz1_fn = pz1_rescale(1)
   )
 
@@ -263,7 +263,7 @@ test_that("grouped and ungrouped input give identical propensity scores", {
     df = dat,
     cov_cols = "x",
     arm_col = "group",
-    intervention_level = "treated",
+    treated_level = "treated",
     pz1_fn = pz1_rescale(1)
   )
 
@@ -271,7 +271,7 @@ test_that("grouped and ungrouped input give identical propensity scores", {
     df = dplyr::group_by(dat, cluster),
     cov_cols = "x",
     arm_col = "group",
-    intervention_level = "treated",
+    treated_level = "treated",
     pz1_fn = pz1_rescale(1)
   )
 
@@ -303,7 +303,7 @@ test_that("pz1_expectedN gives the requested expected comparison sample size", {
     df = dat,
     cov_cols = "x",
     arm_col = "group",
-    intervention_level = "treated",
+    treated_level = "treated",
     pz1_fn = pz1_expectedN(target_N)
   )
 
@@ -327,7 +327,7 @@ test_that("unobserved covariate combinations have zero probabilities", {
     df = dat,
     cov_cols = c("x", "y"),
     arm_col = "group",
-    intervention_level = "treated",
+    treated_level = "treated",
     pz1_fn = pz1_rescale(1)
   )
 
@@ -360,7 +360,7 @@ test_that("propensity scores are calculated correctly", {
     df = dat,
     cov_cols = "x",
     arm_col = "group",
-    intervention_level = "treated",
+    treated_level = "treated",
     pz1_fn = pz1_estimate(0.25)
   )
 
@@ -389,7 +389,7 @@ test_that("errors if missing data remove an entire group", {
       df = dat,
       cov_cols = "x",
       arm_col = "group",
-      intervention_level = "treated",
+      treated_level = "treated",
       pz1_fn = pz1_rescale(1)
     ),
     "Both intervention and comparison groups"

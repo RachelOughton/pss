@@ -7,7 +7,7 @@
 \alias{pz1_expectedN}
 \title{Propensity score data frame}
 \usage{
-propscores(df, cov_cols, arm_col, intervention_level, pz1_fn)
+propscores(df, cov_cols, arm_col, treated_level, pz1_fn)
 
 pz1_estimate(n_pz1)
 
@@ -22,7 +22,7 @@ pz1_expectedN(n_pz1)
 
 \item{arm_col}{The name of the column indicating which rows are treated cases and which are comparison cases. These should be factor or character, with only two levels / options.}
 
-\item{intervention_level}{The value in the \code{arm_col} for the treatment cases}
+\item{treated_level}{The value in the \code{arm_col} for the treatment cases}
 
 \item{pz1_fn}{One of the functions used to specify p(Z=1): \code{\link[=pz1_rescale]{pz1_rescale()}}, \code{\link[=pz1_estimate]{pz1_estimate()}} or \code{\link[=pz1_expectedN]{pz1_expectedN()}}. Each of these has one numerical argument, \code{n_pz1}, whose meaning depends on the function being used.}
 
@@ -45,7 +45,7 @@ pz1_expectedN(n_pz1)
 \item Some further columns, depending on which method is used
 }
 
-The data frame is assigned attributes \code{cov_cols}, \code{arm_col} and \code{intervention_level}, storing the information for use in subsequent functions such as \code{\link[=matched_sample]{matched_sample()}} (if \code{use_attr} is set to \code{TRUE}).
+The data frame is assigned attributes \code{cov_cols}, \code{arm_col} and \code{treated_level}, storing the information for use in subsequent functions such as \code{\link[=matched_sample]{matched_sample()}} (if \code{use_attr} is set to \code{TRUE}).
 
 \code{pz1_estimate} returns a function that specifies estimate of \eqn{p(Z=1)} using the 'estimate' method (eg. a value provided by an expert). The argument is used as the estimate.
 
@@ -77,7 +77,7 @@ propscores(
   df = fm_data,
   cov_cols = c("risk_ass", "category", "sus_age_bin"),
   arm_col = "FM_equip",
-  intervention_level = TRUE,
+  treated_level = TRUE,
   pz1_fn = pz1_rescale(1)
 )
 
@@ -88,7 +88,7 @@ propscores(
   df = fm_data,
   cov_cols = c("risk_ass", "category", "sus_age_bin"),
   arm_col = "FM_equip",
-  intervention_level = TRUE,
+  treated_level = TRUE,
   pz1_fn = pz1_expectedN(300)
 )
 
@@ -100,7 +100,7 @@ propscores(
   df = fm_data,
   cov_cols = c("risk_ass", "category", "sus_age_bin"),
   arm_col = "FM_equip",
-  intervention_level = TRUE,
+  treated_level = TRUE,
   pz1_fn = pz1_estimate(0.3)
 )
 }

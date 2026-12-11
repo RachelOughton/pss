@@ -2,7 +2,7 @@
 #'
 #' [pss_check_data()] checks that the data frame provided is suitable. Will return either a very slightly cleaned up version, or an error message. [pss_check_data()] is called by several other functions in `pss` but should not need to be called by the user.
 #' The function does the following:
-#' - checks the `arm_col` column has two unique values, one of which is `intervention_level`
+#' - checks the `arm_col` column has two unique values, one of which is `treated_level`
 #' - adds an `Arm` column, with two levels ("Treated" and "Comparison")
 #' - checks the columns named in `cov_cols` are present and in a suitable form (ideally factor, but if character it will coerce to factor and give a message, and if numeric with fewer than 10 distinct values it will coerce to factor and give a message)
 #' - Removes rows for which any of `cov_cols` or `arm_col` is missing.
@@ -11,8 +11,8 @@
 #' @param df A data frame containing treatment group and comparison cohort data
 #' @param cov_cols A character vector containing the column names of the covariates to be matched on. These should all be factor / categorical data, or numerical with fewer than 10 distinct values.
 #' @param arm_col The name of the column indicating which rows are treated cases and which are comparison cases. These should be factor or character, with only two levels / options.
-#' @param intervention_level The value in the `arm_col` for the treatment cases
-#' @return `pss_check_data` returns a (possibly slightly tidied up) data frame or an error message. The data frame will have an `Arm` column with levels `Intervention` and `Comparison`.
+#' @param treated_level The value in the `arm_col` for the treatment cases
+#' @return `pss_check_data` returns a (possibly slightly tidied up) data frame or an error message. The data frame will have an `Arm` column with levels `Treated` and `Comparison`.
 #' @keywords internal
 #' @export
 #'
@@ -21,7 +21,7 @@
 #'   df = fm_data,
 #'   cov_cols = c("risk_ass", "category", "sus_age_bin"),
 #'   arm_col = "FM_equip",
-#'   intervention_level = TRUE
+#'   treated_level = TRUE
 #' )
 #' @importFrom rlang .data
 
@@ -29,7 +29,7 @@ pss_check_data <- function(
   df,
   cov_cols,
   arm_col,
-  intervention_level
+  treated_level
 ) {
   df <- df |> dplyr::ungroup()
   # Check the names exist
@@ -74,20 +74,20 @@ pss_check_data <- function(
       )
     )
   }
-  if (!any(arm_levels == intervention_level)) {
+  if (!any(arm_levels == treated_level)) {
     stop(
       sprintf(
         "You have given %s as the intervention level of the column %s, but the levels in the data are %s",
-        intervention_level, arm_col, paste(arm_levels, collapse = ", ")
+        treated_level, arm_col, paste(arm_levels, collapse = ", ")
       )
     )
   }
-  comparison_level <- arm_levels[arm_levels != intervention_level]
+  comparison_level <- arm_levels[arm_levels != treated_level]
   ## Create the correspondence between my default labels and theirs
   df$arm_given <- df[, names(df) == arm_col]
   df$Arm <- NA
-  df$Arm[df$arm_given == intervention_level] <- "Treated"
-  df$Arm[df$arm_given != intervention_level] <- "Comparison"
+  df$Arm[df$arm_given == treated_level] <- "Treated"
+  df$Arm[df$arm_given != treated_level] <- "Comparison"
 
 
   ## Check everything for covariates in cov_cols.

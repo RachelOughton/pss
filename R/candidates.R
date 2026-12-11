@@ -17,10 +17,10 @@
 #' @param sampling character. What should happen when there aren't enough comparison cases to cover the treated cases. Should be one of `repeat` (to repeat-sample the comparison cases) and `downsample` (to drop treated cases)
 #' @param drop_unmatched logical. Passed to [matched_sample()]. Should cases in the intervention/treated group be dropped if there are no equivalent cases in the comparison cohort to sample from?
 
-#' @param use_attr logical. Should the attributes of `propscores` (set by [propscores()]) be used to specify `cov_cols`, `arm_col` and `intervention_level`? Default `TRUE`
+#' @param use_attr logical. Should the attributes of `propscores` (set by [propscores()]) be used to specify `cov_cols`, `arm_col` and `treated_level`? Default `TRUE`
 #' @param cov_cols (only specify if `use_attr == FALSE`) A character vector containing the column names of the covariates to be matched on. These should all be factor / categorical data.
 #' @param arm_col (only specify if `use_attr == FALSE`) The name of the column indicating which rows are treated cases and which are comparison cases. These should be factor or character, with only two levels / options.
-#' @param intervention_level (only specify if `use_attr == FALSE`) The value in the `arm_col` for the treatment cases
+#' @param treated_level (only specify if `use_attr == FALSE`) The value in the `arm_col` for the treatment cases
 
 #' @return [candidates()] returns a data frame with a row for each random seed and columns
 #' - seed
@@ -41,7 +41,7 @@
 #'   df = fm_data,
 #'   cov_cols = c("risk_ass", "category", "sus_age_bin"),
 #'   arm_col = "FM_equip",
-#'   intervention_level = TRUE,
+#'   treated_level = TRUE,
 #'   pz1_fn = pz1_expectedN(300)
 #' )
 #'
@@ -79,7 +79,7 @@ candidates <- function(
   use_attr = TRUE,
   cov_cols = NULL,
   arm_col = NULL,
-  intervention_level = NULL
+  treated_level = NULL
 ) {
   n_seeds <- length(seeds)
   propscores = dplyr::ungroup(propscores)
@@ -88,15 +88,15 @@ candidates <- function(
   ## Check use_attr is being used OK
 
   if (use_attr) {
-    if (any((!is.null(cov_cols)) | (!is.null(arm_col)) | (!is.null(intervention_level)))) {
-      stop("You have set use_attr = TRUE, so all of cov_cols, arm_col and intervention_level should be NULL")
+    if (any((!is.null(cov_cols)) | (!is.null(arm_col)) | (!is.null(treated_level)))) {
+      stop("You have set use_attr = TRUE, so all of cov_cols, arm_col and treated_level should be NULL")
     }
     cov_cols <- attr(propscores, "cov_cols")
     arm_col <- attr(propscores, "arm_col")
-    intervention_level <- attr(propscores, "intervention_level")
+    treated_level <- attr(propscores, "treated_level")
   } else if (!use_attr) {
-    if (any((is.null(cov_cols)) | (is.null(arm_col)) | (is.null(intervention_level)))) {
-      stop("You have set use_attr to FALSE so cov_cols, arm_col and intervention_level must all be specified")
+    if (any((is.null(cov_cols)) | (is.null(arm_col)) | (is.null(treated_level)))) {
+      stop("You have set use_attr to FALSE so cov_cols, arm_col and treated_level must all be specified")
     }
   }
 
@@ -104,7 +104,7 @@ candidates <- function(
     df = df,
     cov_cols = cov_cols,
     arm_col = arm_col,
-    intervention_level = intervention_level
+    treated_level = treated_level
   )
 
   if(length(smd_cols) == 0)
@@ -181,7 +181,7 @@ candidates <- function(
       cov_cols = cov_cols,
       use_attr = FALSE, # since the attributes have aleady been used
       arm_col = arm_col,
-      intervention_level = intervention_level,
+      treated_level = treated_level,
       seed = seeds[j],
       sampling = sampling,
       drop_unmatched = drop_unmatched

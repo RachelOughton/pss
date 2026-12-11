@@ -4,7 +4,7 @@
 \alias{pss_check_data}
 \title{Check data}
 \usage{
-pss_check_data(df, cov_cols, arm_col, intervention_level)
+pss_check_data(df, cov_cols, arm_col, treated_level)
 }
 \arguments{
 \item{df}{A data frame containing treatment group and comparison cohort data}
@@ -13,16 +13,16 @@ pss_check_data(df, cov_cols, arm_col, intervention_level)
 
 \item{arm_col}{The name of the column indicating which rows are treated cases and which are comparison cases. These should be factor or character, with only two levels / options.}
 
-\item{intervention_level}{The value in the \code{arm_col} for the treatment cases}
+\item{treated_level}{The value in the \code{arm_col} for the treatment cases}
 }
 \value{
-\code{pss_check_data} returns a (possibly slightly tidied up) data frame or an error message. The data frame will have an \code{Arm} column with levels \code{Intervention} and \code{Comparison}.
+\code{pss_check_data} returns a (possibly slightly tidied up) data frame or an error message. The data frame will have an \code{Arm} column with levels \code{Treated} and \code{Comparison}.
 }
 \description{
 \code{\link[=pss_check_data]{pss_check_data()}} checks that the data frame provided is suitable. Will return either a very slightly cleaned up version, or an error message. \code{\link[=pss_check_data]{pss_check_data()}} is called by several other functions in \code{pss} but should not need to be called by the user.
 The function does the following:
 \itemize{
-\item checks the \code{arm_col} column has two unique values, one of which is \code{intervention_level}
+\item checks the \code{arm_col} column has two unique values, one of which is \code{treated_level}
 \item adds an \code{Arm} column, with two levels ("Treated" and "Comparison")
 \item checks the columns named in \code{cov_cols} are present and in a suitable form (ideally factor, but if character it will coerce to factor and give a message, and if numeric with fewer than 10 distinct values it will coerce to factor and give a message)
 \item Removes rows for which any of \code{cov_cols} or \code{arm_col} is missing.
@@ -33,7 +33,7 @@ pss_check_data(
   df = fm_data,
   cov_cols = c("risk_ass", "category", "sus_age_bin"),
   arm_col = "FM_equip",
-  intervention_level = TRUE
+  treated_level = TRUE
 )
 }
 \keyword{internal}

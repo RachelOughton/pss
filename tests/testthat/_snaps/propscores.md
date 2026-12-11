@@ -58,7 +58,7 @@
 
     Code
       propscores(df = fm_data, cov_cols = c("risk_ass", "category", "sus_age_bin",
-        "nprev_sus_bin"), arm_col = "FM_equip", intervention_level = TRUE, pz1_fn = pz1_expectedN(
+        "nprev_sus_bin"), arm_col = "FM_equip", treated_level = TRUE, pz1_fn = pz1_expectedN(
         300))
     Message
       There are 1 NA values in the category column. These rows will be lost.
@@ -216,7 +216,7 @@
 
     Code
       propscores(df = fm_data_char, cov_cols = c("risk_ass", "category",
-        "sus_age_bin"), arm_col = "FM_equip", intervention_level = TRUE, pz1_fn = pz1_rescale(
+        "sus_age_bin"), arm_col = "FM_equip", treated_level = TRUE, pz1_fn = pz1_rescale(
         1))
     Message
       Column risk_ass has been coerced to a factor with 2 levels
@@ -280,7 +280,7 @@
 
     Code
       propscores(df = fm_data_char, cov_cols = c("risk_ass", "category",
-        "sus_age_bin"), arm_col = "FM_equip", intervention_level = TRUE, pz1_fn = pz1_expectedN(
+        "sus_age_bin"), arm_col = "FM_equip", treated_level = TRUE, pz1_fn = pz1_expectedN(
         300))
     Message
       Column risk_ass has been coerced to a factor with 2 levels

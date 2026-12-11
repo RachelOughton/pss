@@ -9,10 +9,10 @@
 #' @param seed The random seed to be used, for reproducibility
 #' @param sampling character. What should happen when there aren't enough comparison cases to cover the treated cases (indicated by a propensity score greater than one). Should be one of `repeat` and `downsample`. If `sampling == "repeat"` then all treated cases will be kept and comparison cases will be sampled with replacement. If `sampling == "downsample` then comparison cases are included at most once and some treated cases will be dropped to achieve balance.
 #' @param drop_unmatched logical. Should cases in the intervention/treated group be dropped if there are no equivalent cases in the comparison cohort to sample from?
-#' @param use_attr logical. Should the attributes of `propscores` (set by [propscores()]) be used to specify `cov_cols`, `arm_col` and `intervention_level`?
+#' @param use_attr logical. Should the attributes of `propscores` (set by [propscores()]) be used to specify `cov_cols`, `arm_col` and `treated_level`?
 #' @param cov_cols (only specify if `use_attr == FALSE`) A character vector containing the column names of the covariates to be matched on. These should all be factor / categorical data.
 #' @param arm_col (only specify if `use_attr == FALSE`) The name of the column indicating which rows are treated cases and which are comparison cases. These should be factor or character, with only two levels / options.
-#' @param intervention_level (only specify if `use_attr == FALSE`) The value in the `arm_col` for the treatment cases
+#' @param treated_level (only specify if `use_attr == FALSE`) The value in the `arm_col` for the treatment cases
 #'
 #' @return [matched_sample()] returns a data frame that is an expanded form of `df`, with the same number of rows, in the same order, but with some extra columns added:
 #' - `PropScore`: the propensity score for that row, from `propscores`
@@ -41,7 +41,7 @@
 #'   df = fm_data,
 #'   cov_cols = c("risk_ass", "category", "sus_age_bin"),
 #'   arm_col = "FM_equip",
-#'   intervention_level = TRUE,
+#'   treated_level = TRUE,
 #'   pz1_fn = pz1_expectedN(300)
 #' )
 #'
@@ -70,7 +70,7 @@ matched_sample <- function(
   use_attr = TRUE,
   cov_cols = NULL,
   arm_col = NULL,
-  intervention_level = NULL
+  treated_level = NULL
 ) {
   sampling_fn = function(
     df,
@@ -80,7 +80,7 @@ matched_sample <- function(
     use_attr,
     cov_cols,
     arm_col,
-    intervention_level
+    treated_level
   ){
 
     Arm <- include <- NULL
@@ -92,15 +92,15 @@ matched_sample <- function(
     ## Check use_attr is being used OK
 
     if (use_attr) {
-      if (any((!is.null(cov_cols)) | (!is.null(arm_col)) | (!is.null(intervention_level)))) {
-        stop("You have set use_attr = TRUE, so all of cov_cols, arm_col and intervention_level should be NULL")
+      if (any((!is.null(cov_cols)) | (!is.null(arm_col)) | (!is.null(treated_level)))) {
+        stop("You have set use_attr = TRUE, so all of cov_cols, arm_col and treated_level should be NULL")
       }
       cov_cols <- attr(propscores, "cov_cols")
       arm_col <- attr(propscores, "arm_col")
-      intervention_level <- attr(propscores, "intervention_level")
+      treated_level <- attr(propscores, "treated_level")
     } else if (!use_attr) {
-      if (any((is.null(cov_cols)) | (is.null(arm_col)) | (is.null(intervention_level)))) {
-        stop("You have set use_attr to FALSE so cov_cols, arm_col and intervention_level must all be specified")
+      if (any((is.null(cov_cols)) | (is.null(arm_col)) | (is.null(treated_level)))) {
+        stop("You have set use_attr to FALSE so cov_cols, arm_col and treated_level must all be specified")
       }
     }
 
@@ -108,7 +108,7 @@ matched_sample <- function(
       df = df,
       cov_cols = cov_cols,
       arm_col = arm_col,
-      intervention_level = intervention_level
+      treated_level = treated_level
     )
 
     ## Check that propscores has the right parts
@@ -240,7 +240,7 @@ matched_sample <- function(
       list(
         cov_cols = cov_cols,
         arm_col = arm_col,
-        intervention_level = intervention_level
+        treated_level = treated_level
       )
     )
 
@@ -256,7 +256,7 @@ matched_sample <- function(
       use_attr = use_attr,
       cov_cols = cov_cols,
       arm_col = arm_col,
-      intervention_level = intervention_level)
+      treated_level = treated_level)
   } else {
     withr::with_seed(
       seed,
@@ -268,7 +268,7 @@ matched_sample <- function(
           use_attr = use_attr,
           cov_cols = cov_cols,
           arm_col = arm_col,
-          intervention_level = intervention_level)
+          treated_level = treated_level)
       )
   }
 }

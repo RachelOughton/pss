@@ -2,7 +2,7 @@
 
     Code
       pss_check_data(df = fm_data, cov_cols = c("risk_ass", "category", "sus_age_bin"),
-      arm_col = "FM_equip", intervention_level = TRUE)
+      arm_col = "FM_equip", treated_level = TRUE)
     Message
       There are 1 NA values in the category column. These rows will be lost.
       There are 1 NA values in the sus_age_bin column. These rows will be lost.

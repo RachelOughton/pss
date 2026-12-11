@@ -23,7 +23,7 @@
 #'   df = fm_data,
 #'   cov_cols = c("risk_ass", "category", "sus_age_bin"),
 #'   arm_col = "FM_equip",
-#'   intervention_level = TRUE,
+#'   treated_level = TRUE,
 #'   pz1_fn = pz1_expectedN(300)
 #' )
 #'

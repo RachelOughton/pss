@@ -8,7 +8,7 @@ eg_j_est1 = propscores(
   df = fm_data,
   cov_cols = c("risk_ass", "category", "sus_age_bin"),
   arm_col = "FM_equip",
-  intervention_level = TRUE,
+  treated_level = TRUE,
   pz1_fn = pz1_estimate(0.1)
 )
 
@@ -16,7 +16,7 @@ eg_m_resc15 = propscores(
   df = fm_data,
   cov_cols = c("risk_ass", "category", "sus_age_bin"),
   arm_col = "FM_equip",
-  intervention_level = TRUE,
+  treated_level = TRUE,
   pz1_fn = pz1_rescale(1.5)
 )
 
@@ -24,7 +24,7 @@ eg_mix_exp100 = propscores(
   df = fm_data,
   cov_cols = c("risk_ass", "category", "sus_age_bin"),
   arm_col = "FM_equip",
-  intervention_level = TRUE,
+  treated_level = TRUE,
   pz1_fn = pz1_expectedN(100)
 )
 
@@ -37,7 +37,7 @@ test_that("error1",{
       propscores = eg_j_est1,
       cov_cols = c("category", "risk_ass", "sus_age_bin"),
       arm_col = "FM_equip",
-      intervention_level = TRUE,
+      treated_level = TRUE,
       seed = 20,
       sampling = "something",
       drop_unmatched = F
@@ -67,7 +67,7 @@ test_that("With replacement, not dropping. CHANGED", {
       cov_cols = c("category", "risk_ass", "sus_age_bin"),
       arm_col = "FM_equip",
       use_attr = F,
-      intervention_level = TRUE,
+      treated_level = TRUE,
       seed = 20,
       sampling = "repeat",
       drop_unmatched = F
@@ -82,7 +82,7 @@ test_that("With replacement, not dropping", {
       cov_cols = c("category", "risk_ass", "sus_age_bin"),
       arm_col = "FM_equip",
       use_attr = F,
-      intervention_level = TRUE,
+      treated_level = TRUE,
       seed = 20,
       sampling = "repeat",
       drop_unmatched = F
@@ -98,7 +98,7 @@ test_that("With replacement, not dropping . CHANGED", {
       cov_cols = c("category", "risk_ass", "sus_age_bin"),
       arm_col = "FM_equip",
       use_attr = F,
-      intervention_level = TRUE,
+      treated_level = TRUE,
       seed = 20,
       sampling = "repeat",
       drop_unmatched = F
@@ -113,7 +113,7 @@ test_that("downsampling, dropping CHANGED" , {
       propscores = eg_mix_exp100,
       cov_cols = c("category", "risk_ass", "sus_age_bin"),
       arm_col = "FM_equip",
-      intervention_level = TRUE,
+      treated_level = TRUE,
       use_attr = F,
       seed = 20,
       sampling = "downsample",
@@ -177,7 +177,7 @@ test_that("equal1",{
       use_attr = F,
       cov_cols = c("category", "risk_ass", "sus_age_bin"),
       arm_col = "FM_equip",
-      intervention_level = TRUE,
+      treated_level = TRUE,
       sampling = "downsample",
       drop_unmatched = T
     )
@@ -198,7 +198,7 @@ test_that("matching works with non-standard treatment variable names", {
     df = dat,
     cov_cols = "x",
     arm_col = "treatment",
-    intervention_level = "Yes",
+    treated_level = "Yes",
     pz1_fn = pz1_rescale(1)
   )
 
@@ -255,7 +255,7 @@ test_that("matched_sample preserves the original observations", {
       fm_data,
       cov_cols = c("risk_ass", "category", "sus_age_bin"),
       arm_col = "FM_equip",
-      intervention_level = TRUE
+      treated_level = TRUE
     )
   ))
 
