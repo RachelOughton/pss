@@ -1,4 +1,4 @@
-#' Display repeated comparison cases for a particular matched sample
+#' Tabulate repeated comparison cases for a particular matched sample
 #'
 #' [repeat_cases()] tabulates the comparison cases that are repeated for a particular matched dataset, using the `include` column created by [matched_sample()].
 #'

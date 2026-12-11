@@ -2,7 +2,7 @@
 % Please edit documentation in R/dropped_cases.R
 \name{dropped_cases}
 \alias{dropped_cases}
-\title{Tabulate dropped treatment cases for a particular matched sample}
+\title{Tabulate dropped treated cases for a particular matched sample}
 \usage{
 dropped_cases(matched_df, use_attr = TRUE, cov_cols = NULL)
 }
@@ -19,11 +19,12 @@ dropped_cases(matched_df, use_attr = TRUE, cov_cols = NULL)
 \item A column for each of \code{cov_cols}
 \item \code{n_dropped}: how many treated / intervention cases with this combination of \code{cov_cols} have been dropped / downsampled
 \item \code{n_kept}: how many treated / intervention cases with this combination of \code{cov_cols} have been kept
+}
+
 The rows will be ordered in descending order of \code{n_dropped}
 }
-}
 \description{
-\code{\link[=dropped_cases]{dropped_cases()}} summarises the treated cases that are dropped for a particular matched sample, showing counts for each combination of covariates. Treated cases will only be dropped if \code{sampling = "downsample"} and/or \code{drop_unmatched = TRUE}.
+\code{\link[=dropped_cases]{dropped_cases()}} summarises the treated cases that are dropped for a particular matched sample, showing counts for each combination of covariates. Treated cases will only be dropped if \code{sampling == "downsample"} and/or \code{drop_unmatched == TRUE}.
 }
 \examples{
 ## First use `propscores` to create a propensity score data frame
@@ -38,10 +39,10 @@ eg_exp300 <- propscores(
   pz1_fn = pz1_expectedN(300)
 )
 
-## Now we can use `eg_exp300` to find a matched comparison group
-## In this version we sample from the comparison group with replacement
-## and do not drop any intervention cases for which there are no
-## comparison cases to sample
+## Now we use `eg_exp300` to find a matched sample. In this version
+## we sample from the comparison group with replacement
+## (`sampling == "repeat"`) and do not drop any treated cases for which
+## there are no comparison cases to sample (`drop_unmatched == TRUE`).
 
 match_j_exp300 <- matched_sample(
   df = fm_data,
@@ -52,8 +53,7 @@ match_j_exp300 <- matched_sample(
 )
 
 ## Finally we use [dropped_cases()] to summarise the treated / intervention
-## cases that have been dropped or downsampled
-## included `include` times
+## cases that have been dropped or downsampled.
 
 match_j_exp300 |> dropped_cases()
 

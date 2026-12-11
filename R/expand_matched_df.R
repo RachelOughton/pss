@@ -1,4 +1,4 @@
-#' Expand a matched comparison data frame
+#' Expand a matched sample to a usable data frame
 #'
 #' [expand_matched_df()] uses the `include` column in a matched dataset created by [matched_sample()] to format the matched dataset so that it is appropriate for subsequent use. It does this by including each row `include` times, so that rows with `include == 0` are dropped and rows with `include > 1` are repeated.
 #'

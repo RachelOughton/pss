@@ -1,6 +1,6 @@
-#' Tabulate dropped treatment cases for a particular matched sample
+#' Tabulate dropped treated cases for a particular matched sample
 #'
-#' [dropped_cases()] summarises the treated cases that are dropped for a particular matched sample, showing counts for each combination of covariates. Treated cases will only be dropped if `sampling = "downsample"` and/or `drop_unmatched = TRUE`.
+#' [dropped_cases()] summarises the treated cases that are dropped for a particular matched sample, showing counts for each combination of covariates. Treated cases will only be dropped if `sampling == "downsample"` and/or `drop_unmatched == TRUE`.
 #'
 #' @name dropped_cases
 #' @param matched_df A data frame output by [matched_sample()]. This should contain columns for `arm_col`, all elements of `cov_cols` and `include`. It must have the `Arm` column with levels `"Treated"` and `"Comparison"`. It may also contain other columns.
@@ -10,6 +10,7 @@
 #' - A column for each of `cov_cols`
 #' - `n_dropped`: how many treated / intervention cases with this combination of `cov_cols` have been dropped / downsampled
 #' - `n_kept`: how many treated / intervention cases with this combination of `cov_cols` have been kept
+#'
 #' The rows will be ordered in descending order of `n_dropped`
 #' @export
 #' @seealso [matched_sample()], [repeat_cases()]
@@ -27,10 +28,10 @@
 #'   pz1_fn = pz1_expectedN(300)
 #' )
 #'
-#' ## Now we can use `eg_exp300` to find a matched comparison group
-#' ## In this version we sample from the comparison group with replacement
-#' ## and do not drop any intervention cases for which there are no
-#' ## comparison cases to sample
+#' ## Now we use `eg_exp300` to find a matched sample. In this version
+#' ## we sample from the comparison group with replacement
+#' ## (`sampling == "repeat"`) and do not drop any treated cases for which
+#' ## there are no comparison cases to sample (`drop_unmatched == TRUE`).
 #'
 #' match_j_exp300 <- matched_sample(
 #'   df = fm_data,
@@ -41,8 +42,7 @@
 #' )
 #'
 #' ## Finally we use [dropped_cases()] to summarise the treated / intervention
-#' ## cases that have been dropped or downsampled
-#' ## included `include` times
+#' ## cases that have been dropped or downsampled.
 #'
 #' match_j_exp300 |> dropped_cases()
 #'

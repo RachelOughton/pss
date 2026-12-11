@@ -2,7 +2,7 @@
 % Please edit documentation in R/expand_matched_df.R
 \name{expand_matched_df}
 \alias{expand_matched_df}
-\title{Expand a matched comparison data frame}
+\title{Expand a matched sample to a usable data frame}
 \usage{
 expand_matched_df(matched_df)
 }

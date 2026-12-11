@@ -45,7 +45,7 @@ candidates(
 \code{\link[=candidates]{candidates()}} returns a data frame with a row for each random seed and columns
 \itemize{
 \item seed
-\item \code{n_int}: the number of treated / intervention cases included in the matched sample for that seed
+\item \code{n_treated}: the number of treated / intervention cases included in the matched sample for that seed
 \item \code{n_comp}: the number of comparison cases included in the matched sample for that seed
 \item \code{SMD_...}: column for each covariate and covariate interaction, giving the calculated SMD, found using \code{\link[smd:smd]{smd::smd()}}
 \item \code{max_SMD}: the row-wise maximum SMD value
@@ -54,7 +54,7 @@ candidates(
 \description{
 \code{\link[=candidates]{candidates()}} runs \code{\link[=matched_sample]{matched_sample()}} for each seed value in \code{seeds}, and summarises the size and balance of each candidate matched dataset.
 
-The sizes of the comparison and treated groups for each candidate dataset are given in columns \code{n_comp} and \code{n_int}, and the balance is assessed using the standardised mean difference (SMD). Balance can be assessed for marginally for numerical and categorical covariates, and for interactions of categorical covariates.
+The sizes of the comparison and treated groups for each candidate dataset are given in columns \code{n_comp} and \code{n_treated}, and the balance is assessed using the standardised mean difference (SMD). Balance can be assessed marginally for numerical and categorical covariates, and for interactions of categorical covariates.
 
 The arguments \code{sampling} and \code{drop_unmatched} are passed on to \code{\link[=matched_sample]{matched_sample()}} to determine how the propensity score sampling approach is performed.
 }
@@ -71,13 +71,13 @@ eg_exp300 <- propscores(
   pz1_fn = pz1_expectedN(300)
 )
 
-## Now we can use `eg_exp300` to find a matched comparison group
-## for each seed in the vector `seeds`. [candidates()] calls
-## [matched_sample()] each time it does this, and we specify that
-## it should downsample the intervention cases (`sampling = "downsample"`)
+## Now we can use `eg_exp300` to find a matched dataset for each seed
+## in the vector `seeds`. [candidates()] calls [matched_sample()] each
+## time it does this. We specify that for propensity scores greater than
+## one, treated cases should be downsampled (`sampling = "downsample"`)
 ## rather than repeat-sampling from the comparison cases.
-## In the output of [candidates()] we include SMD values for
-## four variables and include interactions up to order 3. Because
+## In the output of [candidates()] we include SMD values for four
+## variables and include interactions up to order 3. Because
 ## `suspect_age` is numeric it will not be included in the interactions.
 
 candidates(

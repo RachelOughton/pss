@@ -6,7 +6,7 @@ Authors@R:
 Description: Performs propensity score sampling to generate a matched dataset for a quasi-
     experimental study where an "external" comparison cohort is being used. By "external", 
     we mean a cohort for which the intervention is not available to anyone (for example, 
-    a different time or region from the treatment group).
+    from a different time or region than the treatment group).
     Propensity scores are estimated for each combination of covariate values using
     the proportions within the treated group (those actually receiving the intervention)
     and the comparison cohort. The estimated propensity scores are then used to sample

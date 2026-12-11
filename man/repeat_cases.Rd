@@ -2,7 +2,7 @@
 % Please edit documentation in R/repeat_cases.R
 \name{repeat_cases}
 \alias{repeat_cases}
-\title{Display repeated comparison cases for a particular matched sample}
+\title{Tabulate repeated comparison cases for a particular matched sample}
 \usage{
 repeat_cases(matched_df, use_attr = TRUE, cov_cols = NULL)
 }

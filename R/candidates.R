@@ -3,7 +3,7 @@
 #'
 #' @description [candidates()] runs [matched_sample()] for each seed value in `seeds`, and summarises the size and balance of each candidate matched dataset.
 #'
-#' The sizes of the comparison and treated groups for each candidate dataset are given in columns `n_comp` and `n_int`, and the balance is assessed using the standardised mean difference (SMD). Balance can be assessed for marginally for numerical and categorical covariates, and for interactions of categorical covariates.
+#' The sizes of the comparison and treated groups for each candidate dataset are given in columns `n_comp` and `n_treated`, and the balance is assessed using the standardised mean difference (SMD). Balance can be assessed marginally for numerical and categorical covariates, and for interactions of categorical covariates.
 #'
 #' The arguments `sampling` and `drop_unmatched` are passed on to [matched_sample()] to determine how the propensity score sampling approach is performed.
 #'
@@ -24,7 +24,7 @@
 
 #' @return [candidates()] returns a data frame with a row for each random seed and columns
 #' - seed
-#' - `n_int`: the number of treated / intervention cases included in the matched sample for that seed
+#' - `n_treated`: the number of treated / intervention cases included in the matched sample for that seed
 #' - `n_comp`: the number of comparison cases included in the matched sample for that seed
 #' - `SMD_...`: column for each covariate and covariate interaction, giving the calculated SMD, found using [smd::smd()]
 #' - `max_SMD`: the row-wise maximum SMD value
@@ -45,13 +45,13 @@
 #'   pz1_fn = pz1_expectedN(300)
 #' )
 #'
-#' ## Now we can use `eg_exp300` to find a matched comparison group
-#' ## for each seed in the vector `seeds`. [candidates()] calls
-#' ## [matched_sample()] each time it does this, and we specify that
-#' ## it should downsample the intervention cases (`sampling = "downsample"`)
+#' ## Now we can use `eg_exp300` to find a matched dataset for each seed
+#' ## in the vector `seeds`. [candidates()] calls [matched_sample()] each
+#' ## time it does this. We specify that for propensity scores greater than
+#' ## one, treated cases should be downsampled (`sampling = "downsample"`)
 #' ## rather than repeat-sampling from the comparison cases.
-#' ## In the output of [candidates()] we include SMD values for
-#' ## four variables and include interactions up to order 3. Because
+#' ## In the output of [candidates()] we include SMD values for four
+#' ## variables and include interactions up to order 3. Because
 #' ## `suspect_age` is numeric it will not be included in the interactions.
 #'
 #' candidates(
@@ -64,9 +64,6 @@
 #' )
 #'
 #' @importFrom rlang .data
-
-
-## For C-stat, do a min and max case (not sure completely how right now)
 
 candidates <- function(
   df,
@@ -138,7 +135,7 @@ candidates <- function(
   ## Check some things specific to candidates (lots will be checked by matched_sample)
   df_out <- data.frame(
     seed = seeds,
-    n_int = rep(NA, n_seeds),
+    n_treated = rep(NA, n_seeds),
     n_comp = rep(NA, n_seeds)
   )
   smd_linear_names <- sprintf("SMD_%s", smd_cols)
@@ -189,7 +186,7 @@ candidates <- function(
     df_j <- df_j |> expand_matched_df() |> dplyr::ungroup()
 
     ## Need to do the match and make an expanded df!!
-    df_out$n_int[j] <- sum(df_j$Arm == "Treated")
+    df_out$n_treated[j] <- sum(df_j$Arm == "Treated")
     df_out$n_comp[j] <- sum(df_j$Arm == "Comparison")
     for (i in 1:length(smd_cols)) {
       df_out[[smd_linear_names[i]]][j] <- smd::smd(
