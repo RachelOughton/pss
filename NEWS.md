@@ -1,3 +1,3 @@
-# pss (development version)
+# pss 0.1.0
 
 * Initial CRAN submission.

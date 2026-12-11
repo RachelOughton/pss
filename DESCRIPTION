@@ -1,6 +1,6 @@
 Package: pss
 Title: Propensity Score Sampling: Matching With External Comparison Data
-Version: 0.0.0.9000
+Version: 0.1.0
 Authors@R: 
     person("Rachel", "Oughton", , "r.h.oughton@durham.ac.uk", role = c("aut", "cre", "cph"))
 Description: Performs propensity score sampling to generate a matched dataset for a quasi-
