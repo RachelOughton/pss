@@ -40,7 +40,7 @@ eg_exp300 <- propscores(
 
 ## Now we can use `eg_exp300` to find a matched comparison group
 ## In this version we sample from the comparison group with replacement
-## and do not drop any intervention cases for which there are no
+## and do not drop any treated cases for which there are no
 ## comparison cases to sample
 
 match_j_exp300_rep <- matched_sample(
@@ -51,7 +51,7 @@ match_j_exp300_rep <- matched_sample(
   drop_unmatched = FALSE
 )
 
-## Finally we use [repeat_cases()] to summarise the treated / intervention
+## Finally we use [repeat_cases()] to summarise the comparison
 ## cases that have been repeat-sampled
 
 match_j_exp300_rep |> repeat_cases()

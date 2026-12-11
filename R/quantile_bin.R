@@ -1,12 +1,12 @@
 #' Bin numeric columns
 #'
-#' These two functions add binned versions of a numerical column to a data frame, which can be necessary before running [propscores()]. [quantile_bin()] forms the bins using the quantiles of the numerical variables, whereas [breaks_bin()] uses breaks determined by the user. In either case, the intervals are closed at the lower end and open at the top end, so for example the bin "2 to 3" would contain values of 2, but not of 3. [quantile_bin()] can operate on multiple numerical columns, whereas [breaks_bin()] can only work on one column.
+#' These two functions add binned versions of a numerical column to a data frame, which can be necessary before running [propscores()]. [quantile_bin()] forms the bins using the quantiles of the variables, whereas [breaks_bin()] uses breaks determined by the user. In either case, the intervals are closed at the lower end and open at the top end, so for example the bin "2 to 3" would contain values of 2, but not of 3. [quantile_bin()] can operate on multiple numerical columns, whereas [breaks_bin()] can only work on one column.
 #'
 #' @name quantile_bin
-#' @param df A data frame containing treatment group and comparison cohort data
+#' @param df A data frame containing treated group and comparison cohort data
 #' @param cols A character vector containing the column names of the covariates to be binned by [quantile_bin()]. These should be numeric.
 #' @param col A single string containing the column name of the numerical covariate to be binned by [breaks_bin()]
-#' @param nbins Supplied to [quantile_bin()]. Either a single integer (if all `cols` are to binned into the same number of bins) or a `length(cols)` vector, with a number of bins for each column
+#' @param nbins Supplied to [quantile_bin()]. Either a single integer (if all `cols` are to be binned into the same number of bins) or a `length(cols)` vector, with a number of bins for each column
 #' @param breaks Supplied to [breaks_bin()]. A vector of break points to be used to form the bins. Each bin will contain the lower value (but not the upper value).
 #' @param labels Optionally supplied to [breaks_bin()]. Character vector of labels for the bins. This must be of length `length(breaks) + 1`.
 #' @param digits Integer. How many digits to round the bin breaks to. Either a single number to be used for all columns, or a vector the length of `cols`. Will round to the nearest integer by default
@@ -146,7 +146,7 @@ quantile_bin <- function(
 }
 
 #' @describeIn quantile_bin Add a binned column corresponding to a numerical variable where the bins  are formed using the breaks supplied.
-#' @return [breaks_bin()] adds a binned version of a numerical column to a dataframe, using specified breaks. Labels can be supplied, or can be automatically formed.
+#' @return [breaks_bin()] adds a binned version of a numerical column to a dataframe, using specified breaks, with the suffix `"_binned"`. Labels can be supplied, or can be automatically formed.
 #' @export
 #'
 

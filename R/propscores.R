@@ -5,28 +5,28 @@
 #' \deqn{p(Z=1 \mid x) = \frac{p(x \mid Z=1) p(Z=1)}{p(x)}}{p(Z=1 | x) = p(x | Z=1)p(Z=1) / p(x)}
 #'
 #'
-#' Of the functions listed, only [propscores()] should be used directly.
+#' where \eqn{x} denotes the covariates, \eqn{Z=1} indicates receiving the treatment / intervention and \eqn{Z=0} indicates not receiving it.
 #'
-#' One of [pz1_estimate()], [pz1_rescale()] or [pz1_expectedN()] should be given (with its own argument `n_pz1`) as the `pz1_fn` argument, to determine which method is used to specify \eqn{p(Z=1)}{p(Z=1)}.
+#' Of the functions listed, only [propscores()] should be used directly. One of [pz1_estimate()], [pz1_rescale()] or [pz1_expectedN()] should be given (with its own argument `n_pz1`) as the `pz1_fn` argument, to determine which method is used to specify \eqn{p(Z=1)}{p(Z=1)}.
 #'
 #'
 #' @name propscores
-#' @param df A data frame containing treatment group and comparison cohort data
+#' @param df A data frame containing treated group and comparison cohort data
 #' @param cov_cols A character vector containing the column names of the covariates to be matched on. These should all be factor / categorical data.
 #' @param arm_col The name of the column indicating which rows are treated cases and which are comparison cases. These should be factor or character, with only two levels / options.
-#' @param treated_level The value in the `arm_col` for the treatment cases
-#' @param pz1_fn One of the functions used to specify p(Z=1): [pz1_rescale()], [pz1_estimate()] or [pz1_expectedN()]. Each of these has one numerical argument, `n_pz1`, whose meaning depends on the function being used.
+#' @param treated_level The value in the `arm_col` for the treated cases
+#' @param pz1_fn One of the functions used to specify p(Z=1): [pz1_rescale()], [pz1_estimate()] or [pz1_expectedN()]. Each of these has one numerical argument, `n_pz1`, whose meaning depends on the function being used (see below).
 #' @param n_pz1 An argument to `pz1_fn`. Its meaning depends on the function used for `pz1_fn`.
 #'  - If `pz1_estimate()` is used then `n_pz1` is the estimate of \eqn{p(z=1)}
 #'  - If `pz1_rescale()` is used then `n_pz1` is the desired maximum propensity score value
-#'  - If `pz1_expectedN()` is used then `n_pz1` is the expected size of the matched comparison group to aim for (note that if `sampling` is `downsample` then the actual size may be much smaller)
+#'  - If `pz1_expectedN()` is used then `n_pz1` is the expected size of the matched comparison group to aim for (note that if `sampling` is `"downsample"` then the actual size may be much smaller)
 #'
 #' @return [propscores()] returns a data frame with a row for each combination of values of `cov_cols` and the following columns
 #' - a column for each element of `cov_cols`
-#' - `prop_int`, the estimate of \eqn{p(x | Z=1)}
+#' - `prop_treated`, the estimate of \eqn{p(x | Z=1)}
 #' - `prop_comp`, the estimate of \eqn{p(x)}
 #' - `count_comp`, the number of cases in the comparison cohort
-#' - `count_int`, the number of cases in the intervention cohort
+#' - `count_treated`, the number of cases in the treated group
 #' - `PropScore`, which contains the estimated propensity score
 #' - Some further columns, depending on which method is used
 #'
@@ -59,8 +59,7 @@
 #'
 #' # Creates a propensity score data frame from `fm_data`
 #' # setting p(Z=1) = 0.3
-#' # so that the expected size of the matched comparison
-#' # group will be 300
+#'
 #' propscores(
 #'   df = fm_data,
 #'   cov_cols = c("risk_ass", "category", "sus_age_bin"),
@@ -91,13 +90,13 @@ propscores <- function(
   ) {
     df <- df |> dplyr::ungroup()
     # Try to solve no visible binding
-    Arm <- count <- comb_int <- comb_comp <- prop_int <- prop_comp <- NULL
+    Arm <- count <- comb_treated <- comb_comp <- prop_treated <- prop_comp <- NULL
 
     ## Split dataset by arm
 
-    df_int <- df |> dplyr::filter(Arm == "Treated")
+    df_treated <- df |> dplyr::filter(Arm == "Treated")
     df_comp <- df |> dplyr::filter(Arm == "Comparison")
-    n_int <- nrow(df_int)
+    n_treated <- nrow(df_treated)
     n_comp <- nrow(df_comp)
 
     cov_list = cov_cols
@@ -107,12 +106,12 @@ propscores <- function(
     cov_df = df |>
       dplyr::group_by(dplyr::pick(tidyselect::all_of(cov_cols))) |>
       dplyr::summarise(
-        comb_int = sum(Arm == "Treated"),
+        comb_treated = sum(Arm == "Treated"),
         comb_comp = sum(Arm == "Comparison"),
-        prop_int = comb_int / n_int,
+        prop_treated = comb_treated / n_treated,
         prop_comp = comb_comp / n_comp
       ) |>
-      dplyr::select(tidyselect::all_of(c(cov_cols, "prop_int", "prop_comp")))
+      dplyr::select(tidyselect::all_of(c(cov_cols, "prop_treated", "prop_comp")))
 
     ## This is probably quite ugly but it works
     # inner_text <- paste(sprintf("levels(df$%s)", cov_cols), collapse = ", ")
@@ -138,18 +137,18 @@ propscores <- function(
 
     df_out <- df_out |>
       dplyr::mutate(
-        prop_int = tidyr::replace_na(prop_int, 0),
+        prop_treated = tidyr::replace_na(prop_treated, 0),
         prop_comp = tidyr::replace_na(prop_comp, 0)
       )
 
     ## Find ratio
-    df_out$ratio <- df_out$prop_int / df_out$prop_comp
+    df_out$ratio <- df_out$prop_treated / df_out$prop_comp
     #trying to solve NaN issues in joint approach- needs to be row-wise!
-    df_out$ratio[(df_out$prop_int==0)&(df_out$prop_comp==0)] = 0
+    df_out$ratio[(df_out$prop_treated==0)&(df_out$prop_comp==0)] = 0
 
     ## Find count_comp, which we will need later
     df_comp <- df |> dplyr::filter(Arm == "Comparison")
-    df_int <- df |> dplyr::filter(Arm == "Treated")
+    df_treated <- df |> dplyr::filter(Arm == "Treated")
 
     df_count_comp <- df_comp |>
       dplyr::group_by(dplyr::pick(tidyselect::all_of(cov_cols)), .drop = F) |>
@@ -157,16 +156,16 @@ propscores <- function(
         count_comp = dplyr::n()
       )
     df_out <- dplyr::left_join(df_out, df_count_comp, by = cov_cols)
-    df_count_int <- df_int |>
+    df_count_treated <- df_treated |>
       dplyr::group_by(dplyr::pick(tidyselect::all_of(cov_cols)), .drop = F) |>
       dplyr::summarise(
-        count_int = dplyr::n()
+        count_treated = dplyr::n()
       )
-    df_out <- dplyr::left_join(df_out, df_count_int, by = cov_cols)
+    df_out <- dplyr::left_join(df_out, df_count_treated, by = cov_cols)
     df_out <- df_out |>
       dplyr::mutate(
         dplyr::across(
-          dplyr::starts_with("count_int"),
+          dplyr::starts_with("count_treated"),
           ~ tidyr::replace_na(.x, 0)
         ),
         dplyr::across(
@@ -175,7 +174,7 @@ propscores <- function(
         )
       )
     ## Should be fine now we don't have marginal
-    df_out$ratio[(df_out$count_int==0)&(df_out$count_comp==0)]=0
+    df_out$ratio[(df_out$count_treated==0)&(df_out$count_comp==0)]=0
 
     return(df_out)
   }
@@ -205,7 +204,7 @@ propscores <- function(
 ### PZ1 functions
 
 #' @describeIn propscores Specify \eqn{p(Z=1)} using the estimate method. The argument given is the estimate used
-#' @return `pz1_estimate` returns a function that specifies estimate of \eqn{p(Z=1)} using the 'estimate' method (eg. a value provided by an expert). The argument is used as the estimate.
+#' @return `pz1_estimate` returns a function that returns an estimate of \eqn{p(Z=1)}. The argument `n_pz1` is used as the estimate.
 #' @export
 
 pz1_estimate <- function(

@@ -1,18 +1,18 @@
 #' Form a matched sample
 #'
 #' @description
-#' [matched_sample()] uses propensity score sampling to generate a matched sample for a dataset containing covariate data for two groups (treated / intervention and comparison). The data frame returned by [matched_sample()] has the same number of rows as `df` and an extra column `include`, indicating how many times each row is included in the matched dataset. To format the matched dataset for use in any subsequent analysis, use [expand_matched_df()].
+#' [matched_sample()] uses propensity score sampling to generate a matched sample for a dataset containing covariate data for a treated group and an external comparison cohort. The data frame returned by [matched_sample()] has the same number of rows as `df` and an extra column `include`, indicating how many times each row is included in the matched dataset. To format the matched dataset for use in any subsequent analysis, use [expand_matched_df()].
 #'
 #' @name matched_sample
 #' @param df A data frame containing treated / intervention group and comparison cohort data.
-#' @param propscores A data frame with a column for each variable in `cov_cols` and a `PropScore` column giving the estimated propensity score for each combination of their levels. This should (usually) have been created by [propscores()] using `df` as input. `PropScore` must be numeric, but can be infinite. This indicates that there are treated cases with this combination of covariate values, but no comparison cases. `drop_unmatched` determines how such cases are sampled.
+#' @param propscores A data frame with a column for each variable in `cov_cols` and a `PropScore` column giving the estimated propensity score for each combination of their levels. This should (usually) have been created by [propscores()] using `df` as input. `PropScore` must be numeric, but can be infinite. This indicates that there are treated cases with this combination of covariate values, but no comparison cases. `drop_unmatched` determines how such cases are treated.
 #' @param seed The random seed to be used, for reproducibility
-#' @param sampling character. What should happen when there aren't enough comparison cases to cover the treated cases (indicated by a propensity score greater than one). Should be one of `repeat` and `downsample`. If `sampling == "repeat"` then all treated cases will be kept and comparison cases will be sampled with replacement. If `sampling == "downsample` then comparison cases are included at most once and some treated cases will be dropped to achieve balance.
-#' @param drop_unmatched logical. Should cases in the intervention/treated group be dropped if there are no equivalent cases in the comparison cohort to sample from?
+#' @param sampling character. What should happen when there are some comparison cases, but not enough to balance the treated cases (indicated by a finite propensity score greater than one). Should be one of `"repeat"` and `"downsample"`. If `sampling == "repeat"` then all treated cases will be kept and comparison cases will be sampled with replacement. If `sampling == "downsample"` then comparison cases are included at most once and some treated cases will be dropped to achieve balance.
+#' @param drop_unmatched logical. Should treated cases be dropped if there are no equivalent cases in the comparison cohort to sample from (indicated by an infinite value of `propscores$PropScore`)?
 #' @param use_attr logical. Should the attributes of `propscores` (set by [propscores()]) be used to specify `cov_cols`, `arm_col` and `treated_level`?
 #' @param cov_cols (only specify if `use_attr == FALSE`) A character vector containing the column names of the covariates to be matched on. These should all be factor / categorical data.
 #' @param arm_col (only specify if `use_attr == FALSE`) The name of the column indicating which rows are treated cases and which are comparison cases. These should be factor or character, with only two levels / options.
-#' @param treated_level (only specify if `use_attr == FALSE`) The value in the `arm_col` for the treatment cases
+#' @param treated_level (only specify if `use_attr == FALSE`) The value of `df[[arm_col]]` corresponding to the treated cases
 #'
 #' @return [matched_sample()] returns a data frame that is an expanded form of `df`, with the same number of rows, in the same order, but with some extra columns added:
 #' - `PropScore`: the propensity score for that row, from `propscores`
@@ -45,10 +45,10 @@
 #'   pz1_fn = pz1_expectedN(300)
 #' )
 #'
-#' ## Now we can use `eg_exp300` to find a matched comparison group
+#' ## Now we can use `eg_exp300` to find a matched sample.
 #' ## In this example we use the attribute information in `propscores`,
 #' ## we sample from the comparison group with replacement
-#' ## and do not drop any intervention cases for which there are no
+#' ## and do not drop any treated cases for which there are no
 #' ## comparison cases to sample
 #' match_j_exp300_repeat <- matched_sample(
 #'   df = fm_data,

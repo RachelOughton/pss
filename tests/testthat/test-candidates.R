@@ -140,7 +140,7 @@ test_that("plot_smd uses absolute SMD values for thresholding", {
   )
 
   p <- plot_smd(
-    summary_df = summary_df,
+    candidates_df = summary_df,
     smd_thresh = 0.1
   )
 

@@ -4,7 +4,7 @@
 #'
 #' @name expand_matched_df
 #' @param matched_df A data frame output by [matched_sample()]. This should contain columns for `arm_col`, all elements of `cov_cols` and `include`. It can also contain other columns.
-#' @return [expand_matched_df()] returns a data frame with all the columns of `matched_df` except include. Each row (row `i`) is now included `include[i]` times. That is, rows with `matched_df$include[i]==0` are omitted from the returned data frame, and rows with `matched_df$include[i] > 1` are included multiple times.
+#' @return [expand_matched_df()] returns a data frame with all the columns of `matched_df` except include. Each row is included `include` times. That is, rows with `matched_df$include[i]==0` are omitted from the returned data frame, and rows with `matched_df$include[i] >= 1` are included `matched_df$include[i]` times.
 #' @export
 #' @seealso [matched_sample()]
 #'
@@ -21,10 +21,10 @@
 #'   pz1_fn = pz1_expectedN(300)
 #' )
 #'
-#' ## Now we can use `eg_exp300` to find a matched comparison group
-#' ## In this version we sample from the comparison group with replacement
-#' ## and do not drop any intervention cases for which there are no
-#' ## comparison cases to sample
+#' ## Now we can use `eg_exp300` to find a matched dataset.
+#' ## In this version we sample from the comparison group with
+#' ## replacement and do not drop any treated cases for which
+#' ## there are no comparison cases to sample
 #'
 #' match_j_exp300_replace <- matched_sample(
 #'   df = fm_data,

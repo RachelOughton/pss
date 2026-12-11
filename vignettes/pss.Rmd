@@ -128,7 +128,7 @@ ps_est03 = propscores(
 
 ```{r, echo=F}
 ps_est03 |> 
-  dplyr::select(c("risk_ass", "nprev_sus_binned", "count_comp", "count_int", "ratio", 
+  dplyr::select(c("risk_ass", "nprev_sus_binned", "count_comp", "count_treated", "ratio", 
  "PropScore")) |>
   knitr::kable(digits = 3)
 ```
@@ -237,7 +237,7 @@ Below we display the data frame `ps_exp300`.
 
 ```{r}
 ps_exp300 |>
-  dplyr::select(c("risk_ass", "category", "suspect_age_binned", "nprev_sus_binned", "count_int", "count_comp", "PropScore")) |>
+  dplyr::select(c("risk_ass", "category", "suspect_age_binned", "nprev_sus_binned", "count_treated", "count_comp", "PropScore")) |>
   knitr::kable(digits = 3) 
 ```
 
@@ -246,7 +246,7 @@ Notice that there are some propensity scores of zero. This indicates that there 
 ```{r}
 ps_exp300 |> 
   dplyr::filter(is.infinite(PropScore)) |>
-  dplyr::select(c("risk_ass", "category", "suspect_age_binned", "nprev_sus_binned", "count_int", "PropScore")) |>
+  dplyr::select(c("risk_ass", "category", "suspect_age_binned", "nprev_sus_binned", "count_treated", "PropScore")) |>
   knitr::kable(digits = 3)
 ```
 
@@ -256,7 +256,7 @@ Finally there are several covariate combinations for which the propensity score 
 ps_exp300 |> 
   dplyr::filter(!is.infinite(PropScore)) |>
   dplyr::filter(PropScore > 1) |>
-  dplyr::select(c("risk_ass", "category", "suspect_age_binned", "nprev_sus_binned", "count_int", "count_comp", "PropScore")) |>
+  dplyr::select(c("risk_ass", "category", "suspect_age_binned", "nprev_sus_binned", "count_treated", "count_comp", "PropScore")) |>
   dplyr::arrange(dplyr::desc(PropScore)) |>
   knitr::kable(digits = 3)
 ```

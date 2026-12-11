@@ -10,11 +10,11 @@ quantile_bin(df, cols, nbins, digits = 0)
 breaks_bin(df, col, breaks, labels = NULL)
 }
 \arguments{
-\item{df}{A data frame containing treatment group and comparison cohort data}
+\item{df}{A data frame containing treated group and comparison cohort data}
 
 \item{cols}{A character vector containing the column names of the covariates to be binned by \code{\link[=quantile_bin]{quantile_bin()}}. These should be numeric.}
 
-\item{nbins}{Supplied to \code{\link[=quantile_bin]{quantile_bin()}}. Either a single integer (if all \code{cols} are to binned into the same number of bins) or a \code{length(cols)} vector, with a number of bins for each column}
+\item{nbins}{Supplied to \code{\link[=quantile_bin]{quantile_bin()}}. Either a single integer (if all \code{cols} are to be binned into the same number of bins) or a \code{length(cols)} vector, with a number of bins for each column}
 
 \item{digits}{Integer. How many digits to round the bin breaks to. Either a single number to be used for all columns, or a vector the length of \code{cols}. Will round to the nearest integer by default}
 
@@ -27,10 +27,10 @@ breaks_bin(df, col, breaks, labels = NULL)
 \value{
 \code{\link[=quantile_bin]{quantile_bin()}} returns a data frame with all the columns of \code{df} plus a new column for each of \code{cols} with the suffix \verb{_binned}
 
-\code{\link[=breaks_bin]{breaks_bin()}} adds a binned version of a numerical column to a dataframe, using specified breaks. Labels can be supplied, or can be automatically formed.
+\code{\link[=breaks_bin]{breaks_bin()}} adds a binned version of a numerical column to a dataframe, using specified breaks, with the suffix \code{"_binned"}. Labels can be supplied, or can be automatically formed.
 }
 \description{
-These two functions add binned versions of a numerical column to a data frame, which can be necessary before running \code{\link[=propscores]{propscores()}}. \code{\link[=quantile_bin]{quantile_bin()}} forms the bins using the quantiles of the numerical variables, whereas \code{\link[=breaks_bin]{breaks_bin()}} uses breaks determined by the user. In either case, the intervals are closed at the lower end and open at the top end, so for example the bin "2 to 3" would contain values of 2, but not of 3. \code{\link[=quantile_bin]{quantile_bin()}} can operate on multiple numerical columns, whereas \code{\link[=breaks_bin]{breaks_bin()}} can only work on one column.
+These two functions add binned versions of a numerical column to a data frame, which can be necessary before running \code{\link[=propscores]{propscores()}}. \code{\link[=quantile_bin]{quantile_bin()}} forms the bins using the quantiles of the variables, whereas \code{\link[=breaks_bin]{breaks_bin()}} uses breaks determined by the user. In either case, the intervals are closed at the lower end and open at the top end, so for example the bin "2 to 3" would contain values of 2, but not of 3. \code{\link[=quantile_bin]{quantile_bin()}} can operate on multiple numerical columns, whereas \code{\link[=breaks_bin]{breaks_bin()}} can only work on one column.
 }
 \section{Functions}{
 \itemize{

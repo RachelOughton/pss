@@ -19,13 +19,13 @@ matched_sample(
 \arguments{
 \item{df}{A data frame containing treated / intervention group and comparison cohort data.}
 
-\item{propscores}{A data frame with a column for each variable in \code{cov_cols} and a \code{PropScore} column giving the estimated propensity score for each combination of their levels. This should (usually) have been created by \code{\link[=propscores]{propscores()}} using \code{df} as input. \code{PropScore} must be numeric, but can be infinite. This indicates that there are treated cases with this combination of covariate values, but no comparison cases. \code{drop_unmatched} determines how such cases are sampled.}
+\item{propscores}{A data frame with a column for each variable in \code{cov_cols} and a \code{PropScore} column giving the estimated propensity score for each combination of their levels. This should (usually) have been created by \code{\link[=propscores]{propscores()}} using \code{df} as input. \code{PropScore} must be numeric, but can be infinite. This indicates that there are treated cases with this combination of covariate values, but no comparison cases. \code{drop_unmatched} determines how such cases are treated.}
 
 \item{seed}{The random seed to be used, for reproducibility}
 
-\item{sampling}{character. What should happen when there aren't enough comparison cases to cover the treated cases (indicated by a propensity score greater than one). Should be one of \code{repeat} and \code{downsample}. If \code{sampling == "repeat"} then all treated cases will be kept and comparison cases will be sampled with replacement. If \verb{sampling == "downsample} then comparison cases are included at most once and some treated cases will be dropped to achieve balance.}
+\item{sampling}{character. What should happen when there are some comparison cases, but not enough to balance the treated cases (indicated by a finite propensity score greater than one). Should be one of \code{"repeat"} and \code{"downsample"}. If \code{sampling == "repeat"} then all treated cases will be kept and comparison cases will be sampled with replacement. If \code{sampling == "downsample"} then comparison cases are included at most once and some treated cases will be dropped to achieve balance.}
 
-\item{drop_unmatched}{logical. Should cases in the intervention/treated group be dropped if there are no equivalent cases in the comparison cohort to sample from?}
+\item{drop_unmatched}{logical. Should treated cases be dropped if there are no equivalent cases in the comparison cohort to sample from (indicated by an infinite value of \code{propscores$PropScore})?}
 
 \item{use_attr}{logical. Should the attributes of \code{propscores} (set by \code{\link[=propscores]{propscores()}}) be used to specify \code{cov_cols}, \code{arm_col} and \code{treated_level}?}
 
@@ -33,7 +33,7 @@ matched_sample(
 
 \item{arm_col}{(only specify if \code{use_attr == FALSE}) The name of the column indicating which rows are treated cases and which are comparison cases. These should be factor or character, with only two levels / options.}
 
-\item{treated_level}{(only specify if \code{use_attr == FALSE}) The value in the \code{arm_col} for the treatment cases}
+\item{treated_level}{(only specify if \code{use_attr == FALSE}) The value of \code{df[[arm_col]]} corresponding to the treated cases}
 }
 \value{
 \code{\link[=matched_sample]{matched_sample()}} returns a data frame that is an expanded form of \code{df}, with the same number of rows, in the same order, but with some extra columns added:
@@ -54,7 +54,7 @@ The data frame can be expanded into a usable data frame (that is, with row \code
 }
 }
 \description{
-\code{\link[=matched_sample]{matched_sample()}} uses propensity score sampling to generate a matched sample for a dataset containing covariate data for two groups (treated / intervention and comparison). The data frame returned by \code{\link[=matched_sample]{matched_sample()}} has the same number of rows as \code{df} and an extra column \code{include}, indicating how many times each row is included in the matched dataset. To format the matched dataset for use in any subsequent analysis, use \code{\link[=expand_matched_df]{expand_matched_df()}}.
+\code{\link[=matched_sample]{matched_sample()}} uses propensity score sampling to generate a matched sample for a dataset containing covariate data for a treated group and an external comparison cohort. The data frame returned by \code{\link[=matched_sample]{matched_sample()}} has the same number of rows as \code{df} and an extra column \code{include}, indicating how many times each row is included in the matched dataset. To format the matched dataset for use in any subsequent analysis, use \code{\link[=expand_matched_df]{expand_matched_df()}}.
 }
 \examples{
 
@@ -70,10 +70,10 @@ eg_exp300 <- propscores(
   pz1_fn = pz1_expectedN(300)
 )
 
-## Now we can use `eg_exp300` to find a matched comparison group
+## Now we can use `eg_exp300` to find a matched sample.
 ## In this example we use the attribute information in `propscores`,
 ## we sample from the comparison group with replacement
-## and do not drop any intervention cases for which there are no
+## and do not drop any treated cases for which there are no
 ## comparison cases to sample
 match_j_exp300_repeat <- matched_sample(
   df = fm_data,

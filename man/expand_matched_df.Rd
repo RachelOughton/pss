@@ -10,7 +10,7 @@ expand_matched_df(matched_df)
 \item{matched_df}{A data frame output by \code{\link[=matched_sample]{matched_sample()}}. This should contain columns for \code{arm_col}, all elements of \code{cov_cols} and \code{include}. It can also contain other columns.}
 }
 \value{
-\code{\link[=expand_matched_df]{expand_matched_df()}} returns a data frame with all the columns of \code{matched_df} except include. Each row (row \code{i}) is now included \code{include[i]} times. That is, rows with \code{matched_df$include[i]==0} are omitted from the returned data frame, and rows with \code{matched_df$include[i] > 1} are included multiple times.
+\code{\link[=expand_matched_df]{expand_matched_df()}} returns a data frame with all the columns of \code{matched_df} except include. Each row is included \code{include} times. That is, rows with \code{matched_df$include[i]==0} are omitted from the returned data frame, and rows with \code{matched_df$include[i] >= 1} are included \code{matched_df$include[i]} times.
 }
 \description{
 \code{\link[=expand_matched_df]{expand_matched_df()}} uses the \code{include} column in a matched dataset created by \code{\link[=matched_sample]{matched_sample()}} to format the matched dataset so that it is appropriate for subsequent use. It does this by including each row \code{include} times, so that rows with \code{include == 0} are dropped and rows with \code{include > 1} are repeated.
@@ -28,10 +28,10 @@ eg_exp300 <- propscores(
   pz1_fn = pz1_expectedN(300)
 )
 
-## Now we can use `eg_exp300` to find a matched comparison group
-## In this version we sample from the comparison group with replacement
-## and do not drop any intervention cases for which there are no
-## comparison cases to sample
+## Now we can use `eg_exp300` to find a matched dataset.
+## In this version we sample from the comparison group with
+## replacement and do not drop any treated cases for which
+## there are no comparison cases to sample
 
 match_j_exp300_replace <- matched_sample(
   df = fm_data,

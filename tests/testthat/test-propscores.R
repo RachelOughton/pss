@@ -29,7 +29,7 @@ test_that("Joint, rescale to 1.5", {
   fm_data$Arm[!(fm_data$FM_equip)] = "Comparison"
   eg_counts = fm_data |> dplyr::group_by(category, risk_ass, sus_age_bin, Arm) |> dplyr::summarise(n=dplyr::n())
   eg_counts = na.omit(eg_counts)
-  n_int = sum(eg_counts[["n"]][eg_counts$Arm == "Treated"])
+  n_treated = sum(eg_counts[["n"]][eg_counts$Arm == "Treated"])
   n_comp = sum(eg_counts[["n"]][eg_counts$Arm == "Comparison"])
 
   df_tcd_h_u29 = eg_counts |>
@@ -56,7 +56,7 @@ test_that("Joint, rescale to 1.5", {
   )
 
   expect_equal(
-    sum(ps_test1$prop_int),
+    sum(ps_test1$prop_treated),
     1
   )
   expect_equal(
@@ -68,11 +68,11 @@ test_that("Joint, rescale to 1.5", {
 
   ### Theft/CD, HIGH, Under 29
   expect_equal(
-    ps_test1$prop_int[
+    ps_test1$prop_treated[
       (ps_test1$category == "Theft / CD")&
         (ps_test1$risk_ass == "HIGH")&
         (ps_test1$sus_age_bin == "Under 29")],
-    df_tcd_h_u29$n[df_tcd_h_u29$Arm == "Treated"] / n_int
+    df_tcd_h_u29$n[df_tcd_h_u29$Arm == "Treated"] / n_treated
   )
 
   # This doesn't work because there is no comparison row for this combo
@@ -90,17 +90,17 @@ test_that("Joint, rescale to 1.5", {
         (ps_test1$risk_ass == "HIGH")&
         (ps_test1$sus_age_bin == "Under 29")],
 
-    (df_tcd_h_u29$n[df_tcd_h_u29$Arm == "Treated"] / n_int) /
+    (df_tcd_h_u29$n[df_tcd_h_u29$Arm == "Treated"] / n_treated) /
       (df_tcd_h_u29$n[df_tcd_h_u29$Arm == "Comparison"] / n_comp)
   )
 
   ### Violent / sexual, HIGH, 29-32
   expect_equal(
-    ps_test1$prop_int[
+    ps_test1$prop_treated[
       (ps_test1$category == "Violent/Sexual")&
         (ps_test1$risk_ass == "HIGH")&
         (ps_test1$sus_age_bin == "29-32")],
-    df_vso_h_29$n[df_vso_h_29$Arm == "Treated"] / n_int
+    df_vso_h_29$n[df_vso_h_29$Arm == "Treated"] / n_treated
   )
 
   expect_equal(
@@ -117,7 +117,7 @@ test_that("Joint, rescale to 1.5", {
         (ps_test1$risk_ass == "HIGH")&
         (ps_test1$sus_age_bin == "29-32")],
 
-    (df_vso_h_29$n[df_vso_h_29$Arm == "Treated"] / n_int) /
+    (df_vso_h_29$n[df_vso_h_29$Arm == "Treated"] / n_treated) /
       (df_vso_h_29$n[df_vso_h_29$Arm == "Comparison"] / n_comp)
   )
 
@@ -130,7 +130,7 @@ test_that("Joint, rescale to 1.5", {
       (ps_test1$category == "Theft / CD")&
         (ps_test1$risk_ass == "HIGH")&
         (ps_test1$sus_age_bin == "Under 29")],
-    pz1_val * (df_tcd_h_u29$n[df_tcd_h_u29$Arm == "Treated"] / n_int) /
+    pz1_val * (df_tcd_h_u29$n[df_tcd_h_u29$Arm == "Treated"] / n_treated) /
       (df_tcd_h_u29$n[df_tcd_h_u29$Arm == "Comparison"] / n_comp)
   )
 
@@ -140,7 +140,7 @@ test_that("Joint, rescale to 1.5", {
       (ps_test1$category == "Violent/Sexual")&
         (ps_test1$risk_ass == "HIGH")&
         (ps_test1$sus_age_bin == "29-32")],
-    pz1_val * (df_vso_h_29$n[df_vso_h_29$Arm == "Treated"] / n_int) /
+    pz1_val * (df_vso_h_29$n[df_vso_h_29$Arm == "Treated"] / n_treated) /
       (df_vso_h_29$n[df_vso_h_29$Arm == "Comparison"] / n_comp)
   )
 
@@ -231,7 +231,7 @@ test_that("missing covariate combinations are handled correctly", {
   )
 
   # There should be no missing probability estimates
-  expect_false(anyNA(ps$prop_int))
+  expect_false(anyNA(ps$prop_treated))
   expect_false(anyNA(ps$prop_comp))
 
   # A occurs only in the intervention group
@@ -239,13 +239,13 @@ test_that("missing covariate combinations are handled correctly", {
   expect_true(is.infinite(ps$ratio[ps$x == "A"]))
 
   # B occurs only in the comparison group
-  expect_equal(ps$prop_int[ps$x == "B"], 0)
+  expect_equal(ps$prop_treated[ps$x == "B"], 0)
   expect_equal(ps$ratio[ps$x == "B"], 0)
 
   # The counts should also be correct
-  expect_equal(ps$count_int[ps$x == "A"], 2)
+  expect_equal(ps$count_treated[ps$x == "A"], 2)
   expect_equal(ps$count_comp[ps$x == "A"], 0)
-  expect_equal(ps$count_int[ps$x == "B"], 0)
+  expect_equal(ps$count_treated[ps$x == "B"], 0)
   expect_equal(ps$count_comp[ps$x == "B"], 2)
 })
 
@@ -335,7 +335,7 @@ test_that("unobserved covariate combinations have zero probabilities", {
   absent <- (ps$x == "A" & ps$y == "B") |
     (ps$x == "B" & ps$y == "A")
 
-  expect_equal(ps$prop_int[absent], c(0, 0))
+  expect_equal(ps$prop_treated[absent], c(0, 0))
   expect_equal(ps$prop_comp[absent], c(0, 0))
   expect_equal(ps$ratio[absent], c(0, 0))
   expect_equal(ps$PropScore[absent], c(0, 0))
@@ -365,7 +365,7 @@ test_that("propensity scores are calculated correctly", {
   )
 
   # p(x | Z = 1)
-  expect_equal(ps$prop_int, c(0.75, 0.25))
+  expect_equal(ps$prop_treated, c(0.75, 0.25))
 
   # p(x | Z = 0)
   expect_equal(ps$prop_comp, c(0.25, 0.75))

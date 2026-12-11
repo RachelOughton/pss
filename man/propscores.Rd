@@ -16,38 +16,38 @@ pz1_rescale(n_pz1)
 pz1_expectedN(n_pz1)
 }
 \arguments{
-\item{df}{A data frame containing treatment group and comparison cohort data}
+\item{df}{A data frame containing treated group and comparison cohort data}
 
 \item{cov_cols}{A character vector containing the column names of the covariates to be matched on. These should all be factor / categorical data.}
 
 \item{arm_col}{The name of the column indicating which rows are treated cases and which are comparison cases. These should be factor or character, with only two levels / options.}
 
-\item{treated_level}{The value in the \code{arm_col} for the treatment cases}
+\item{treated_level}{The value in the \code{arm_col} for the treated cases}
 
-\item{pz1_fn}{One of the functions used to specify p(Z=1): \code{\link[=pz1_rescale]{pz1_rescale()}}, \code{\link[=pz1_estimate]{pz1_estimate()}} or \code{\link[=pz1_expectedN]{pz1_expectedN()}}. Each of these has one numerical argument, \code{n_pz1}, whose meaning depends on the function being used.}
+\item{pz1_fn}{One of the functions used to specify p(Z=1): \code{\link[=pz1_rescale]{pz1_rescale()}}, \code{\link[=pz1_estimate]{pz1_estimate()}} or \code{\link[=pz1_expectedN]{pz1_expectedN()}}. Each of these has one numerical argument, \code{n_pz1}, whose meaning depends on the function being used (see below).}
 
 \item{n_pz1}{An argument to \code{pz1_fn}. Its meaning depends on the function used for \code{pz1_fn}.
 \itemize{
 \item If \code{pz1_estimate()} is used then \code{n_pz1} is the estimate of \eqn{p(z=1)}
 \item If \code{pz1_rescale()} is used then \code{n_pz1} is the desired maximum propensity score value
-\item If \code{pz1_expectedN()} is used then \code{n_pz1} is the expected size of the matched comparison group to aim for (note that if \code{sampling} is \code{downsample} then the actual size may be much smaller)
+\item If \code{pz1_expectedN()} is used then \code{n_pz1} is the expected size of the matched comparison group to aim for (note that if \code{sampling} is \code{"downsample"} then the actual size may be much smaller)
 }}
 }
 \value{
 \code{\link[=propscores]{propscores()}} returns a data frame with a row for each combination of values of \code{cov_cols} and the following columns
 \itemize{
 \item a column for each element of \code{cov_cols}
-\item \code{prop_int}, the estimate of \eqn{p(x | Z=1)}
+\item \code{prop_treated}, the estimate of \eqn{p(x | Z=1)}
 \item \code{prop_comp}, the estimate of \eqn{p(x)}
 \item \code{count_comp}, the number of cases in the comparison cohort
-\item \code{count_int}, the number of cases in the intervention cohort
+\item \code{count_treated}, the number of cases in the treated group
 \item \code{PropScore}, which contains the estimated propensity score
 \item Some further columns, depending on which method is used
 }
 
 The data frame is assigned attributes \code{cov_cols}, \code{arm_col} and \code{treated_level}, storing the information for use in subsequent functions such as \code{\link[=matched_sample]{matched_sample()}} (if \code{use_attr} is set to \code{TRUE}).
 
-\code{pz1_estimate} returns a function that specifies estimate of \eqn{p(Z=1)} using the 'estimate' method (eg. a value provided by an expert). The argument is used as the estimate.
+\code{pz1_estimate} returns a function that returns an estimate of \eqn{p(Z=1)}. The argument \code{n_pz1} is used as the estimate.
 
 \code{pz1_rescale} finds the value of \eqn{p(Z=1)} such that the largest propensity score will be \code{n_pz1} (the argument given to \code{pz1_fn}) and returns a function that returns this estimated value of \eqn{p(Z=1)}
 
@@ -57,9 +57,9 @@ The data frame is assigned attributes \code{cov_cols}, \code{arm_col} and \code{
 \code{\link[=propscores]{propscores()}} generates a data frame of propensity score estimates from study / trial data, to be used in the propensity score sampling method, using the Bayes Theorem factorisation of the propensity score
 \deqn{p(Z=1 \mid x) = \frac{p(x \mid Z=1) p(Z=1)}{p(x)}}{p(Z=1 | x) = p(x | Z=1)p(Z=1) / p(x)}
 
-Of the functions listed, only \code{\link[=propscores]{propscores()}} should be used directly.
+where \eqn{x} denotes the covariates, \eqn{Z=1} indicates receiving the treatment / intervention and \eqn{Z=0} indicates not receiving it.
 
-One of \code{\link[=pz1_estimate]{pz1_estimate()}}, \code{\link[=pz1_rescale]{pz1_rescale()}} or \code{\link[=pz1_expectedN]{pz1_expectedN()}} should be given (with its own argument \code{n_pz1}) as the \code{pz1_fn} argument, to determine which method is used to specify \eqn{p(Z=1)}{p(Z=1)}.
+Of the functions listed, only \code{\link[=propscores]{propscores()}} should be used directly. One of \code{\link[=pz1_estimate]{pz1_estimate()}}, \code{\link[=pz1_rescale]{pz1_rescale()}} or \code{\link[=pz1_expectedN]{pz1_expectedN()}} should be given (with its own argument \code{n_pz1}) as the \code{pz1_fn} argument, to determine which method is used to specify \eqn{p(Z=1)}{p(Z=1)}.
 }
 \section{Functions}{
 \itemize{
@@ -94,8 +94,7 @@ propscores(
 
 # Creates a propensity score data frame from `fm_data`
 # setting p(Z=1) = 0.3
-# so that the expected size of the matched comparison
-# group will be 300
+
 propscores(
   df = fm_data,
   cov_cols = c("risk_ass", "category", "sus_age_bin"),

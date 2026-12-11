@@ -24,8 +24,8 @@
       10 TRUE     HIGH     Violent/Sexual         34          36 33-39               1
       # i 987 more rows
       # i 11 more variables: nprev_sus_bin <fct>, arm_given <tibble[,1]>, Arm <chr>,
-      #   include <dbl>, prop_int <dbl>, prop_comp <dbl>, ratio <dbl>,
-      #   count_comp <int>, count_int <int>, PropScore <dbl>, seed <dbl>
+      #   include <dbl>, prop_treated <dbl>, prop_comp <dbl>, ratio <dbl>,
+      #   count_comp <int>, count_treated <int>, PropScore <dbl>, seed <dbl>
 
 # With replacement, not dropping
 
@@ -53,8 +53,8 @@
       10 TRUE     HIGH     Violent/Sexual         34          36 33-39               1
       # i 987 more rows
       # i 11 more variables: nprev_sus_bin <fct>, arm_given <tibble[,1]>, Arm <chr>,
-      #   include <dbl>, prop_int <dbl>, prop_comp <dbl>, ratio <dbl>,
-      #   count_comp <int>, count_int <int>, PropScore <dbl>, seed <dbl>
+      #   include <dbl>, prop_treated <dbl>, prop_comp <dbl>, ratio <dbl>,
+      #   count_comp <int>, count_treated <int>, PropScore <dbl>, seed <dbl>
 
 ---
 
@@ -82,8 +82,8 @@
       10 TRUE     HIGH     Violent/Sexual         34          36 33-39               1
       # i 987 more rows
       # i 11 more variables: nprev_sus_bin <fct>, arm_given <tibble[,1]>, Arm <chr>,
-      #   include <dbl>, prop_int <dbl>, prop_comp <dbl>, ratio <dbl>,
-      #   count_comp <int>, count_int <int>, PropScore <dbl>, seed <dbl>
+      #   include <dbl>, prop_treated <dbl>, prop_comp <dbl>, ratio <dbl>,
+      #   count_comp <int>, count_treated <int>, PropScore <dbl>, seed <dbl>
 
 # With replacement, not dropping . CHANGED
 
@@ -112,8 +112,8 @@
       10 TRUE     HIGH     Violent/Sexual         34          36 33-39               1
       # i 987 more rows
       # i 11 more variables: nprev_sus_bin <fct>, arm_given <tibble[,1]>, Arm <chr>,
-      #   include <dbl>, prop_int <dbl>, prop_comp <dbl>, ratio <dbl>,
-      #   count_comp <int>, count_int <int>, PropScore <dbl>, seed <dbl>
+      #   include <dbl>, prop_treated <dbl>, prop_comp <dbl>, ratio <dbl>,
+      #   count_comp <int>, count_treated <int>, PropScore <dbl>, seed <dbl>
 
 # downsampling, dropping CHANGED
 
@@ -142,8 +142,8 @@
       10 TRUE     HIGH     Violent/Sexual         34          36 33-39               1
       # i 987 more rows
       # i 11 more variables: nprev_sus_bin <fct>, arm_given <tibble[,1]>, Arm <chr>,
-      #   include <dbl>, prop_int <dbl>, prop_comp <dbl>, ratio <dbl>,
-      #   count_comp <int>, count_int <int>, PropScore <dbl>, seed <dbl>
+      #   include <dbl>, prop_treated <dbl>, prop_comp <dbl>, ratio <dbl>,
+      #   count_comp <int>, count_treated <int>, PropScore <dbl>, seed <dbl>
 
 # With replacement, not dropping. Upper case repeat
 
@@ -170,8 +170,8 @@
       10 TRUE     HIGH     Violent/Sexual         34          36 33-39               1
       # i 987 more rows
       # i 11 more variables: nprev_sus_bin <fct>, arm_given <tibble[,1]>, Arm <chr>,
-      #   include <dbl>, prop_int <dbl>, prop_comp <dbl>, ratio <dbl>,
-      #   count_comp <int>, count_int <int>, PropScore <dbl>, seed <dbl>
+      #   include <dbl>, prop_treated <dbl>, prop_comp <dbl>, ratio <dbl>,
+      #   count_comp <int>, count_treated <int>, PropScore <dbl>, seed <dbl>
 
 # downsampling, dropping
 
@@ -199,6 +199,6 @@
       10 TRUE     HIGH     Violent/Sexual         34          36 33-39               1
       # i 987 more rows
       # i 11 more variables: nprev_sus_bin <fct>, arm_given <tibble[,1]>, Arm <chr>,
-      #   include <dbl>, prop_int <dbl>, prop_comp <dbl>, ratio <dbl>,
-      #   count_comp <int>, count_int <int>, PropScore <dbl>, seed <dbl>
+      #   include <dbl>, prop_treated <dbl>, prop_comp <dbl>, ratio <dbl>,
+      #   count_comp <int>, count_treated <int>, PropScore <dbl>, seed <dbl>
 
