@@ -43,17 +43,17 @@ pss_check_data <- function(
   if (sum(cov_cols %in% names(df)) != length(cov_cols)) {
     stop(
       sprintf(
-        "The following cov_col elements are missing from df: %s",
+        "The following cov_cols elements are missing from df: %s",
         paste(cov_cols[!(cov_cols %in% names(df))], collapse = ",")
       )
     )
   }
 
   if((length(cov_cols) == 0)){
-    stop("No `cov_cols` have been supplied")
+    stop("No cov_cols have been supplied")
   }
   if(length(cov_cols) > length(unique(cov_cols)))
-    stop("Some elements of `cov_cols` are duplicated")
+    stop("Some elements of cov_cols are duplicated")
 
   # Check the variables are factor variables
 

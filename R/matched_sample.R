@@ -86,7 +86,7 @@ matched_sample <- function(
     Arm <- include <- NULL
     ## Check this is doing what I want!
     if (!(tolower(sampling) %in% c("repeat", "downsample"))) {
-      stop("Sampling should be one of `repeat` or `downsample`")
+      stop("Sampling should be one of \"repeat\" or \"downsample\"")
     }
 
     ## Check use_attr is being used OK

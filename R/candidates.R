@@ -132,7 +132,7 @@ candidates <- function(
   if(smd_order > length(smd_cols))
     stop("smd_order should not be greater than the number of covariates in smd_cols")
   if(!((smd_order > 0)&(smd_order %% 1 == 0))){
-    stop("`smd_order` must be a positive integer")
+    stop("smd_order must be a positive integer")
   }
 
   ## Check some things specific to candidates (lots will be checked by matched_sample)
@@ -172,7 +172,7 @@ candidates <- function(
   for (j in seq_along(seeds)){
     if (length(seeds) >= 20) {
       if (j %in% prog_ints) {
-        message(sprintf("%g percent complete", prog_perc[prog_ints == j]))
+        message(sprintf("%g%s complete", prog_perc[prog_ints == j], "%"))
       }
     }
     df_j <- matched_sample(

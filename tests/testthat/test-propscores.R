@@ -208,7 +208,7 @@ test_that("invalid covariate groups name the missing covariate", {
       arm_col = "Arm",
       treated_level = "A"
     ),
-    "The following cov_col elements are missing from df: missing_var"
+    "The following cov_cols elements are missing from df: missing_var"
   )
 })
 
