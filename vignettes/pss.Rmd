@@ -151,7 +151,7 @@ The main arguments to `candidates()` are
   
 We can generate candidates using `ps_est03`, repeat-sampling comparison cases where necessary (the two propensity scores greater than one). There are no infinite propensity scores so we will leave `drop_unmatched` as its default.
 
-```{r, cache=T}
+```{r}
 cand_simp1 = candidates(
   df = fm_data,
   propscores = ps_est03,
@@ -273,7 +273,7 @@ Here we make the following choices:
   - seeds `251:500`
   - Calculating the SMD for the covariates in `smd_cols` and their second order interactions (set by `smd_order = 2`)
 
-```{r, cache=T}
+```{r}
 cand1 = candidates(
   df = fm_data,
   propscores = ps_exp300,

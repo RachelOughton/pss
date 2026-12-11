@@ -124,7 +124,7 @@
     Message
       There are 1 NA values in the category column. These rows will be lost.
       There are 1 NA values in the sus_age_bin column. These rows will be lost.
-      1 intervention cases have beeen downsampled
+      1 intervention cases have been downsampled
       1 intervention cases have been dropped because there are no comparison cases to sample
     Output
       # A tibble: 997 x 18
@@ -181,7 +181,7 @@
     Message
       There are 1 NA values in the category column. These rows will be lost.
       There are 1 NA values in the sus_age_bin column. These rows will be lost.
-      51 intervention cases have beeen downsampled
+      51 intervention cases have been downsampled
       1 intervention cases have been dropped because there are no comparison cases to sample
     Output
       # A tibble: 997 x 18
