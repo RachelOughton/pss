@@ -23,6 +23,9 @@ knitr::opts_chunk$set(
 This vignette provides a comprehensive overview of the propensity score sampling workflow using the `pss` package. The methodology behind the approach is only described where it is relevant to the use of the code; for full details see @oughton2026pss.
 
 
+Propensity score sampling is appropriate for studies evaluating a selective intervention, for which it can reasonably be assumed that selection is related to some measured covariates. The dataset should include data for the treated individuals, and data from an external comparison cohort, for whom the intervention was not made available at all. Usually this will be a cohort from another region or time period. 
+
+
 
 ```{r setup}
 library(pss)
@@ -34,8 +37,8 @@ The suggested workflow is as follows:
 
   1. **Prepare data**. Any continuous variable to be used in matching should be binned into an ordinal variable. This can be done using `quantile_bin()` and `breaks_bin()`
   2. **Estimate propensity scores** using `propscores()`
-  3. **Generate and investigate a set of candidate matched samples** using `candidates()` and `plot_smd()` and select the best `seed`.
-  4. **Generate the final matched dataset** using `matched_sample()`, by fixing `seed` to the value chosen above. The dataset can be further investigated using `dropped_cases()` (if `sampling = "downsample"`) or `repeat_cases()` (if `sampling = "repeat"`), and formatted for analysis by `expand_matched_df()`.
+  3. **Generate and investigate a set of candidate matched samples** using `candidates()` and `plot_smd()`, and select the best `seed`.
+  4. **Generate the final matched dataset** using `matched_sample()`, by fixing `seed` to the value chosen above. The difference between the raw dataset and the matched sample can be investigated using `dropped_cases()` (if `sampling == "downsample"`) or `repeat_cases()` (if `sampling == "repeat"`), and formatted for analysis by `expand_matched_df()`.
 
 
 # Background
@@ -43,32 +46,33 @@ The suggested workflow is as follows:
 
 In propensity score sampling, the propensity scores are estimated from the dataset using the frequencies of cases for each combination of covariate values. For this reason, `pss` currently only works for categorical variables, though continuous variables can be incorporated by binning them into ordinal variables.
 
-The propensity score is the probability of some eligible participant (or study unit, eg. neighbourhood) being given the intervention, if it is generally available ($Z=1$), given their characteristics ($\mathbf{x}$). We factorise the propensity score using Bayes Theorem
+The propensity score is the probability of some eligible participant (or study unit, eg. neighbourhood) being given the intervention, assuming it is generally available ($Z=1$), given their characteristics ($\mathbf{x}$). We factorise the propensity score using Bayes Theorem
 
 $$ p\left(Z=1 \mid \mathbf{x}\right) = \frac{p\left(\mathbf{x}\mid Z=1\right)p(Z=1)}{p(\mathbf{x})}$$
-and use $\tilde{p}\left(\cdot\right)$ to denote a specified value. Here $\mathbf{x}$ is the vector of covariates and $Z$ is the study group (0 for comparison, 1 for treated).
+and use $\tilde{p}\left(\cdot\right)$ to denote a specified value. Here $\mathbf{x}$ is the vector of covariates and $Z$ is the study group (0 for comparison, 1 for treated). 
+
  
-The function `propscores()` uses the data provided via the argument `df` to create a data frame containing the propensity score for each combination of covariate values. $p\left(\mathbf{x}\mid Z=1\right)$ and $p\left(x\right)$ are estimated using the proportions of each covariates combination in each study group.
+The function `propscores()` uses the data provided via the argument `df` to create a data frame containing the propensity score for each combination of covariate values. $p\left(\mathbf{x}\mid Z=1\right)$ and $p\left(x\right)$ are estimated using the proportions of each combination of covariates in each study group.
 
 
 ### Specifying $p(Z=1)$
 
 Unlike $p(\mathbf{x}|Z=1)$ and $p(\mathbf{x})$, $p(Z=1)$ cannot be estimated from the data in `df`, but it does need to be specified to estimate the propensity scores. The function `propscores()` provides three approaches, specified via `pz1_fn` and its argument `n_pz1`. These are described in more detail in @oughton2026pss, but in summary
 
-  - `pz1_fn = pz1_rescale(n_pz1)` will set $p(Z=1)$ such that the largest propensity score (unless any are infinite) is `n_pz1`
-  - `pz1_fn = pz1_estimate(n_pz1)` allows the user to specify an estimate of $p(Z=1)$ directly, ie. $p(Z=1) =$`n_pz1`
+  - `pz1_fn = pz1_rescale(n_pz1)` will set $p(Z=1)$ such that the largest propensity score (not including any that are infinite) is `n_pz1`
+  - `pz1_fn = pz1_estimate(n_pz1)` allows the user to specify an estimate of $p(Z=1)$ directly, ie. $p(Z=1) = \texttt{n_pz1}$
   - `pz1_fn = pz1_expectedN(n_pz1)` will set $p(Z=1)$ such that the expected size of the matched comparison group will be `n_pz1`
   
 ## Sampling
 
-Once the propensity scores we can perform *propensity score sampling* to create matched datasets. This is done by the function `matched_sample()` (either executed directly or called by `candidates()`).
+Once the propensity scores have been estimated we can perform *propensity score sampling* to create matched datasets. This is done by the function `matched_sample()` (either executed directly or called by `candidates()`).
 
 The user must set `sampling` to either `"downsample"` or `"repeat"`. This tells the function what to do in the event that there are not enough comparison cases to sample from for a particular covariate combination (resulting in a propensity score greater than one).
 
-  - If `sampling = "downsample"` then the treated cases will be downsampled to maintain balance.
-  - If `sampling = "repeat"` then the comparison cases will be repeat-sampled to maintain balance.
+  - If `sampling == "downsample"` then the treated cases will be downsampled to maintain balance.
+  - If `sampling == "repeat"` then the comparison cases will be repeat-sampled to maintain balance.
   
-If there are some covariate combinations for which there are treated cases but no comparison cases then the propensity score may be infinite. In this case the argument `drop_unmatched` determines whether those treated cases are retained (`drop_unmatched = FALSE`) or dropped (`drop_unmatched = TRUE`). 
+If there are some covariate combinations for which there are treated cases but no comparison cases then the propensity score will be infinite. In this case the argument `drop_unmatched` determines whether those treated cases are retained (`drop_unmatched == FALSE`) or dropped (`drop_unmatched == TRUE`). 
 
 
 
@@ -135,6 +139,8 @@ ps_est03 |>
 
 Two of the propensity scores are greater than one, indicating that there are not sufficient comparison cases to sample for all treated cases with certain covariate combinations. We need to choose therefore whether to downsample treated cases (`sampling = "downsample"`) or to repeat-sample the comparison cases (`sampling = "repeat"`). 
 
+Because in both cases the number of comparison cases is still relatively large, we will set `sampling = "repeat"`. If the comparison cases corresponding to propensity scores greater than one had only a very small number of cases then repeat-sampling may lead to unusual comparison cases having an undue influence.
+
 
 ## Generating a collection of candidate matched samples (`candidates()`)
 
@@ -146,7 +152,7 @@ The main arguments to `candidates()` are
   - `propscores`: a propensity score data frame (output by `propscores()`, or of the same format)
   - `seeds`: a vector of random seeds
   - `smd_cols`: a vector of covariates for which SMD should be calculated. This can include covariates not in `cov_cols`
-  - `smd_order`: the order of interactions for SMD
+  - `smd_order`: the order of interactions for which SMD should be calculated.
   - `sampling`, `drop_unmatched`: arguments that are passed on to `matched_sample()`. The defaults for these are `sampling = "repeat"` and `drop_unmatched = FALSE`.
   
 We can generate candidates using `ps_est03`, repeat-sampling comparison cases where necessary (the two propensity scores greater than one). There are no infinite propensity scores so we will leave `drop_unmatched` as its default.
@@ -199,9 +205,13 @@ matched_df_97 = matched_sample(
 )
 ```
 
-The dataset `matched_df_97`, created by `matched_sample()` is not in a format suitable for analysis, but in a format that enables us to investigate how any repeat-sampling (or downsampling). 
+The dataset `matched_df_97`, created by `matched_sample()` is not in a format suitable for analysis, but in a format that enables us to investigate how any repeat-sampling (or downsampling). The `include` column indicates how many times each row is to be included in the matched dataset. Because we set `sampling = "repeat"` this will be 1 for all treated cases, but for some comparison cases it will be otherwise, since some comparison cases will be dropped and others repeat-sampled.
 
-We can see more detail about the repeat-sampled cases using `repeat_cases()`
+```{r}
+matched_df_97 |> dplyr::filter(Arm == "Comparison") |> dplyr::glimpse()
+```
+
+We can see a summary of the repeat-sampled comparison cases using `repeat_cases()`
 
 ```{r}
 repeat_cases(matched_df_97)
@@ -261,13 +271,13 @@ ps_exp300 |>
   knitr::kable(digits = 3)
 ```
 
-Several of the highest propensity scores correspond to covariate combinations for which there is only one comparison case. To avoid repeat-sampling one case many times we will downsample the treated cases where necessary.
+Several of the highest propensity scores correspond to covariate combinations for which there is only one comparison case. To avoid repeat-sampling one case many times we will downsample the treated cases where necessary, and we will drop unmatched treated cases.
 
 ## Candidate matched samples
 
 Here we make the following choices: 
 
-  - the joint approach with $\tilde{p}(Z=1)$ for an expected comparison group size of 300
+  - Set $\tilde{p}(Z=1)$ for an expected comparison group size of 300 (note that the actual matched comparison group sizes will be smaller, because we are downsampling treated cases where necessary)
   - Downsampling treated cases where there are not enough comparison cases to match to treated cases (`sampling = "repeat"`)
   - dropping treated cases for which there are no comparison cases to sample (`drop_unmatched = TRUE`)
   - seeds `251:500`
@@ -277,7 +287,7 @@ Here we make the following choices:
 cand1 = candidates(
   df = fm_data,
   propscores = ps_exp300,
-  seeds = 251:500,
+  seeds = 300:450,
   sampling = "downsample",
   drop_unmatched = TRUE,
   smd_cols = c("nprev_sus_binned", "risk_ass", "category", "suspect_age_binned"),
@@ -286,11 +296,12 @@ cand1 = candidates(
 ```
 
 
-The SMD values for each seed can be visualised using `plot_smd()`, and we see that several seeds have all SMD values under 0.1.
+The SMD values for each seed can be visualised using `plot_smd()`, and we see that several seeds have all SMD values under 0.1. We will also reduce `alpha_thresh` to increase transparency.
 
 ```{r, fig.width=6, fig.height=4}
-plot_smd(cand1, smd_thresh=0.1)
+plot_smd(cand1, smd_thresh=0.1, alpha_thresh = 0.1)
 ```
+
 Because we have used downsampling, we see that the matched comparison groups are considerably smaller, and many cases are being dropped from the treated group
 
 ```{r}
@@ -319,7 +330,7 @@ and an analysis-ready version by
 ems_395 = expand_matched_df(match_395)
 ```
 
-The dropped (and retained) treated cases can be summarised using `dropped_cases()`
+The dropped (and retained) treated cases can be summarised using `dropped_cases()`. This has implications for the subsequent treatment effect estimate, and therefore the applicability of the results.
 
 ```{r}
 dropped_cases(match_395) |> knitr::kable()
