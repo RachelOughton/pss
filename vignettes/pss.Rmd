@@ -60,14 +60,16 @@ The function `propscores()` uses the data provided via the argument `df` to crea
 Unlike $p(\mathbf{x}|Z=1)$ and $p(\mathbf{x})$, $p(Z=1)$ cannot be estimated from the data in `df`, but it does need to be specified to estimate the propensity scores. The function `propscores()` provides three approaches, specified via `pz1_fn` and its argument `n_pz1`. These are described in more detail in @oughton2026pss, but in summary
 
   - `pz1_fn = pz1_rescale(n_pz1)` will set $p(Z=1)$ such that the largest propensity score (not including any that are infinite) is `n_pz1`
-  - `pz1_fn = pz1_estimate(n_pz1)` allows the user to specify an estimate of $p(Z=1)$ directly, ie. $p(Z=1) = \texttt{n_pz1}$
+  - `pz1_fn = pz1_estimate(n_pz1)` allows the user to specify an estimate of $p(Z=1)$ directly, ie. $p(Z=1) =$ ` n_pz1`.
   - `pz1_fn = pz1_expectedN(n_pz1)` will set $p(Z=1)$ such that the expected size of the matched comparison group will be `n_pz1`
   
 ## Sampling
 
 Once the propensity scores have been estimated we can perform *propensity score sampling* to create matched datasets. This is done by the function `matched_sample()` (either executed directly or called by `candidates()`).
 
-The user must set `sampling` to either `"downsample"` or `"repeat"`. This tells the function what to do in the event that there are not enough comparison cases to sample from for a particular covariate combination (resulting in a propensity score greater than one).
+Each row of the data set `df` has an estimated propensity score. A propensity score below one indicates that there are enough comparison rows to balance the treated cases with the same combination of covariates. In this case, a treated row is included in the matched dataset and a comparison row is included with probability given by its propensity score.
+
+A propensity score greater than one indicates that there are not enough comparison cases with that combination of covariates to balance the treated cases. The user must set `sampling` to either `"downsample"` or `"repeat"`, to indicate what how such cases should be handled.
 
   - If `sampling == "downsample"` then the treated cases will be downsampled to maintain balance.
   - If `sampling == "repeat"` then the comparison cases will be repeat-sampled to maintain balance.
@@ -205,7 +207,7 @@ matched_df_97 = matched_sample(
 )
 ```
 
-The dataset `matched_df_97`, created by `matched_sample()` is not in a format suitable for analysis, but in a format that enables us to investigate how any repeat-sampling (or downsampling). The `include` column indicates how many times each row is to be included in the matched dataset. Because we set `sampling = "repeat"` this will be 1 for all treated cases, but for some comparison cases it will be otherwise, since some comparison cases will be dropped and others repeat-sampled.
+The dataset `matched_df_97`, created by `matched_sample()` is not in a format suitable for analysis, but in a format that enables us to investigate any repeat-sampling (or downsampling). The `include` column indicates how many times each row is to be included in the matched dataset. Because we set `sampling = "repeat"` this will be 1 for all treated cases, but for some comparison cases it will be otherwise, since some comparison cases will be dropped and others repeat-sampled.
 
 ```{r}
 matched_df_97 |> dplyr::filter(Arm == "Comparison") |> dplyr::glimpse()
@@ -271,16 +273,16 @@ ps_exp300 |>
   knitr::kable(digits = 3)
 ```
 
-Several of the highest propensity scores correspond to covariate combinations for which there is only one comparison case. To avoid repeat-sampling one case many times we will downsample the treated cases where necessary, and we will drop unmatched treated cases.
+Several of the highest propensity scores correspond to covariate combinations for which there is only one comparison case. To avoid repeat-sampling one case many times we will downsample the treated cases where necessary, and we will drop unmatched treated cases. This will have implications for any subsequent analysis and treatment effect estimate, explored in more detail in @oughton2026pss.
 
 ## Candidate matched samples
 
 Here we make the following choices: 
 
-  - Set $\tilde{p}(Z=1)$ for an expected comparison group size of 300 (note that the actual matched comparison group sizes will be smaller, because we are downsampling treated cases where necessary)
+  - Set $\tilde{p}\left(Z=1\right)$ for an expected comparison group size of 300 (note that the actual matched comparison group sizes will be smaller, because we are downsampling treated cases where necessary)
   - Downsampling treated cases where there are not enough comparison cases to match to treated cases (`sampling = "repeat"`)
   - dropping treated cases for which there are no comparison cases to sample (`drop_unmatched = TRUE`)
-  - seeds `251:500`
+  - seeds `300:450`
   - Calculating the SMD for the covariates in `smd_cols` and their second order interactions (set by `smd_order = 2`)
 
 ```{r}
