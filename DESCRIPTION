@@ -39,3 +39,5 @@ Suggests:
     rmarkdown,
     testthat
 VignetteBuilder: knitr
+URL: https://github.com/RachelOughton/pss
+BugReports: https://github.com/RachelOughton/pss/issues
