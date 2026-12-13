@@ -1,5 +1,5 @@
 Package: pss
-Title: Propensity Score Sampling: Matching With External Comparison Data
+Title: Propensity Score Sampling: Matching with External Comparison Data
 Version: 0.1.0
 Authors@R: 
     person("Rachel", "Oughton", , "r.h.oughton@durham.ac.uk", role = c("aut", "cre", "cph"))
